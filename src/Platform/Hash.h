@@ -62,6 +62,11 @@ public:
 
         T* GetNext_FIRST_entry()
         {
+            if (m_pBase == NULL || m_pBase->m_pHashingTable == NULL)
+            {
+                m_pCurrentNode = NULL;
+                return NULL;
+            }
             while (m_CurrentHashIndex <= m_pBase->m_HashingMask)
             {
                 m_pCurrentNode = m_pBase->m_pHashingTable[m_CurrentHashIndex].m_pFirst;
@@ -119,6 +124,8 @@ public:
         Clear(eDelete_delete);
         MemoryManager::Free(m_pHashingTable);
         m_pHashingTable = NULL;
+        m_HashingMask   = 0;
+        m_Count         = 0;
     }
 
     int GetCount()
@@ -128,6 +135,10 @@ public:
 
     void Clear(eDeleteType _delete = eDelete_delete)
     {
+        if (m_pHashingTable == NULL)
+        {
+            return;
+        }
         for (int i = m_HashingMask; i >= 0; --i)
         {
             HashLink<HashNode<T> >* pLinks = &m_pHashingTable[i];
@@ -171,6 +182,10 @@ public:
 
     T* Find(unsigned int _ID)
     {
+        if (m_pHashingTable == NULL)
+        {
+            return NULL;
+        }
         int hashindex = (int)(_ID & (unsigned int)m_HashingMask);
         HashLink<HashNode<T> >* pLinks = &m_pHashingTable[hashindex];
         HashNode<T>* pNode = pLinks->m_pFirst;
@@ -187,6 +202,10 @@ public:
 
     void Add(unsigned int _ID, T* _pObj)
     {
+        if (m_pHashingTable == NULL)
+        {
+            return;
+        }
         int hashindex = (int)(_ID & (unsigned int)m_HashingMask);
         HashLink<HashNode<T> >* pLinks = &m_pHashingTable[hashindex];
         HashNode<T>* pNode = (HashNode<T>*)MemoryManager::Alloc(
@@ -213,6 +232,10 @@ public:
 
     bool Delete(unsigned int _ID, eDeleteType _delete = eDelete_delete)
     {
+        if (m_pHashingTable == NULL)
+        {
+            return false;
+        }
         int hashindex = (int)(_ID & (unsigned int)m_HashingMask);
         HashLink<HashNode<T> >* pLinks = &m_pHashingTable[hashindex];
         HashNode<T>* pNode = pLinks->m_pFirst;

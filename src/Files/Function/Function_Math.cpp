@@ -5,8 +5,10 @@
 // functions, 2D/3D vector and direction helpers, math epsilon controls, and
 // `InitMathFunctions()`.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <ctype.h>
 #include <locale.h>
 #include <math.h>
@@ -69,7 +71,7 @@ YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_construct)   == 0x94,    "CScriptRef::m_
 YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_tag)         == 0x98,    "CScriptRef::m_tag offset mismatch");
 
 extern bool          JS_IsCallable(RValue& _val);
-extern YYObjectBase* JS_SetupFunction(TRoutine _pFunc, int _argCount, bool _bConstructor);
+extern CScriptRef*   JS_SetupFunction(TRoutine _pFunc, int _argCount, bool _bConstructor);
 extern void          GetTextFromArg(const RValue* _pArg, int _maxLen, char** _ppOut);
 
 // Single-precision PI matching original Runner constants (3.1415927f)

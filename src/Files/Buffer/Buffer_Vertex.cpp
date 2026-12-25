@@ -513,6 +513,24 @@ void YYGML_vertex_position_3d(int _buffer, float _x, float _y, float _z)
 // Vertex Colour
 // ============================================================================
 
+static inline uint32 PackVertexColor(uint32 _col, uint32 _aBits)
+{
+#if defined(_WIN32)
+    return _aBits | ((_col & 0x000000ffu) << 16) | (_col & 0x0000ff00u) | ((_col >> 16) & 0x000000ffu);
+#else
+    return (_col & 0x00ffffffu) | _aBits;
+#endif
+}
+
+static inline uint32 PackVertexARGB(uint32 _col)
+{
+#if defined(_WIN32)
+    return _col;
+#else
+    return ((_col & 0x000000ffu) << 16) | ((_col >> 16) & 0x000000ffu) | (_col & 0xff00ff00u);
+#endif
+}
+
 void F_Vertex_Colour_release(RValue& Result, CInstance* selfinst, CInstance* otherinst, int argc, RValue* arg)
 {
     (void)Result;
@@ -528,7 +546,7 @@ void F_Vertex_Colour_release(RValue& Result, CInstance* selfinst, CInstance* oth
     int    a     = (int)(alpha * 255.0f);
     uint32 aBits = (a > 255) ? 0xff000000u : ((a < 0) ? 0u : ((uint32)a << 24));
 
-    *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) = (col & 0x00ffffffu) | aBits;
+    *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) = PackVertexColor(col, aBits);
     pVB->NextElement(4);
 }
 
@@ -547,7 +565,7 @@ void F_Vertex_Colour_debug(RValue& Result, CInstance* selfinst, CInstance* other
             float  alpha = YYGetFloat(arg, 2);
             int    a     = (int)(alpha * 255.0f);
             uint32 aBits = (a > 255) ? 0xff000000u : ((a < 0) ? 0u : ((uint32)a << 24));
-            *pDst = (col & 0x00ffffffu) | aBits;
+            *pDst = PackVertexColor(col, aBits);
         }
     }
 }
@@ -561,7 +579,7 @@ void YYGML_vertex_colour(int _buffer, int _col, float _alpha)
 
         int    a     = (int)(_alpha * 255.0f);
         uint32 aBits = (a > 255) ? 0xff000000u : ((a < 0) ? 0u : ((uint32)a << 24));
-        *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) = ((uint32)_col & 0x00ffffffu) | aBits;
+        *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) = PackVertexColor((uint32)_col, aBits);
         pVB->NextElement(4);
     }
 }
@@ -581,8 +599,7 @@ void F_Vertex_ARGB_release(RValue& Result, CInstance* selfinst, CInstance* other
     pVB->Alloc();
 
     uint32 col = YYGetUint32(arg, 1);
-    *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) =
-        ((col & 0x000000ffu) << 16) | ((col >> 16) & 0x000000ffu) | (col & 0xff00ff00u);
+    *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) = PackVertexARGB(col);
     pVB->NextElement(4);
 }
 
@@ -598,7 +615,7 @@ void F_Vertex_ARGB_debug(RValue& Result, CInstance* selfinst, CInstance* otherin
         if (pDst != NULL)
         {
             uint32 col = YYGetUint32(arg, 1);
-            *pDst = ((col & 0x000000ffu) << 16) | ((col >> 16) & 0x000000ffu) | (col & 0xff00ff00u);
+            *pDst = PackVertexARGB(col);
         }
     }
 }
@@ -610,8 +627,7 @@ void YYGML_vertex_argb(int _buffer, unsigned int _col)
         Buffer_Vertex* pVB = g_VertexBuffers[_buffer];
         pVB->Alloc();
 
-        *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) =
-            ((_col & 0x000000ffu) << 16) | ((_col >> 16) & 0x000000ffu) | (_col & 0xff00ff00u);
+        *(uint32*)(pVB->m_pBuffer8 + pVB->m_StreamCurrent) = PackVertexARGB(_col);
         pVB->NextElement(4);
     }
 }

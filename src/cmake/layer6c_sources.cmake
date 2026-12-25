@@ -1,4 +1,4 @@
-# Layer 6C: Embedded Javascript Runtime + SoundHardware & YYOpenAL Custom Mixer (34 translation units)
+# Layer 6C: Embedded Javascript Runtime + SoundHardware & YYOpenAL Custom Mixer
 set(YOYO_LAYER6C_SOURCES
     # Files/Javascript (unity-build wrapper #including all 20 Javascript_*/dtoa/utf8proc subfiles)
     src/Files/Javascript/Javascript.cpp
@@ -11,7 +11,6 @@ set(YOYO_LAYER6C_SOURCES
     src/Files/Sound/YYOpenAL/ALc.cpp
     src/Files/Sound/YYOpenAL/ALCdevice.cpp
     src/Files/Sound/YYOpenAL/ALCdevice_null.cpp
-    src/Files/Sound/YYOpenAL/AL/ALCdevice_openal.cpp
     src/Files/Sound/YYOpenAL/ALconfig.cpp
     src/Files/Sound/YYOpenAL/ALcontext.cpp
     src/Files/Sound/YYOpenAL/ALdrawdebug.cpp
@@ -43,3 +42,13 @@ set(YOYO_LAYER6C_SOURCES
     src/Files/Sound/YYOpenAL/MixTo71/ALmixStereoFloatTo71.cpp
     src/Files/Sound/YYOpenAL/MixTo71/ALmixTables71.cpp
 )
+
+if(WIN32)
+    list(APPEND YOYO_LAYER6C_SOURCES
+        src/Files/Sound/YYOpenAL/Win32/ALCdevice_dsound.cpp
+    )
+else()
+    list(APPEND YOYO_LAYER6C_SOURCES
+        src/Files/Sound/YYOpenAL/AL/ALCdevice_openal.cpp
+    )
+endif()

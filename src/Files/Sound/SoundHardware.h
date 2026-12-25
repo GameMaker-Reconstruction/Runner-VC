@@ -220,6 +220,9 @@ void OpenAL_ResumeMP3();
 void OpenAL_StopMP3();
 void OpenAL_MP3_SetVolume(float _vol);
 bool OpenAL_PlayingMP3();
+#if defined(_WIN32)
+bool OpenAL_PlayingOrPausedMP3();
+#endif
 void OpenAL_Tick();
 void OpenAL_Init();
 void OpenAL_Close();

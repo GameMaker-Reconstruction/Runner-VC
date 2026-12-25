@@ -1,4 +1,4 @@
-# Layer 6A: Engine Subsystems (Support, Sound, Physics, Networking, Debug, Steam, IAP, Motion, Extension, DPlay, Trigger, Action — 61 translation units)
+# Layer 6A: Engine Subsystems (Support, Sound, Physics, Networking, Debug, Steam, IAP, Motion, Extension, DPlay, Trigger, Action)
 set(YOYO_LAYER6A_SOURCES
     # Files/Support
     src/Files/Support/Support_Color.cpp
@@ -9,17 +9,12 @@ set(YOYO_LAYER6A_SOURCES
     src/Files/Support/Support_Stream.cpp
     src/Files/Support/Support_Timing.cpp
     src/Files/Support/Support_Various.cpp
-    src/Files/Support/Linux/Support_CDM.cpp
-    src/Files/Support/Linux/Support_DLLM.cpp
-    src/Files/Support/Linux/Support_FileM.cpp
-    src/Files/Support/Linux/Support_VariousM.cpp
 
-    # Files/Motion, Files/Extension, Files/DPlay, Files/Trigger, Files/Action
+    # Files/Motion, Files/Extension, Files/Trigger, Files/Action
     src/Files/Motion/Motion_Grid.cpp
     src/Files/Motion/Motion_Potential.cpp
     src/Files/Extension/Extension_Class.cpp
     src/Files/Extension/Extension_Main.cpp
-    src/Files/DPlay/Linux/DPlay_Main.cpp
     src/Files/Trigger/Trigger_Class.cpp
     src/Files/Trigger/Trigger_Main.cpp
     src/Files/Action/Action_Class.cpp
@@ -32,7 +27,6 @@ set(YOYO_LAYER6A_SOURCES
     src/Files/Sound/Audio_Noise.cpp
     src/Files/Sound/Audio_Ogg.cpp
     src/Files/Sound/CSound.cpp
-    src/Files/Sound/Linux/MP3.cpp
     src/Files/Sound/OggChannel.cpp
     src/Files/Sound/OggStream.cpp
     src/Files/Sound/OggThread.cpp
@@ -50,7 +44,6 @@ set(YOYO_LAYER6A_SOURCES
 
     # Files/Networking
     src/Files/Networking/Networking_Manager.cpp
-    src/Files/Networking/Sockets/yySocketM.cpp
     src/Files/Networking/yyServer.cpp
     src/Files/Networking/yySocket.cpp
 
@@ -58,8 +51,6 @@ set(YOYO_LAYER6A_SOURCES
     src/Files/Debug/Debug_GameData.cpp
     src/Files/Debug/Debug_NetworkInterface.cpp
     src/Files/Debug/InputQuery.cpp
-    src/Files/Debug/Linux/DialogBoxM.cpp
-    src/Files/Debug/Linux/InputQueryM.cpp
     src/Files/Debug/Profiler.cpp
 
     # Files/Steam
@@ -77,3 +68,27 @@ set(YOYO_LAYER6A_SOURCES
     src/Files/IAP/IAPProduct_Class.cpp
     src/Files/IAP/IAPPurchase_Class.cpp
 )
+
+if(WIN32)
+    list(APPEND YOYO_LAYER6A_SOURCES
+        src/Files/Support/Win32/Support_CDM.cpp
+        src/Files/Support/Win32/Support_DLLM.cpp
+        src/Files/Support/Win32/Support_FileM.cpp
+        src/Files/Support/Win32/Support_VariousM.cpp
+        src/Files/Sound/Win32/MP3.cpp
+        src/Files/Networking/Winsock/yySocketM.cpp
+        src/Files/Debug/Win32/InputQueryM.cpp
+    )
+else()
+    list(APPEND YOYO_LAYER6A_SOURCES
+        src/Files/Support/Linux/Support_CDM.cpp
+        src/Files/Support/Linux/Support_DLLM.cpp
+        src/Files/Support/Linux/Support_FileM.cpp
+        src/Files/Support/Linux/Support_VariousM.cpp
+        src/Files/DPlay/Linux/DPlay_Main.cpp
+        src/Files/Sound/Linux/MP3.cpp
+        src/Files/Networking/Sockets/yySocketM.cpp
+        src/Files/Debug/Linux/DialogBoxM.cpp
+        src/Files/Debug/Linux/InputQueryM.cpp
+    )
+endif()

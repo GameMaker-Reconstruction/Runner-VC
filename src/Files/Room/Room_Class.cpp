@@ -46,13 +46,7 @@
 
 // --- Files/Graphics/Graphics_Support.h ---
 #include "Files/Graphics/Graphics_Support.h"
-
-// --- Fast collision RTree fallback ---
-class MyTree
-{
-public:
-    virtual ~MyTree();
-};
+#include "Files/Run/Run_Handle_Collision.h"
 
 // ============================================================================
 // External Runner globals and functions
@@ -69,7 +63,6 @@ extern double           g_WadGameSpeed;
 extern int              Current_Object;
 extern CCameraManager   g_CM;
 extern bool             option_use_fast_collision;
-extern MyTree*          g_tree;
 
 extern List<CInstance*> g_InstanceChangeDepth;
 extern List<CInstance*> g_InstanceChangeArray;
@@ -81,8 +74,6 @@ extern bool         Sprite_Exists(int _ind);
 extern CSprite*     Sprite_Data(int _ind);
 extern int          Code_CreateEntry(uint32 _codeID, bool _bCompile);
 extern CCode*       Code_GetEntry(int _index);
-extern void         CollisionInsert(CInstance* _pInst);
-extern void         RebuildTree();
 extern void         Error_Show(const char* _msg, bool _fatal);
 
 // ============================================================================
@@ -1434,6 +1425,14 @@ void CRoom::AddInstance(CInstance* _pInstance)
 
 void CRoom::ClearInstances()
 {
+    if (CInstance::ms_ID2Instance.m_pHashingTable == NULL)
+    {
+        m_Active.m_Count  = 0;
+        m_Active.m_pLast  = NULL;
+        m_Active.m_pFirst = NULL;
+        return;
+    }
+
     CInstance* pInst = m_Active.m_pFirst;
     while (pInst != NULL)
     {
@@ -1456,6 +1455,14 @@ void CRoom::ClearInstances()
 
 void CRoom::ClearDeactiveInstances()
 {
+    if (CInstance::ms_ID2Instance.m_pHashingTable == NULL)
+    {
+        m_Deactive.m_Count  = 0;
+        m_Deactive.m_pLast  = NULL;
+        m_Deactive.m_pFirst = NULL;
+        return;
+    }
+
     CInstance* pInst = m_Deactive.m_pFirst;
     while (pInst != NULL)
     {

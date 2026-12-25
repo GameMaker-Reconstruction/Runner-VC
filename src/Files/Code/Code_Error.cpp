@@ -3,8 +3,10 @@
 // Compilation error formatting, modal error dialog presentation, console
 // logging, stack trace formatting, and fatal action error reporting.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -42,12 +44,12 @@ extern VMExec*         g_pCurrentExec;
 extern SYYStackTrace** g_ppYYStackTrace;
 extern bool            g_fNoErrorWindow;
 extern bool            g_fSuppressErrors;
-extern const char*     g_pszDebuggerErrorMsg;
+extern char*           g_pszDebuggerErrorMsg;
 
 void ExitFullScreen();
 void Terminate();
 bool DebuggerIsConnected();
-void DebuggerMessageLoop();
+int  DebuggerMessageLoop();
 
 // ============================================================================
 // Global error state (Files/Code/Code_Error.cpp:35-43)

@@ -8,7 +8,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <strings.h>
+#endif
 #include <math.h>
 #include <new>
 

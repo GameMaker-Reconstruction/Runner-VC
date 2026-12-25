@@ -13,6 +13,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#if defined(_WIN32)
+#define timegm _mkgmtime
+#endif
 
 #include "Platform/common.h"
 #include "Platform/MemoryManager.h"

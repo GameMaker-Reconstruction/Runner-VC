@@ -5,8 +5,10 @@
 // optional buffer payload, and asynchronous leaderboard score downloads with
 // base64-encoded extra data JSON events.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>

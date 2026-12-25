@@ -875,6 +875,10 @@ bool GR_D3D_Finish_Frame(bool fDoFlip)
 
     Graphics::SceneEnd();
     int64 t0 = Timing_Time();
+#if defined(_WIN32)
+    extern void DoFrameTiming();
+    DoFrameTiming();
+#endif
     if (fDoFlip)
     {
         Graphics::Flip();

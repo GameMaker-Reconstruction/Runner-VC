@@ -8,6 +8,7 @@
 // ============================================================================
 
 #include <stddef.h>
+#include <stdio.h>
 #include "Platform/common.h"
 #include "Platform/mutex.h"
 
@@ -219,5 +220,8 @@ void FinalizeCurl();
 void ProcessHttpRequests();
 void appendLowerCase(char* pDest, const char* pSrc);
 void httpResult(const char* _pResult, int _httpStatus, int _id);
+#if defined(_WIN32)
+FILE* YYFOPEN(const char* _pFilename, const char* _mode);
+#endif
 
 #endif // __LOADSAVE_H__

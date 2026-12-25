@@ -57,10 +57,10 @@ extern bool         g_DebugMode;
 extern int          g_isMainThread_TLS_slot;
 
 // ============================================================================
-// Embedded ROM disk buffer owned by iPad_RomFileData.cpp
+// Embedded ROM disk buffer (iPad_RomFileData.cpp on Linux, RomFileData.cpp on Win32)
 // ============================================================================
 
-extern unsigned char g_RomDisk[532992];
+extern unsigned char g_RomDisk[];
 
 // ============================================================================
 // Top-level lifecycle functions implemented in GameMaker.cpp

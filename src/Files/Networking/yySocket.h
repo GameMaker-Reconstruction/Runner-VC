@@ -11,7 +11,15 @@
 #include <stddef.h>
 #include <string.h>
 #include <sys/types.h>
+#if defined(_WIN32)
+#ifndef FD_SETSIZE
+#define FD_SETSIZE 1024
+#endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
 #include <sys/socket.h>
+#endif
 #include "Platform/common.h"
 #include "Files/Networking/NetworkStorage.h"
 
@@ -20,12 +28,14 @@ class yyServer;
 struct tagIConsole;
 typedef tagIConsole IConsole;
 
+#if !defined(_WIN32)
 #ifndef INVALID_SOCKET
 #define INVALID_SOCKET (-1)
 #endif
 
 typedef int             SOCKET;
 typedef struct sockaddr SOCKADDR;
+#endif
 
 // ============================================================================
 // yySocket (Files/Networking/yySocket.h:260, sizeof == 200)

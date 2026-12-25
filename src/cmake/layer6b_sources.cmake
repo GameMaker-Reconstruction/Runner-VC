@@ -1,4 +1,4 @@
-# Layer 6B: GML Standard Library Functions (24 translation units)
+# Layer 6B: GML Standard Library Functions
 set(YOYO_LAYER6B_SOURCES
     src/Files/Function/Function_3D.cpp
     src/Files/Function/Function_Action.cpp
@@ -19,9 +19,22 @@ set(YOYO_LAYER6B_SOURCES
     src/Files/Function/Function_Sound.cpp
     src/Files/Function/Function_Steam.cpp
     src/Files/Function/YoYo_Functions.cpp
-    src/Files/Function/Linux/Function_FileM.cpp
-    src/Files/Function/Linux/Function_IAPM.cpp
-    src/Files/Function/Linux/Function_InteractionM.cpp
-    src/Files/Function/Linux/Function_MiscM.cpp
-    src/Files/Function/Linux/YoYo_FunctionsM.cpp
 )
+
+if(WIN32)
+    list(APPEND YOYO_LAYER6B_SOURCES
+        src/Files/Function/Win32/Function_FileM.cpp
+        src/Files/Function/Win32/Function_IAPM.cpp
+        src/Files/Function/Win32/Function_InteractionM.cpp
+        src/Files/Function/Win32/Function_MiscM.cpp
+        src/Files/Function/Win32/YoYo_FunctionsM.cpp
+    )
+else()
+    list(APPEND YOYO_LAYER6B_SOURCES
+        src/Files/Function/Linux/Function_FileM.cpp
+        src/Files/Function/Linux/Function_IAPM.cpp
+        src/Files/Function/Linux/Function_InteractionM.cpp
+        src/Files/Function/Linux/Function_MiscM.cpp
+        src/Files/Function/Linux/YoYo_FunctionsM.cpp
+    )
+endif()

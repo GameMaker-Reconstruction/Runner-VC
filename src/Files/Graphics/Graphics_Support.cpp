@@ -80,7 +80,11 @@ TColor GR_RGBA_To_D3DColor(int _red, int _green, int _blue, unsigned int _alpha)
 
 TColor GR_Color_To_D3DColor(TColor _col, unsigned int _alpha)
 {
+#if defined(_WIN32)
+    return (_alpha << 24) | ((_col & 0x0000FFu) << 16) | (_col & 0x00FF00u) | ((_col >> 16) & 0x0000FFu);
+#else
     return (_alpha << 24) | (_col & 0xFFFFFFu);
+#endif
 }
 
 TColor GR_D3DColor_Change_Alpha(TColor _col, unsigned int _alpha)
@@ -90,7 +94,11 @@ TColor GR_D3DColor_Change_Alpha(TColor _col, unsigned int _alpha)
 
 TColor GR_D3DColor_To_Color(TColor _col)
 {
+#if defined(_WIN32)
+    return (_col & 0xFF00FF00u) | ((_col & 0x0000FFu) << 16) | ((_col >> 16) & 0x0000FFu);
+#else
     return _col;
+#endif
 }
 
 TColor GR_Color_Merge(TColor _col1, TColor _col2, float _lerp)

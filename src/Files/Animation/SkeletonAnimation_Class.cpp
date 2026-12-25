@@ -512,7 +512,11 @@ void CSkeletonSprite::DrawSkeleton(spSkeleton* _skeleton, TColor color, float al
         uint8 g = (uint8)(int)(_skeleton->g * pSlot->g * ((float)((color >> 8) & 0xFFU) / 255.0f) * 255.0f);
         uint8 b = (uint8)(int)(_skeleton->b * pSlot->b * ((float)((color >> 16) & 0xFFU) / 255.0f) * 255.0f);
         int   a = (int)(_skeleton->a * pSlot->a * alpha * 255.0f);
+#if defined(_WIN32)
+        unsigned int packedCol = ((unsigned int)a << 24) | ((unsigned int)r << 16) | ((unsigned int)g << 8) | (unsigned int)b;
+#else
         unsigned int packedCol = ((unsigned int)a << 24) | ((unsigned int)b << 16) | ((unsigned int)g << 8) | (unsigned int)r;
+#endif
 
         if (pAtt->type == SP_ATTACHMENT_MESH)
         {

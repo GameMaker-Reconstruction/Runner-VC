@@ -25,7 +25,7 @@ extern "C" int64 Timing_Time();
 extern double    YoYo_GetPlatform_DoWork();
 
 extern bool      g_isZeus;
-extern uint64    g_ProfileCodeTime;
+extern int64     g_ProfileCodeTime;
 extern char*     g_pGameName;
 
 // ============================================================================

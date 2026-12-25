@@ -10,10 +10,14 @@
 #include <stddef.h>
 #include "Platform/common.h"
 
+#if !defined(_WIN32)
 #ifndef GL_GLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES 1
 #endif
 #include <GL/gl.h>
+#else
+typedef unsigned int GLuint;
+#endif
 
 // ============================================================================
 // Texture Format & Flag Enumerations

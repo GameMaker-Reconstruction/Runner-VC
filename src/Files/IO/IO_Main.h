@@ -187,8 +187,17 @@ bool            VirtualKeys_DeSerialise(IBuffer* _buffer);
 void            ProcessVirtualKeys();
 
 // ============================================================================
-// Platform-specific IO functions (Files/IO/Linux/IO_MainM.cpp)
+// Platform-specific IO functions (Linux/IO_MainM.cpp or Win32/IO_MainM.cpp)
 // ============================================================================
+#if defined(_WIN32)
+void            TCallback_FormKeyPress(unsigned int* Key);
+void            TCallback_FormKeyDown(unsigned int* Key, TShiftState Shift, bool Repeating);
+void            TCallback_FormKeyUp(unsigned int* Key, TShiftState Shift);
+void            TCallback_FormMouseDown(int _button, int _x, int _y);
+void            TCallback_FormMouseUp(int _button, int _x, int _y);
+void            TCallback_FormMouseWheelUp(TShiftState Shift, YYPOINT MousePos, bool* Handled);
+void            TCallback_FormMouseWheelDown(TShiftState Shift, YYPOINT MousePos, bool* Handled);
+#else
 uint32          ConvertKey(uint32 Key, char cKey);
 void            FormKeyPress(uint32 Key, char cKey);
 void            TCallback_FormKeyPress(uint32 Key, char cKey);
@@ -198,6 +207,7 @@ void            FormKeyUp(uint32 Key);
 void            TCallback_FormKeyUp(uint32 Key, TShiftState Shift, char cKey);
 void            TCallback_FormMouseDown(int _button, int _x, int _y);
 void            TCallback_FormMouseUp(int _button, int _x, int _y);
+#endif
 void            ProfileFrameRequest(uint32 _curr, uint32 _diff);
 void            VMFlipRequest(uint32 _curr, uint32 _diff);
 void            IO_SetupM(IniFile* _pIni);

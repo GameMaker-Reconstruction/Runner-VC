@@ -8,8 +8,10 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <strings.h>
 
+#endif
 #include "Platform/common.h"
 #include "Platform/MemoryManager.h"
 #include "Platform/mutex.h"
@@ -274,7 +276,7 @@ void YYIAPEventsDispatch()
     if (g_IAPEventQueue >= 0 && DsQueueSize(g_IAPEventQueue) > 0)
     {
         int qSize = DsQueueSize(g_IAPEventQueue);
-        pQueueMaps = (CDS_Map**)__builtin_alloca((size_t)qSize * sizeof(CDS_Map*));
+        pQueueMaps = (CDS_Map**)alloca((size_t)qSize * sizeof(CDS_Map*));
         RValue res;
         res.v32 = 0;
         while (DsQueueSize(g_IAPEventQueue) > 0)

@@ -15,10 +15,28 @@
 
 // ============================================================================
 // Standard Textured 2D/3D Vertex (sizeof == 24)
+// On Win32 D3D9, fixed-function FVF (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1)
+// mandates XYZ -> color -> UV order; OpenGL uses UV -> color -> XYZ.
 // ============================================================================
 
 typedef struct SVertex_Float
 {
+#if defined(_WIN32)
+    /* +0x0000 */ float x;
+    /* +0x0004 */ float y;
+    /* +0x0008 */ float z;
+    /* +0x000c */ unsigned int color;
+    /* +0x0010 */ union
+    {
+        float u;
+        float tu;
+    };
+    /* +0x0014 */ union
+    {
+        float v;
+        float tv;
+    };
+#else
     /* +0x0000 */ union
     {
         float u;
@@ -33,11 +51,12 @@ typedef struct SVertex_Float
     /* +0x000c */ float x;
     /* +0x0010 */ float y;
     /* +0x0014 */ float z;
+#endif
 } SVertex_Float;
 
 typedef SVertex_Float SVertex;
 
-YY_LAYOUT_ASSERT(sizeof(SVertex_Float) == 24, "SVertex_Float size mismatch");
+static_assert(sizeof(SVertex_Float) == 24, "SVertex_Float size mismatch");
 YY_LAYOUT_ASSERT(offsetof(SVertex_Float, u)     == 0x00, "SVertex_Float::u offset mismatch");
 YY_LAYOUT_ASSERT(offsetof(SVertex_Float, v)     == 0x04, "SVertex_Float::v offset mismatch");
 YY_LAYOUT_ASSERT(offsetof(SVertex_Float, color) == 0x08, "SVertex_Float::color offset mismatch");

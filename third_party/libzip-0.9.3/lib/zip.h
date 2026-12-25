@@ -37,7 +37,7 @@
 
 
 #ifndef ZIP_EXTERN
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && !defined(ZIP_STATIC)
 #define ZIP_EXTERN __declspec(dllexport)
 #else
 #define ZIP_EXTERN
@@ -51,6 +51,11 @@ extern "C" {
 #include <sys/types.h>
 #include <stdio.h>
 #include <time.h>
+#if defined(_MSC_VER) && !defined(__DEFINED_SSIZE_T__)
+#define __DEFINED_SSIZE_T__
+#include <BaseTsd.h>
+typedef SSIZE_T ssize_t;
+#endif
 
 /* flags for zip_open */
 

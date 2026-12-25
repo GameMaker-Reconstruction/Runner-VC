@@ -7,8 +7,10 @@
 
 #include <stdlib.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <alloca.h>
 
+#endif
 #include "Platform/common.h"
 #include "Platform/Matrix.h"
 #include "Platform/MemoryManager.h"
@@ -46,12 +48,12 @@ bool Shader_Load(Shader* _pShader);
 void SetShader(Shader* _pShader);
 int  Shader_Get_Uniform_Handle(Shader* _pShader, const char* _pName);
 int  Shader_Get_Sampler_Index(Shader* _pShader, const char* _pName);
-void Shader_Set_Uniform_I(int _handle, int _count, double _v1, double _v2, double _v3, double _v4);
-void Shader_Set_Uniform_IA(int _handle, int _count, int* _pVals);
-void Shader_Set_Uniform_F(int _handle, int _count, double _v1, double _v2, double _v3, double _v4);
-void Shader_Set_Uniform_FA(int _handle, int _count, float* _pVals);
-void Shader_Set_Uniform_B(int _handle, int _count, double _v1, double _v2, double _v3, double _v4);
-void Shader_Set_Uniform_Matrix_N(int _handle, int _numMatrices, float* _pMatrix);
+bool Shader_Set_Uniform_I(int _handle, int _count, double _v1, double _v2, double _v3, double _v4);
+bool Shader_Set_Uniform_IA(int _handle, int _count, int* _pVals);
+bool Shader_Set_Uniform_F(int _handle, int _count, double _v1, double _v2, double _v3, double _v4);
+bool Shader_Set_Uniform_FA(int _handle, int _count, float* _pVals);
+bool Shader_Set_Uniform_B(int _handle, int _count, double _v1, double _v2, double _v3, double _v4);
+bool Shader_Set_Uniform_Matrix_N(int _handle, int _numMatrices, float* _pMatrix);
 
 // ============================================================================
 // File-Scope Globals (Files/Shader/Shader_Main.cpp:55-59)

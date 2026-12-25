@@ -1,8 +1,10 @@
 // ============================================================================
 // Files/Font/Font_Class.cpp
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -379,14 +381,23 @@ YYFTGlyph* YYFTGlyphCache::GetLRUSlot(YYGlyph2* _pG, int _frameCount, bool _aa)
 
 struct FontVertex
 {
+#if defined(_WIN32)
+    float  x;
+    float  y;
+    float  z;
+    uint32 col;
+    float  u;
+    float  v;
+#else
     float  u;
     float  v;
     uint32 col;
     float  x;
     float  y;
     float  z;
+#endif
 };
-YY_LAYOUT_ASSERT(sizeof(FontVertex) == 24, "FontVertex size mismatch");
+static_assert(sizeof(FontVertex) == 24, "FontVertex size mismatch");
 
 // ============================================================================
 // CFontGM constructors, destructor, and lifecycle
@@ -1330,7 +1341,11 @@ static inline uint32 MakeFontColour(TColor _col, float _alpha)
     {
         alphaByte = ((uint32)a) << 24;
     }
+#if defined(_WIN32)
+    return alphaByte | ((_col & 0x0000FFu) << 16) | (_col & 0x00FF00u) | ((_col >> 16) & 0x0000FFu);
+#else
     return _col | alphaByte;
+#endif
 }
 
 void CFontGM::Draw_String(float _x, float _y, yywchar* _pStr, TColor _col, float _alpha)

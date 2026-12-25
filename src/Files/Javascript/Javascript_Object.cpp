@@ -8,7 +8,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <alloca.h>
+#endif
 #include "Files/Javascript/Javascript.h"
 #include "Files/Code/Code_Variable.h"
 #include "Files/Code/Code_Main.h"

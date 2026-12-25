@@ -9,8 +9,10 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <strings.h>
 
+#endif
 #include "Platform/common.h"
 #include "Platform/Matrix.h"
 #include "Platform/MemoryManager.h"
@@ -3604,7 +3606,7 @@ void CSprite::DrawSWF(
 
     if (numObjects > 0)
     {
-        SWF_TimelineObject** activeMasks = (SWF_TimelineObject**)__builtin_alloca(sizeof(SWF_TimelineObject*) * (size_t)numObjects);
+        SWF_TimelineObject** activeMasks = (SWF_TimelineObject**)alloca(sizeof(SWF_TimelineObject*) * (size_t)numObjects);
         int numActiveMasks = 0;
 
         for (int o = 0; o < numObjects; ++o)

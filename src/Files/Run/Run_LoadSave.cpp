@@ -10,7 +10,7 @@
 #include "Platform/common.h"
 #include "Platform/Hash.h"
 #include "Platform/MemoryManager.h"
-#include "Files/Base/Linux/ConsoleM.h"
+#include "Files/Base/Common.h"
 #include "Files/Buffer/IBuffer.h"
 #include "Files/Buffer/Buffer_Manager.h"
 #include "Files/LLVM/Ref.h"

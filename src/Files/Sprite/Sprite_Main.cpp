@@ -7,8 +7,10 @@
 
 #include <stdio.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <strings.h>
 
+#endif
 #include "Platform/common.h"
 #include "Platform/MemoryManager.h"
 #include "Files/Base/Common.h"

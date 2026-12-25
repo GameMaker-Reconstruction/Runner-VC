@@ -1684,7 +1684,12 @@ void DrawParticles(RParticleSystem* _pSys, int _curr, int _end, int _delta)
             {
                 alphaByte = (uint32)(alphaInt << 24);
             }
+#if defined(_WIN32)
+            uint32 pc = pPart->color;
+            uint32 packedCol = alphaByte | ((pc & 0x0000FFu) << 16) | (pc & 0x00FF00u) | ((pc >> 16) & 0x0000FFu);
+#else
             uint32 packedCol = alphaByte | (pPart->color & 0xFFFFFFU);
+#endif
 
             pVerts[0].color = packedCol;
             pVerts[1].color = packedCol;

@@ -45,18 +45,27 @@ int     utf8_strlen(const char* pStr);
 }
 
 
-// 24-byte debug overlay vertex (u, v, col, x, y, z) used by IO_Render
+// 24-byte debug overlay vertex used by IO_Render
 struct SIOVirtualKeyVert
 {
+#if defined(_WIN32)
+    float  x;
+    float  y;
+    float  z;
+    uint32 col;
+    float  u;
+    float  v;
+#else
     float  u;
     float  v;
     uint32 col;
     float  x;
     float  y;
     float  z;
+#endif
 };
 
-YY_LAYOUT_ASSERT(sizeof(SIOVirtualKeyVert) == 24, "SIOVirtualKeyVert size mismatch");
+static_assert(sizeof(SIOVirtualKeyVert) == 24, "SIOVirtualKeyVert size mismatch");
 
 // ============================================================================
 // Globals (Files/IO/IO_Main.cpp:67-116, 1155)

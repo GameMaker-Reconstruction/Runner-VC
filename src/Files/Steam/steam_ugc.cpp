@@ -3,8 +3,10 @@
 // Steamworks ISteamUGC Workshop item creation, updating, subscribing,
 // installation whitelisting, detail queries, and user/global search queries.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>

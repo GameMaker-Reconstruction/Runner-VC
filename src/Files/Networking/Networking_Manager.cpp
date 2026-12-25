@@ -8,8 +8,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if defined(_WIN32)
+#ifndef FD_SETSIZE
+#define FD_SETSIZE 1024
+#endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#if !defined(_WIN32)
 #include <strings.h>
+#endif
 #include <netinet/in.h>
+#endif
 
 #include "Platform/common.h"
 #include "Platform/CRC.h"

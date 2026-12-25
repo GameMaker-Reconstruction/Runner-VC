@@ -4,8 +4,10 @@
 // channel gain matrix mixing with per-sample gain ramping, aluMixData,
 // and aluAdvanceSource.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <float.h>
 #include <math.h>
 #include <string.h>

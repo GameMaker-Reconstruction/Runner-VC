@@ -13,6 +13,7 @@
 #include "Platform/common.h"
 #include "Platform/CRC.h"
 #include "Platform/MemoryManager.h"
+#include "Platform/Thread.h"
 #include "Files/Base/Common.h"
 #include "Files/Base/VCL.h"
 #include "Files/Buffer/Buffer_Manager.h"
@@ -27,7 +28,11 @@
 #include "Files/Option/Option_Main.h"
 #include "Files/Path/Path_Main.h"
 #include "Files/Platform/RomDisk.h"
+#if defined(_WIN32)
+#include "Files/Platform/Win32/TFormM.h"
+#else
 #include "Files/Platform/Linux/TFormM.h"
+#endif
 #include "Files/Room/Room_Layers.h"
 #include "Files/Room/Room_Main.h"
 #include "Files/Runner/Runner_Form.h"
@@ -72,8 +77,8 @@ extern void Part_CreateTextures();
 
 extern bool GR_D3D_Get_Texture_Interpolation();
 extern void GR_D3D_Set_Texture_Interpolation(bool _enable);
-extern void GR_D3D_Start_Frame();
-extern void GR_D3D_Finish_Frame(bool _flip);
+extern bool GR_D3D_Start_Frame();
+extern bool GR_D3D_Finish_Frame(bool _flip);
 extern void GR_Draw_Clear(TColor _col);
 extern void GR_D3D_End();
 
@@ -251,6 +256,11 @@ void BeginToEnd()
         "*     YoYo Games Runner v%d.%d(%d)[r%d]    *\n"
         "***************************************\t \n",
         1, 0, 999, 32908);
+
+#if defined(_WIN32)
+    g_isMainThread_TLS_slot = CThreadLocalStorage::Alloc();
+    CThreadLocalStorage::Store(g_isMainThread_TLS_slot, (void*)1);
+#endif
 
     RunnerLoadGame();
     g_StartTime = (int64)time(NULL);

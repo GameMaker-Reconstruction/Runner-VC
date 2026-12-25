@@ -146,7 +146,11 @@ public:
             if (GetPage(ptr) == NULL)
             {
                 printCheckFail(ptr, page_size, size);
+#if defined(_MSC_VER)
+                __debugbreak();
+#else
                 __builtin_trap();
+#endif
             }
             ++checkCounter;
             ptr = ptr->m_next;

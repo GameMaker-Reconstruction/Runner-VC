@@ -8,8 +8,10 @@
 //   - Breakpoints, live debugger inspection & data-structure get/poke API
 //   - String & RValue runtime helpers
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <math.h>
 #include <stdarg.h>
 #include <stddef.h>
@@ -101,7 +103,7 @@ extern int*                   callkind;
 extern int*                   calllist;
 extern List<CInstance*>       g_InstanceChangeArray;
 extern List<CInstance*>       g_InstanceActivateDeactive;
-extern void Extension_Call_DLL_Function(int _id, int _argc, RValue* _pArgs, RValue* _pResult);
+extern bool Extension_Call_DLL_Function(int _id, int _argc, RValue* _pArgs, RValue* _pResult);
 extern void DLL_Call(int _id, int _argc, RValue* _pArgs, RValue* _pResult);
 extern void Ext_Call(int _id, int _argc, RValue* _pArgs, RValue* _pResult);
 
@@ -561,7 +563,11 @@ void CheckInstances(int number)
     if (count != number)
     {
         dbg_csol.Output("CheckInstances %d is bad!!\n", number);
+#if defined(_MSC_VER)
+        __debugbreak();
+#else
         __builtin_trap();
+#endif
     }
     dbg_csol.Output("CheckInstances %d is okay\n", number);
 }

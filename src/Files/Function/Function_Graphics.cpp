@@ -4,8 +4,10 @@
 // texture/UV, font/text, sprite, background, tile, surface, and Spine
 // skeleton animation functions, plus InitGraphicFunctions() registration.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <math.h>
 #include <stdarg.h>
 #include <stddef.h>

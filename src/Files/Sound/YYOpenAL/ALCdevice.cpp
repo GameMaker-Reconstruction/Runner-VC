@@ -13,7 +13,11 @@
 #include "Files/Sound/YYOpenAL/ALinternal.h"
 #include "Files/Sound/YYOpenAL/ALCdevice.h"
 #include "Files/Sound/YYOpenAL/ALCdevice_null.h"
+#if defined(_WIN32)
+#include "Files/Sound/YYOpenAL/Win32/ALCdevice_dsound.h"
+#else
 #include "Files/Sound/YYOpenAL/AL/ALCdevice_openal.h"
+#endif
 
 #define DEG2RAD(x) ((ALfloat)((x) * 3.14159265358979323846 / 180.0))
 
@@ -357,7 +361,11 @@ extern "C" ALCenum alcGetError(ALCdevice* device)
 extern "C" ALCdevice* alcOpenDevice(const ALCchar* devicename)
 {
     (void)devicename;
+#if defined(_WIN32)
+    ALCdevice* pDevice = new ALCdevice_dsound();
+#else
     ALCdevice* pDevice = new ALCdevice_openal();
+#endif
     pDevice->openPlayback((char*)"null");
     if (alGetError() != AL_NO_ERROR ||
         (pDevice->initPanning(), alGetError() != AL_NO_ERROR) ||
@@ -397,7 +405,12 @@ extern "C" ALCdevice* alcCaptureOpenDevice(const ALCchar* devicename, ALCuint fr
     (void)frequency;
     (void)format;
     (void)samples;
+#if defined(_WIN32)
+    (void)devicename;
+    return NULL;
+#else
     return ALCdevice_capture_openal::GetCaptureDevice(devicename);
+#endif
 }
 
 extern "C" ALCboolean alcCaptureCloseDevice(ALCdevice* device)
@@ -448,7 +461,13 @@ extern "C" const ALCchar* alcGetString(ALCdevice* device, ALCenum param)
     else if (param == ALC_CAPTURE_DEVICE_SPECIFIER)
     {
         if (device == NULL)
+        {
+#if defined(_WIN32)
+            return "";
+#else
             return ALCdevice_capture_openal::GetDeviceString();
+#endif
+        }
 
         dbg_csol.Output("YYOpenAl alcGetString currently does not support getting the name of a device\n");
         return NULL;

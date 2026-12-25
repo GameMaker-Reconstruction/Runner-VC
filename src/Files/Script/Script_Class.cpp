@@ -21,7 +21,7 @@
 
 extern bool       g_fCompiledToVM;
 extern bool       g_fYYC;
-extern void**     g_ppYYCode;
+extern uint32*    g_ppYYCode;
 
 // ============================================================================
 // CScript implementation

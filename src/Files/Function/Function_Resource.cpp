@@ -50,14 +50,7 @@
 #include "Files/Run/Run_Handle_Collision.h"
 #include "Files/Runner/Runner_Form.h"
 #include "Files/Runner/YYFile.h"
-
-// ============================================================================
-// External runtime helpers from JS / Array modules
-// ============================================================================
-
-extern bool JS_IsCallable_Object(YYObjectBase* _pObj);
-extern void Call_RValue(YYObjectBase* _pSelf, RValue* _pRes, RValue* _pFunc, int _argc, RValue* _pArgs);
-extern void CreateArray(RValue* _pResult, int _count, ...);
+#include "Files/Javascript/Javascript.h"
 
 // ============================================================================
 // Helper for resolving RTexture* from CSprite/CBackground texture handle

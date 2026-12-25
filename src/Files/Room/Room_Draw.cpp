@@ -111,10 +111,11 @@ extern float              g_ViewAreaW;
 extern float              g_ViewAreaH;
 extern float              g_ViewAreaA;
 
-extern void*              g_ActiveUserShader;
+class Shader;
+extern Shader*            g_ActiveUserShader;
 extern RTexture*          g_SolidWhiteTexturePtr;
 extern void*              g_CurrViewSurfaceTexture;
-extern unsigned char      g_MouseCursor[64];
+extern void*              g_MouseCursor[16];
 
 extern void   DirtyRoomExtents();
 extern void   SetViewExtents(float _x, float _y, float _w, float _h, float _a);
@@ -130,7 +131,7 @@ extern void   GR_D3D_Set_View_Port(int _x, int _y, int _w, int _h);
 extern void   GR_D3D_Set_View_Area(float _x, float _y, float _w, float _h, float _angle);
 extern void   GR_Draw_Clear(uint32 _col);
 extern void   GR_3D_Set_Depth(float _depth);
-extern void   GR_3D_Set_Mode(bool _enable);
+extern bool   GR_3D_Set_Mode(bool _enable);
 extern void   Get_FullScreenOffset(int& _left, int& _top, int& _right, int& _bottom);
 
 extern float  ParticleSystem_LargestDepth();
@@ -148,14 +149,23 @@ extern void   Error_Show(const char* _msg, bool _fatal);
 
 struct sRoomVertTex
 {
+#if defined(_WIN32)
+    float  x;
+    float  y;
+    float  z;
+    uint32 col;
+    float  u;
+    float  v;
+#else
     float  u;
     float  v;
     uint32 col;
     float  x;
     float  y;
     float  z;
+#endif
 };
-YY_LAYOUT_ASSERT(sizeof(sRoomVertTex) == 24, "sRoomVertTex size mismatch");
+static_assert(sizeof(sRoomVertTex) == 24, "sRoomVertTex size mismatch");
 
 struct sRoomVertCol
 {
@@ -1136,7 +1146,12 @@ void DrawLayerBackgroundElement(YYRECT* _viewrect, CLayer* _pLayer, CLayerBackgr
         {
             alphaByte = ((uint32)alphaInt) << 24;
         }
+#if defined(_WIN32)
+        uint32 blendCol = (uint32)pBack->blend;
+        uint32 vertCol  = alphaByte | ((blendCol & 0x0000FFu) << 16) | (blendCol & 0x00FF00u) | ((blendCol >> 16) & 0x0000FFu);
+#else
         uint32 vertCol = alphaByte | ((uint32)pBack->blend & 0x00FFFFFFU);
+#endif
 
         if (useWhiteTex)
         {

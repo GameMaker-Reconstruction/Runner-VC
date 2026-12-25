@@ -9,7 +9,9 @@
 
 #include <stddef.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <sys/select.h>
+#endif
 #include "Platform/common.h"
 #include "Files/Networking/yySocket.h"
 
@@ -111,10 +113,12 @@ public:
     }
 };
 
+#if !defined(_WIN32)
 YY_LAYOUT_ASSERT(sizeof(CFD_Sets) == 4232,                          "CFD_Sets size mismatch");
 YY_LAYOUT_ASSERT(offsetof(CFD_Sets, m_FDSetSize)  == 0x0000,        "CFD_Sets::m_FDSetSize offset mismatch");
 YY_LAYOUT_ASSERT(offsetof(CFD_Sets, SocketCount)  == 0x0004,        "CFD_Sets::SocketCount offset mismatch");
 YY_LAYOUT_ASSERT(offsetof(CFD_Sets, m_FDSet)      == 0x0008,        "CFD_Sets::m_FDSet offset mismatch");
 YY_LAYOUT_ASSERT(offsetof(CFD_Sets, m_pSockArray) == 0x0088,        "CFD_Sets::m_pSockArray offset mismatch");
+#endif
 
 #endif // __CFD_SETS_H__

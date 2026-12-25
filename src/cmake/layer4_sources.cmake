@@ -1,4 +1,4 @@
-# Layer 4: GML Bytecode VM, Main Loop, Interaction, Score, and Entry Points (22 translation units)
+# Layer 4: GML Bytecode VM, Main Loop, Interaction, Score, and Entry Points
 set(YOYO_LAYER4_SOURCES
     # Files/Code (GML Bytecode VM & Runtime)
     src/Files/Code/Code_Constant.cpp
@@ -6,7 +6,6 @@ set(YOYO_LAYER4_SOURCES
     src/Files/Code/Code_Function.cpp
     src/Files/Code/Code_Main.cpp
     src/Files/Code/Code_Variable.cpp
-    src/Files/Code/Linux/Code_ErrorM.cpp
     src/Files/Code/VMBuffer.cpp
     src/Files/Code/VM_Disasm.cpp
     src/Files/Code/VM_Exec.cpp
@@ -20,11 +19,25 @@ set(YOYO_LAYER4_SOURCES
     src/Files/Run/Run_LoadSave.cpp
     src/Files/Run/Run_Main.cpp
     src/Files/Run/Run_Score.cpp
-    src/Files/Run/Linux/Run_Handle_InteractionM.cpp
-    src/Files/Run/Linux/Run_ScoreM.cpp
 
-    # Top-level Runner entry points & embedded ROM disk
+    # Top-level Runner entry point
     src/GameMaker.cpp
-    src/Linux/GameMakerM.cpp
-    src/iPad_RomFileData.cpp
 )
+
+if(WIN32)
+    list(APPEND YOYO_LAYER4_SOURCES
+        src/Files/Code/Win32/Code_ErrorM.cpp
+        src/Files/Run/Win32/Run_Handle_InteractionM.cpp
+        src/Files/Run/Win32/Run_ScoreM.cpp
+        src/Win32/GameMakerM.cpp
+        src/RomFileData.cpp
+    )
+else()
+    list(APPEND YOYO_LAYER4_SOURCES
+        src/Files/Code/Linux/Code_ErrorM.cpp
+        src/Files/Run/Linux/Run_Handle_InteractionM.cpp
+        src/Files/Run/Linux/Run_ScoreM.cpp
+        src/Linux/GameMakerM.cpp
+        src/iPad_RomFileData.cpp
+    )
+endif()

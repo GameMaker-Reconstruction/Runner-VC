@@ -52,10 +52,12 @@ template <typename T > struct YYSlot
 	} // end AllocSlot
 
 	void freeSlot( int _slot ) {
-		m_ppEntries[ _slot ] = NULL;
-		//m_lastFreed = _slot;
-		m_lastFreed = yymin(_slot, m_lastFreed);	// store the earliest slot freed so we fill up earlier slots first
-		--m_nCount;
+		if ((m_ppEntries != NULL) && (_slot >= 0) && (_slot < m_nCapacity)) {
+			m_ppEntries[ _slot ] = NULL;
+			//m_lastFreed = _slot;
+			m_lastFreed = yymin(_slot, m_lastFreed);	// store the earliest slot freed so we fill up earlier slots first
+			--m_nCount;
+		}
 	} // end FreeSlot
 
 	T* getEntry( int _n ) const { return ((_n >= 0) && (_n < m_nCapacity)) ? m_ppEntries[ _n ] : NULL; }

@@ -2,6 +2,7 @@
 // Files/Object/Object_Main.cpp
 // ============================================================================
 
+#include <stdlib.h>
 #include <string.h>
 #include "Platform/common.h"
 #include "Platform/MemoryManager.h"

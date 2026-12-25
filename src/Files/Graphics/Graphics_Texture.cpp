@@ -67,6 +67,15 @@ static inline unsigned int PackAlphaByte(float _alpha)
     return ((unsigned int)a) << 24;
 }
 
+static inline unsigned int PackTexColor(TColor _col, unsigned int _alphaShifted)
+{
+#if defined(_WIN32)
+    return _alphaShifted | ((_col & 0x0000FFu) << 16) | (_col & 0x00FF00u) | ((_col >> 16) & 0x0000FFu);
+#else
+    return _alphaShifted | (_col & 0x00FFFFFFu);
+#endif
+}
+
 static inline unsigned int PackAlphaRound(float _alpha)
 {
     float v = _alpha * 255.0f;
@@ -510,7 +519,7 @@ bool GR_Texture_Draw_Pos(
     RTexture* pRT = tex_textures.arr[pTPE->tp];
     SVertex*  v   = (SVertex*)Graphics::AllocVerts(ePrimType_TRILIST, pRT->tex, sizeof(SVertex), 6);
 
-    unsigned int baseCol = PackAlphaByte(_alpha) | (_col & 0x00FFFFFFu);
+    unsigned int baseCol = PackTexColor(_col, PackAlphaByte(_alpha));
     unsigned int c0 = baseCol;
     unsigned int c1 = baseCol;
     unsigned int c2 = baseCol;
@@ -598,7 +607,7 @@ bool GR_Texture_Draw_Stretched(int id, float x, float y, float width, float heig
     }
 
     RTexture*    pRT  = tex_textures.arr[id];
-    unsigned int dcol = PackAlphaByte(_alpha) | (col & 0x00FFFFFFu);
+    unsigned int dcol = PackTexColor(col, PackAlphaByte(_alpha));
     SVertex*     v    = (SVertex*)Graphics::AllocVerts(ePrimType_TRILIST, pRT->tex, sizeof(SVertex), 6);
 
     float x2 = x + width;
@@ -625,7 +634,7 @@ bool GR_Texture_Draw(int id, float xorig, float yorig, float x, float y, float x
     }
 
     RTexture*    pRT  = tex_textures.arr[id];
-    unsigned int dcol = PackAlphaByte(_alpha) | (col & 0x00FFFFFFu);
+    unsigned int dcol = PackTexColor(col, PackAlphaByte(_alpha));
 
     if ((pRT->h == 0) || (pRT->w == 0))
     {
@@ -699,7 +708,7 @@ bool GR_Texture_Draw(YYTPageEntry* pTPE, float xorig, float yorig, float x, floa
     }
 
     RTexture*    pRT     = tex_textures.arr[pTPE->tp];
-    unsigned int baseCol = PackAlphaByte(_alpha) | (col & 0x00FFFFFFu);
+    unsigned int baseCol = PackTexColor(col, PackAlphaByte(_alpha));
     unsigned int c0 = baseCol;
     unsigned int c1 = baseCol;
     unsigned int c2 = baseCol;
@@ -789,7 +798,7 @@ bool GR_Texture_Draw_Part(int id, float xs, float ys, float ws, float hs, float 
     }
 
     RTexture*    pRT  = tex_textures.arr[id];
-    unsigned int dcol = PackAlphaByte(_alpha) | (col & 0x00FFFFFFu);
+    unsigned int dcol = PackTexColor(col, PackAlphaByte(_alpha));
 
     float w  = ws * xsc;
     float h  = hs * ysc;
@@ -849,7 +858,7 @@ bool GR_Texture_Draw_Part(YYTPageEntry* pTPE, float xs, float ys, float ws, floa
     }
 
     RTexture*    pRT     = tex_textures.arr[pTPE->tp];
-    unsigned int baseCol = PackAlphaByte(_alpha) | (col & 0x00FFFFFFu);
+    unsigned int baseCol = PackTexColor(col, PackAlphaByte(_alpha));
     unsigned int c0 = baseCol;
     unsigned int c1 = baseCol;
     unsigned int c2 = baseCol;
@@ -1019,10 +1028,10 @@ bool GR_Texture_Draw_Part_Color(
     }
 
     float  z   = GR_Depth;
-    TColor dc1 = a | (c1 & 0x00FFFFFFu);
-    TColor dc2 = a | (c2 & 0x00FFFFFFu);
-    TColor dc3 = a | (c3 & 0x00FFFFFFu);
-    TColor dc4 = a | (c4 & 0x00FFFFFFu);
+    TColor dc1 = PackTexColor(c1, a);
+    TColor dc2 = PackTexColor(c2, a);
+    TColor dc3 = PackTexColor(c3, a);
+    TColor dc4 = PackTexColor(c4, a);
     float  u1  = xs * pRT->wt;
     float  v1  = ys * pRT->ht;
     float  u2  = (xs + ws) * pRT->wt;
@@ -1050,10 +1059,10 @@ bool GR_Texture_Draw_Part_Color(
     }
 
     unsigned int a = PackAlphaRound(alpha) << 24;
-    TColor dc1 = a | (c1 & 0x00FFFFFFu);
-    TColor dc2 = a | (c2 & 0x00FFFFFFu);
-    TColor dc3 = a | (c3 & 0x00FFFFFFu);
-    TColor dc4 = a | (c4 & 0x00FFFFFFu);
+    TColor dc1 = PackTexColor(c1, a);
+    TColor dc2 = PackTexColor(c2, a);
+    TColor dc3 = PackTexColor(c3, a);
+    TColor dc4 = PackTexColor(c4, a);
     if (g_MarkVerts)
     {
         dc1 = dc1 & 0xFFFEFFFEu;
@@ -1297,7 +1306,7 @@ bool GR_Texture_Draw_Tiled(
         drawY  = (extTop + fmodf(y - extTop, tileH)) - tileH;
     }
 
-    unsigned int baseCol = PackAlphaByte(alpha) | (col & 0x00FFFFFFu);
+    unsigned int baseCol = PackTexColor(col, PackAlphaByte(alpha));
     unsigned int c0 = baseCol;
     unsigned int c1 = baseCol;
     unsigned int c2 = baseCol;

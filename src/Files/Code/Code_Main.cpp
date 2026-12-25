@@ -29,6 +29,7 @@ extern bool MemoryInWad(void* _pMem);
 
 #include "Files/Code/VMBuffer.h"
 #include "Files/Debug/Profiler.h"
+#include "Files/Javascript/Javascript.h"
 
 
 // Forward VM::Exec entry point (defined in Files/Code/VM_Exec.cpp)
@@ -40,7 +41,7 @@ public:
 };
 
 
-// External runtime / VM / JavaScript helpers
+// External runtime / VM helpers
 extern RFunction* g_pFunction;
 extern bool       g_fVMUse;
 extern bool       g_fIndexOutOfRange;
@@ -48,12 +49,6 @@ extern int        g_nIndexOutOfRange1;
 extern int        g_nIndexOutOfRange2;
 extern int        g_nMaxIndexRange1;
 extern int        g_nMaxIndexRange2;
-
-bool JS_IsCallable_Object(YYObjectBase* _pObj);
-bool JS_IsCallable(RValue& _val);
-void JS_GetProperty(YYObjectBase* _pObj, RValue* _pRes, const char* _pName);
-void Call_RValue(YYObjectBase* _pObj, RValue* _pRes, RValue* _pFunc, int _argc, RValue* _pArgs);
-void F_JS_ToNumber(RValue& _result, RValue& _val);
 
 // ============================================================================
 // Global code execution state (Files/Code/Code_Main.cpp:51-59, 915-917)

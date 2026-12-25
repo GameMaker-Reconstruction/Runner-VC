@@ -665,7 +665,11 @@ void* MemoryManager::ReAlloc(void* _pMem, size_t _size, const char* _pFile, int 
             if (fOtherMemBlock)
             {
                 dbg_csol.Output("Why are we reallocing a block that we didn't alloc?!\n");
+#if defined(_MSC_VER)
+                __debugbreak();
+#else
                 __builtin_trap();
+#endif
             }
         }
     }

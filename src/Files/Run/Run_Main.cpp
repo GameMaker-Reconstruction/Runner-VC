@@ -4,8 +4,10 @@
 // instance carryover, deferred instance list updates, frame pacing, and
 // telemetry/license verification.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <ctype.h>
 #include <math.h>
 #include <stdio.h>
@@ -72,7 +74,7 @@ extern bool        g_InterpolatePixels;
 extern bool        g_bWaitForDebuggerConnect;
 extern bool        g_fNoAudio;
 extern char*       g_pExecuteGame;
-extern const char* g_ProfileDumpFileName;
+extern char*       g_ProfileDumpFileName;
 extern int         g_ProfileDumpInterval;
 
 extern void        Effect_Clear();
@@ -85,10 +87,10 @@ extern bool        Extension_Finalize();
 
 extern void        GR_D3D_Set_Texture_Interpolation(bool _interpolate);
 extern void        GR_Text_ResetToDefault();
-extern void        GR_D3D_Reset();
+extern bool        GR_D3D_Reset();
 extern void        GR_D3D_PartialReset();
-extern void        GR_D3D_Start_Frame();
-extern void        GR_D3D_Finish_Frame(bool _swap);
+extern bool        GR_D3D_Start_Frame();
+extern bool        GR_D3D_Finish_Frame(bool _swap);
 
 extern void        Audio_StopAll(bool _pause);
 extern int         Audio_GetRecorderCount();

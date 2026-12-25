@@ -5,8 +5,10 @@
 // texture / data-structure inspection & poking, heap telemetry, profiler
 // integration, UDP discovery pinging, and debugger message loops.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <malloc.h>
 #include <stdarg.h>
 #include <stdint.h>
@@ -1147,12 +1149,24 @@ void Debug_QueryHeapMem(uint32& used, uint64& free)
 {
     used = 0;
     free = 0;
+#if defined(_WIN32)
+    _HEAPINFO hinfo;
+    hinfo._pentry = NULL;
+    while (_heapwalk(&hinfo) == _HEAPOK)
+    {
+        if (hinfo._useflag == _USEDENTRY)
+        {
+            used += (uint32)hinfo._size;
+        }
+    }
+#else
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     struct mallinfo mi = mallinfo();
 #pragma GCC diagnostic pop
     used = (uint32)(mi.hblkhd + mi.uordblks);
     free = (uint64)(int64)mi.fordblks;
+#endif
 }
 
 // ============================================================================

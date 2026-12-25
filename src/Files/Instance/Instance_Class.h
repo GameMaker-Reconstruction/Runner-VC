@@ -626,6 +626,9 @@ extern float                         g_GCinitialcollectionefficiency;
 extern int                           g_MaxGen;
 extern bool                          g_FirstTime;
 
+#ifdef GetRValue
+#undef GetRValue
+#endif
 RValue* GetRValue();
 void    FreeRValue(RValue* _pRV, RValue** _ppRVFreeList = NULL, RValue** _ppRVFreeListTail = NULL);
 

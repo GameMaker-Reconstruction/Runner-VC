@@ -5,16 +5,20 @@
 // Facebook, OS/device/GUI metrics, Base64/MD5/SHA1, analytics, Windows Phone
 // stubs, GML callback queue, platform stubs, constants, and OS built-in vars.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if !defined(_WIN32)
 #include <strings.h>
 
+#endif
 #include "Platform/common.h"
 #include "Platform/MemoryManager.h"
 #include "Platform/mutex.h"

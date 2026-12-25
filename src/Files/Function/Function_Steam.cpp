@@ -3,8 +3,10 @@
 // GML runtime wrapper functions for Steamworks overlay, cloud storage,
 // screenshots, user/DLC info, achievements/stats, leaderboards, and UGC.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <stdarg.h>
 
 #include "Platform/common.h"

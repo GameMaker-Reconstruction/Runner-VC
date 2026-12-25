@@ -5,8 +5,10 @@
 // Box2D joint creation, overlap queries, debug rendering, and LiquidFun
 // particle/particle-group management and rendering.
 // ============================================================================
+#if !defined(_WIN32)
 
 #include <alloca.h>
+#endif
 #include <math.h>
 #include <stdio.h>
 #include <string.h>

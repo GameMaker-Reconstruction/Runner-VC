@@ -81,6 +81,18 @@ public:
     static void Sleep(int sleepMilli);
 };
 
+#ifndef __CTHREADLOCALSTORAGE_DEFINED__
+#define __CTHREADLOCALSTORAGE_DEFINED__
+class CThreadLocalStorage
+{
+public:
+    static int   Alloc();
+    static void  Store(int key, void* value);
+    static void* Fetch(int key);
+    static void  Free(int key);
+};
+#endif
+
 YY_LAYOUT_ASSERT(sizeof(CThread) == 24, "CThread size mismatch");
 YY_LAYOUT_ASSERT(offsetof(CThread, m_hThread) == 0, "CThread::m_hThread offset mismatch");
 YY_LAYOUT_ASSERT(offsetof(CThread, m_errorCode) == 4, "CThread::m_errorCode offset mismatch");

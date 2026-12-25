@@ -5,9 +5,17 @@
 // ============================================================================
 
 #include <string.h>
+#if defined(_WIN32)
+#ifndef FD_SETSIZE
+#define FD_SETSIZE 1024
+#endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
 #include <sys/select.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#endif
 
 #include "Platform/common.h"
 #include "Platform/MemoryManager.h"

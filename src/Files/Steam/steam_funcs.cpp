@@ -4,7 +4,17 @@
 // function pointers.
 // ============================================================================
 
+#if defined(_WIN32)
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#else
 #include <dlfcn.h>
+#endif
 #include <stddef.h>
 
 #include "Platform/common.h"
@@ -38,6 +48,14 @@ static void* s_hLib = NULL;
 
 void* GetFunc(const char* pszFuncName)
 {
+#if defined(_WIN32)
+    void* pSym = (void*)GetProcAddress((HMODULE)s_hLib, pszFuncName);
+    if (pSym == NULL)
+    {
+        dbg_csol.Output("ERROR: Failed to find function %s :error %lu\n", pszFuncName, (unsigned long)GetLastError());
+    }
+    return pSym;
+#else
     dlerror();
     void* pSym = dlsym(s_hLib, pszFuncName);
     char* pErr = dlerror();
@@ -46,6 +64,7 @@ void* GetFunc(const char* pszFuncName)
         dbg_csol.Output("ERROR: Failed to find function %s :error %s\n", pszFuncName, pErr);
     }
     return pSym;
+#endif
 }
 
 // ============================================================================
@@ -75,6 +94,18 @@ bool InitFunctions()
 
 bool LoadSteamLib()
 {
+#if defined(_WIN32)
+    s_hLib = (void*)LoadLibraryA("steam_api.dll");
+    if (s_hLib != NULL)
+    {
+        InitFunctions();
+        return true;
+    }
+
+    dbg_csol.Output("Error: Failed to load steam_api.dll: %lu\n", (unsigned long)GetLastError());
+    g_pSteamErrorMsg = "Error loading steam_api.dll";
+    return false;
+#else
     s_hLib = dlopen("libsteam_api.so", RTLD_LAZY);
     if (s_hLib != NULL)
     {
@@ -86,6 +117,7 @@ bool LoadSteamLib()
     dbg_csol.Output("Error: Failed to load libsteam_api.so: %s\n", pErr);
     g_pSteamErrorMsg = "Error loading libsteam_api.so";
     return false;
+#endif
 }
 
 // ============================================================================
@@ -96,6 +128,11 @@ void UnloadSteamLib()
 {
     if (s_hLib != NULL)
     {
+#if defined(_WIN32)
+        FreeLibrary((HMODULE)s_hLib);
+#else
         dlclose(s_hLib);
+#endif
+        s_hLib = NULL;
     }
 }
