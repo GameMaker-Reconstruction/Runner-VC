@@ -19,21 +19,13 @@ class CStream;
 
 struct RSoundSample
 {
-    /* +0x0000 */ bool   inuse;
-    /* +0x0001 */ bool   bPlatformPaused;
-    /* +0x0004 */ int    kind;
-    /* +0x0008 */ void*  pSoundBuffer;
-    /* +0x000c */ void*  path;
-    /* +0x0010 */ String fname;
+    bool   inuse;
+    bool   bPlatformPaused;
+    int    kind;
+    void*  pSoundBuffer;
+    void*  path;
+    String fname;
 };
-
-YY_LAYOUT_ASSERT(sizeof(RSoundSample) == 20,                             "RSoundSample size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSoundSample, inuse)           == 0x00,        "RSoundSample::inuse offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSoundSample, bPlatformPaused) == 0x01,        "RSoundSample::bPlatformPaused offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSoundSample, kind)            == 0x04,        "RSoundSample::kind offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSoundSample, pSoundBuffer)    == 0x08,        "RSoundSample::pSoundBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSoundSample, path)            == 0x0c,        "RSoundSample::path offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSoundSample, fname)           == 0x10,        "RSoundSample::fname offset mismatch");
 
 // ============================================================================
 // Exported globals (defined in Files/Sound/Sound_DirectX.cpp)

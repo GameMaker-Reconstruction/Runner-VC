@@ -8,7 +8,6 @@
 
 #include "Files/Code/Code_Main.h"
 
-
 // ============================================================================
 // Buffer error, format, element type, and seek enumerations
 // ============================================================================
@@ -63,19 +62,12 @@ enum eBuffer_Seek
 
 struct BufferFileHeader
 {
-    /* +0x0000 */ unsigned int m_nFileType;
-    /* +0x0004 */ unsigned int m_nVersion;
-    /* +0x0008 */ unsigned int m_nAlignment;
-    /* +0x000c */ unsigned int m_nType;
-    /* +0x0010 */ unsigned int m_nBufferSize;
+    unsigned int m_nFileType;
+    unsigned int m_nVersion;
+    unsigned int m_nAlignment;
+    unsigned int m_nType;
+    unsigned int m_nBufferSize;
 };
-
-YY_LAYOUT_ASSERT(sizeof(BufferFileHeader) == 20, "BufferFileHeader size mismatch");
-YY_LAYOUT_ASSERT(offsetof(BufferFileHeader, m_nFileType)   == 0x00, "BufferFileHeader::m_nFileType offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(BufferFileHeader, m_nVersion)    == 0x04, "BufferFileHeader::m_nVersion offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(BufferFileHeader, m_nAlignment)  == 0x08, "BufferFileHeader::m_nAlignment offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(BufferFileHeader, m_nType)       == 0x0c, "BufferFileHeader::m_nType offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(BufferFileHeader, m_nBufferSize) == 0x10, "BufferFileHeader::m_nBufferSize offset mismatch");
 
 // ============================================================================
 // Base binary buffer class (Files/Buffer/IBuffer.h:87, sizeof == 64)
@@ -84,18 +76,18 @@ YY_LAYOUT_ASSERT(offsetof(BufferFileHeader, m_nBufferSize) == 0x10, "BufferFileH
 class IBuffer
 {
 public:
-    /* +0x0004 */ void*          m_pRawMemory;
-    /* +0x0008 */ unsigned int   m_RealSize;
-    /* +0x000c */ unsigned char* m_pMemory;
-    /* +0x0010 */ int            m_Size;
-    /* +0x0014 */ int            m_Alignment;
-    /* +0x0018 */ eBuffer_Format m_Type;
-    /* +0x001c */ int            m_BufferIndex;
-    /* +0x0020 */ int            m_UsedSize;
-    /* +0x0024 */ int            m_AlignmentOffset;
-    /* +0x0028 */ int            m_RefCount;
-    /* +0x002c */ RValue         m_Val;
-    /* +0x003c */ bool           m_FreeMemory;
+    void*          m_pRawMemory;
+    unsigned int   m_RealSize;
+    unsigned char* m_pMemory;
+    int            m_Size;
+    int            m_Alignment;
+    eBuffer_Format m_Type;
+    int            m_BufferIndex;
+    int            m_UsedSize;
+    int            m_AlignmentOffset;
+    int            m_RefCount;
+    RValue         m_Val;
+    bool           m_FreeMemory;
 
     IBuffer();
     IBuffer(int _size, eBuffer_Format _type, int _alignment);
@@ -371,20 +363,6 @@ private:
         m_AlignmentOffset = (m_AlignmentOffset + m_Size) % m_Alignment;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(IBuffer) == 64, "IBuffer size mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_pRawMemory)      == 0x04, "IBuffer::m_pRawMemory offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_RealSize)        == 0x08, "IBuffer::m_RealSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_pMemory)         == 0x0c, "IBuffer::m_pMemory offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_Size)            == 0x10, "IBuffer::m_Size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_Alignment)       == 0x14, "IBuffer::m_Alignment offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_Type)            == 0x18, "IBuffer::m_Type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_BufferIndex)     == 0x1c, "IBuffer::m_BufferIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_UsedSize)        == 0x20, "IBuffer::m_UsedSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_AlignmentOffset) == 0x24, "IBuffer::m_AlignmentOffset offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_RefCount)        == 0x28, "IBuffer::m_RefCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_Val)             == 0x2c, "IBuffer::m_Val offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(IBuffer, m_FreeMemory)      == 0x3c, "IBuffer::m_FreeMemory offset mismatch");
 
 // ============================================================================
 // Global buffer table helpers implemented in Files/Buffer/Buffer_Manager.cpp

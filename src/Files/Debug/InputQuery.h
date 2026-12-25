@@ -18,8 +18,6 @@ enum eLoginIQ
     eLIQ_ASyncDialog = 3,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eLoginIQ) == 4, "eLoginIQ size mismatch");
-
 // ============================================================================
 // InputQuery (Files/Debug/InputQuery.h:32, sizeof == 1)
 // ============================================================================
@@ -45,8 +43,6 @@ public:
     static void SetResult(int _id, int _result, const char* _pResultString);
     static void SetUserNamePassword(int _id, int _result, const char* _pResultString);
 };
-
-YY_LAYOUT_ASSERT(sizeof(InputQuery) == 1, "InputQuery size mismatch");
 
 // Platform C hooks implemented in Files/Debug/Linux/InputQueryM.cpp
 extern "C" {

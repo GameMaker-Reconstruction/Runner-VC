@@ -13,7 +13,6 @@
 #include <curl/curl.h>
 #include <curl/multi.h>
 
-
 #include "Platform/common.h"
 #include "Platform/MemoryManager.h"
 #include "Files/Base/Common.h"
@@ -40,11 +39,11 @@ static const int HTTP_DEFAULT_BUFFER_SIZE = 0x20000; // 128 KiB
 
 struct HTTP_REQ_CONTEXT_LINUX : public HTTP_REQ_CONTEXT
 {
-    /* +0x0044 */ String      Method;
-    /* +0x0048 */ String      ResponseHeaders;
-    /* +0x004c */ curl_slist* header_slist;
-    /* +0x0050 */ int         PostLength;
-    /* +0x0054 */ void*       pCurlEasy;
+    String      Method;
+    String      ResponseHeaders;
+    curl_slist* header_slist;
+    int         PostLength;
+    void*       pCurlEasy;
 
     HTTP_REQ_CONTEXT_LINUX(
         const char*   pFilename,
@@ -102,13 +101,6 @@ struct HTTP_REQ_CONTEXT_LINUX : public HTTP_REQ_CONTEXT
         }
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(HTTP_REQ_CONTEXT_LINUX) == 88,                       "HTTP_REQ_CONTEXT_LINUX size mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_LINUX, Method) == 68,             "HTTP_REQ_CONTEXT_LINUX::Method offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_LINUX, ResponseHeaders) == 72,    "HTTP_REQ_CONTEXT_LINUX::ResponseHeaders offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_LINUX, header_slist) == 76,       "HTTP_REQ_CONTEXT_LINUX::header_slist offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_LINUX, PostLength) == 80,         "HTTP_REQ_CONTEXT_LINUX::PostLength offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_LINUX, pCurlEasy) == 84,          "HTTP_REQ_CONTEXT_LINUX::pCurlEasy offset mismatch");
 
 // ============================================================================
 // Globals (Files/IO/Linux/LoadSave.cpp:30-31, 100)

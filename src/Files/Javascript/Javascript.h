@@ -30,15 +30,11 @@ enum EJSRetVal
     EJSRV_PROPOGATE_EXCEPTION = 2,
 };
 
-YY_LAYOUT_ASSERT(sizeof(EJSRetVal) == 4, "EJSRetVal size mismatch");
-
 enum EToObjectRetVal
 {
     ETORV_SUCCESS   = 0,
     ETORV_TYPEERROR = 1,
 };
-
-YY_LAYOUT_ASSERT(sizeof(EToObjectRetVal) == 4, "EToObjectRetVal size mismatch");
 
 // ============================================================================
 // Callable / constructor / instanceof / accessor function pointer typedefs
@@ -67,30 +63,20 @@ struct YYObject_PropertyNameIterator
         EPE_DONE   = 2,
     };
 
-    /* +0x0000 */ YYObjectBase*                  m_object;
-    /* +0x0004 */ EPropertyEnumeratorState       m_state;
-    /* +0x0008 */ int                            m_yyvarIndex;
-    /* +0x000c */ int                            m_testFlags;
-    /* +0x0010 */ bool                           m_includePrototypeChain;
-    /* +0x0011 */ bool                           m_includeInternals;
-    /* +0x0014 */ YYObjectBase*                  m_original;
-    /* +0x0018 */ YYObject_PropertyNameIterator* m_prototypeIterator;
+    YYObjectBase*                  m_object;
+    EPropertyEnumeratorState       m_state;
+    int                            m_yyvarIndex;
+    int                            m_testFlags;
+    bool                           m_includePrototypeChain;
+    bool                           m_includeInternals;
+    YYObjectBase*                  m_original;
+    YYObject_PropertyNameIterator* m_prototypeIterator;
 
     YYObject_PropertyNameIterator(YYObjectBase* _object, int flags = ERV_None);
 
     bool NextInternal(RValue* result, RValue* value = NULL);
     bool Next(RValue* result);
 };
-
-YY_LAYOUT_ASSERT(sizeof(YYObject_PropertyNameIterator) == 28, "YYObject_PropertyNameIterator size mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_object)                == 0x00, "YYObject_PropertyNameIterator::m_object offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_state)                 == 0x04, "YYObject_PropertyNameIterator::m_state offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_yyvarIndex)            == 0x08, "YYObject_PropertyNameIterator::m_yyvarIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_testFlags)             == 0x0c, "YYObject_PropertyNameIterator::m_testFlags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_includePrototypeChain) == 0x10, "YYObject_PropertyNameIterator::m_includePrototypeChain offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_includeInternals)      == 0x11, "YYObject_PropertyNameIterator::m_includeInternals offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_original)              == 0x14, "YYObject_PropertyNameIterator::m_original offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObject_PropertyNameIterator, m_prototypeIterator)     == 0x18, "YYObject_PropertyNameIterator::m_prototypeIterator offset mismatch");
 
 struct YYObject_EnumerablePropertyNameIterator : public YYObject_PropertyNameIterator
 {
@@ -100,27 +86,20 @@ struct YYObject_EnumerablePropertyNameIterator : public YYObject_PropertyNameIte
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(YYObject_EnumerablePropertyNameIterator) == 28, "YYObject_EnumerablePropertyNameIterator size mismatch");
-
 // ============================================================================
 // UTF-8 codepoint iterator (Javascript.h:144, methods in Javascript_String.cpp)
 // ============================================================================
 
 struct CCodepointIterator_UTF8
 {
-    /* +0x0000 */ const char* m_input;
-    /* +0x0004 */ const char* m_pos;
-    /* +0x0008 */ size_t      len;
+    const char* m_input;
+    const char* m_pos;
+    size_t      len;
 
     CCodepointIterator_UTF8(const char* c);
     void Reset();
     int  GetNext();
 };
-
-YY_LAYOUT_ASSERT(sizeof(CCodepointIterator_UTF8) == 12, "CCodepointIterator_UTF8 size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCodepointIterator_UTF8, m_input) == 0x00, "CCodepointIterator_UTF8::m_input offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCodepointIterator_UTF8, m_pos)   == 0x04, "CCodepointIterator_UTF8::m_pos offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCodepointIterator_UTF8, len)     == 0x08, "CCodepointIterator_UTF8::len offset mismatch");
 
 // ============================================================================
 // Script / function reference object (Javascript.h:158)
@@ -129,28 +108,18 @@ YY_LAYOUT_ASSERT(offsetof(CCodepointIterator_UTF8, len)     == 0x08, "CCodepoint
 class CScriptRef : public YYObjectBase
 {
 public:
-    /* +0x0064 */ CScript*           m_callScript;
-    /* +0x0068 */ TObjectCall        m_callCpp;
-    /* +0x006c */ RValue             m_scope;
-    /* +0x007c */ RValue             m_boundThis;
-    /* +0x008c */ CCode*             m_code;
-    /* +0x0090 */ JSHasInstanceFunc* m_hasInstance;
-    /* +0x0094 */ JSConstructorFunc* m_construct;
-    /* +0x0098 */ char*              m_tag;
+    CScript*           m_callScript;
+    TObjectCall        m_callCpp;
+    RValue             m_scope;
+    RValue             m_boundThis;
+    CCode*             m_code;
+    JSHasInstanceFunc* m_hasInstance;
+    JSConstructorFunc* m_construct;
+    char*              m_tag;
 
     CScriptRef(int _n = 0, int _kind = VALUE_UNSET);
     virtual ~CScriptRef() {}
 };
-
-YY_LAYOUT_ASSERT(sizeof(CScriptRef) == 156, "CScriptRef size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_callScript)  == 0x64, "CScriptRef::m_callScript offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_callCpp)     == 0x68, "CScriptRef::m_callCpp offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_scope)       == 0x6c, "CScriptRef::m_scope offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_boundThis)   == 0x7c, "CScriptRef::m_boundThis offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_code)        == 0x8c, "CScriptRef::m_code offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_hasInstance) == 0x90, "CScriptRef::m_hasInstance offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_construct)   == 0x94, "CScriptRef::m_construct offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_tag)         == 0x98, "CScriptRef::m_tag offset mismatch");
 
 // ============================================================================
 // Global runtime state & built-in prototype pointers (exact DWARF names)

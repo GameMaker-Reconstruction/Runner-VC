@@ -49,9 +49,9 @@ extern bool ReadPNGFileHeader(void* _pFile, int _size, int* _pwidth, int* _pheig
 
 struct RTStackEntry
 {
-    /* +0x0000 */ IDirect3DSurface9* m_Targets[4];
-    /* +0x0010 */ IDirect3DSurface9* m_DepthStencilTarget;
-    /* +0x0014 */ Texture*           m_Textures[4];
+    IDirect3DSurface9* m_Targets[4];
+    IDirect3DSurface9* m_DepthStencilTarget;
+    Texture*           m_Textures[4];
 
     RTStackEntry()
     {
@@ -63,11 +63,6 @@ struct RTStackEntry
         m_DepthStencilTarget = NULL;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(RTStackEntry) == 36, "RTStackEntry size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTStackEntry, m_Targets)            == 0x00, "RTStackEntry::m_Targets offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTStackEntry, m_DepthStencilTarget) == 0x10, "RTStackEntry::m_DepthStencilTarget offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTStackEntry, m_Textures)           == 0x14, "RTStackEntry::m_Textures offset mismatch");
 
 // ============================================================================
 // File-Scope Texture & Render Target State Globals

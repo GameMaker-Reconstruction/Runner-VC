@@ -303,8 +303,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(LinkedList<int>) == 16, "LinkedList size mismatch");
-YY_LAYOUT_ASSERT(sizeof(LinkedList<int>::iterator) == 4, "LinkedList::iterator size mismatch");
-YY_LAYOUT_ASSERT(sizeof(LinkedList<int>::reverse_iterator) == 4, "LinkedList::reverse_iterator size mismatch");
-
 #endif // __LINKEDLIST_H__

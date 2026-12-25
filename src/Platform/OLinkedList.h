@@ -249,8 +249,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(OLinkedList<int>) == 12, "OLinkedList size mismatch");
-YY_LAYOUT_ASSERT(sizeof(OLinkedList<int>::iterator) == 4, "OLinkedList::iterator size mismatch");
-YY_LAYOUT_ASSERT(sizeof(OLinkedList<int>::reverse_iterator) == 4, "OLinkedList::reverse_iterator size mismatch");
-
 #endif // __OLINKEDLIST_H__

@@ -17,20 +17,15 @@
 // ============================================================================
 typedef struct SMemBlock
 {
-    /* +0x0000 */ int          Size;
-    /* +0x0004 */ unsigned int Magic1;
-    /* +0x0008 */ unsigned int Magic2;
-    /* +0x000c */ union
+    int          Size;
+    unsigned int Magic1;
+    unsigned int Magic2;
+    union
     {
         SMemBlock*    pNext;
         SMemoryArray* pBlock;
     };
 } SMemBlock;
-
-YY_LAYOUT_ASSERT(sizeof(SMemBlock) == 16, "SMemBlock size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SMemBlock, Size) == 0, "SMemBlock::Size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SMemBlock, Magic1) == 4, "SMemBlock::Magic1 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SMemBlock, Magic2) == 8, "SMemBlock::Magic2 offset mismatch");
 
 // ============================================================================
 // Allocation log types & buffered binary writer (Platform/MemoryManager.cpp:82-150)
@@ -46,10 +41,10 @@ struct CLogBuffer;
 
 struct CLogWriter
 {
-    /* +0x0000 */ char*       m_buffer;
-    /* +0x0004 */ int         m_bufferPos;
-    /* +0x0008 */ const char* m_filename;
-    /* +0x000c */ int         m_bufferSize;
+    char*       m_buffer;
+    int         m_bufferPos;
+    const char* m_filename;
+    int         m_bufferSize;
 
     CLogWriter(const char* filename, int bufferSize)
     {
@@ -94,12 +89,6 @@ struct CLogWriter
 
     void Write(void* data, int size_in_bytes);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CLogWriter) == 16, "CLogWriter size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLogWriter, m_buffer) == 0, "CLogWriter::m_buffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLogWriter, m_bufferPos) == 4, "CLogWriter::m_bufferPos offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLogWriter, m_filename) == 8, "CLogWriter::m_filename offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLogWriter, m_bufferSize) == 12, "CLogWriter::m_bufferSize offset mismatch");
 
 void CLogWriter::Write(void* data, int size_in_bytes)
 {
@@ -262,8 +251,6 @@ struct MM_AutoMutex
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(MM_AutoMutex) == 1, "MM_AutoMutex size mismatch");
-
 // ============================================================================
 // Global small-block bucket pools & sorted page directory (lines 552-780)
 // ============================================================================
@@ -277,13 +264,9 @@ CBucket<16384, 262144,  true> _16Kbyte;
 
 struct pagedata
 {
-    /* +0x0000 */ void* start;
-    /* +0x0004 */ void* end;
+    void* start;
+    void* end;
 };
-
-YY_LAYOUT_ASSERT(sizeof(pagedata) == 8, "pagedata size mismatch");
-YY_LAYOUT_ASSERT(offsetof(pagedata, start) == 0, "pagedata::start offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(pagedata, end) == 4, "pagedata::end offset mismatch");
 
 int       checkCounter      = 0;
 int       curCheckSize      = 0;

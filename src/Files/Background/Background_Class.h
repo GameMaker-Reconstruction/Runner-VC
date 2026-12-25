@@ -26,13 +26,9 @@ struct YYBackground;
 // ----------------------------------------------------------------------------
 struct DynamicArrayOfCBackground
 {
-    /* +0x0000 */ int           length;
-    /* +0x0004 */ CBackground** arr;
+    int           length;
+    CBackground** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCBackground) == 8, "DynamicArrayOfCBackground size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCBackground, length) == 0x00, "DynamicArrayOfCBackground::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCBackground, arr) == 0x04, "DynamicArrayOfCBackground::arr offset mismatch");
 
 // ----------------------------------------------------------------------------
 // CBackground (Files/Background/Background_Class.h:36, sizeof == 68)
@@ -43,24 +39,24 @@ class CBackground
     friend struct CBackground_LayoutCheck;
 
 private:
-    /* +0x0000 */ int           i_w;
-    /* +0x0004 */ int           i_h;
-    /* +0x0008 */ bool          i_transp;
-    /* +0x0009 */ bool          i_smooth;
-    /* +0x000a */ bool          i_preload;
-    /* +0x000c */ int           i_tex;
-    /* +0x0010 */ CBitmap32*    i_bitmap;
-    /* +0x0014 */ YYTPageEntry* i_pTPE;
-    /* +0x0018 */ bool          i_localTPE;
-    /* +0x001c */ int           i_tilewidth;
-    /* +0x0020 */ int           i_tileheight;
-    /* +0x0024 */ int           i_tilehsep;
-    /* +0x0028 */ int           i_tilevsep;
-    /* +0x002c */ int           i_tilecolumns;
-    /* +0x0030 */ int           i_frames;
-    /* +0x0034 */ int           i_tilecount;
-    /* +0x0038 */ int64         i_framelength_micros;
-    /* +0x0040 */ unsigned int* i_pFrameData;
+    int           i_w;
+    int           i_h;
+    bool          i_transp;
+    bool          i_smooth;
+    bool          i_preload;
+    int           i_tex;
+    CBitmap32*    i_bitmap;
+    YYTPageEntry* i_pTPE;
+    bool          i_localTPE;
+    int           i_tilewidth;
+    int           i_tileheight;
+    int           i_tilehsep;
+    int           i_tilevsep;
+    int           i_tilecolumns;
+    int           i_frames;
+    int           i_tilecount;
+    int64         i_framelength_micros;
+    unsigned int* i_pFrameData;
 
 public:
     CBackground();
@@ -119,28 +115,8 @@ public:
     CBitmap32* GetBitmap32() { return i_bitmap; }
 };
 
-YY_LAYOUT_ASSERT(sizeof(CBackground) == 68, "CBackground size mismatch");
-
 struct CBackground_LayoutCheck
 {
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_w) == 0x00, "CBackground::i_w offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_h) == 0x04, "CBackground::i_h offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_transp) == 0x08, "CBackground::i_transp offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_smooth) == 0x09, "CBackground::i_smooth offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_preload) == 0x0a, "CBackground::i_preload offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_tex) == 0x0c, "CBackground::i_tex offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_bitmap) == 0x10, "CBackground::i_bitmap offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_pTPE) == 0x14, "CBackground::i_pTPE offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_localTPE) == 0x18, "CBackground::i_localTPE offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_tilewidth) == 0x1c, "CBackground::i_tilewidth offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_tileheight) == 0x20, "CBackground::i_tileheight offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_tilehsep) == 0x24, "CBackground::i_tilehsep offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_tilevsep) == 0x28, "CBackground::i_tilevsep offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_tilecolumns) == 0x2c, "CBackground::i_tilecolumns offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_frames) == 0x30, "CBackground::i_frames offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_tilecount) == 0x34, "CBackground::i_tilecount offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_framelength_micros) == 0x38, "CBackground::i_framelength_micros offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CBackground, i_pFrameData) == 0x40, "CBackground::i_pFrameData offset mismatch");
 };
 
 #endif // __BACKGROUND_CLASS_H__

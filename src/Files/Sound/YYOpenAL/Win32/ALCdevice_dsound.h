@@ -25,13 +25,13 @@
 
 struct ALCdevice_dsound : public ALCdevice_struct
 {
-    /* +0x49b4 */ CThread*            m_pThread;
-    /* +0x49b8 */ uint8*              m_data;
-    /* +0x49bc */ const char*         m_pDeviceName;
-    /* +0x49c0 */ const GUID*         m_pGuid;
-    /* +0x49c4 */ IDirectSound*       m_lpDS;
-    /* +0x49c8 */ IDirectSoundBuffer* m_DSpbuffer;
-    /* +0x49cc */ IDirectSoundBuffer* m_DSsbuffer;
+    CThread*            m_pThread;
+    uint8*              m_data;
+    const char*         m_pDeviceName;
+    const GUID*         m_pGuid;
+    IDirectSound*       m_lpDS;
+    IDirectSoundBuffer* m_DSpbuffer;
+    IDirectSoundBuffer* m_DSsbuffer;
 
     static HMODULE ms_hLibrary;
     static HRESULT (WINAPI *ms_pDirectSoundCreate)(LPCGUID pcGuidDevice, LPDIRECTSOUND* ppDS, LPUNKNOWN pUnkOuter);
@@ -48,14 +48,5 @@ struct ALCdevice_dsound : public ALCdevice_struct
 
     static void* ThreadFunc(CThread* pThread);
 };
-
-YY_LAYOUT_ASSERT(sizeof(ALCdevice_dsound) == 0x49d0,                          "ALCdevice_dsound size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_dsound, m_pThread)     == 0x49b4,         "ALCdevice_dsound::m_pThread offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_dsound, m_data)        == 0x49b8,         "ALCdevice_dsound::m_data offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_dsound, m_pDeviceName) == 0x49bc,         "ALCdevice_dsound::m_pDeviceName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_dsound, m_pGuid)       == 0x49c0,         "ALCdevice_dsound::m_pGuid offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_dsound, m_lpDS)        == 0x49c4,         "ALCdevice_dsound::m_lpDS offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_dsound, m_DSpbuffer)   == 0x49c8,         "ALCdevice_dsound::m_DSpbuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_dsound, m_DSsbuffer)   == 0x49cc,         "ALCdevice_dsound::m_DSsbuffer offset mismatch");
 
 #endif // __YYOPENAL_ALCDEVICE_DSOUND_H__

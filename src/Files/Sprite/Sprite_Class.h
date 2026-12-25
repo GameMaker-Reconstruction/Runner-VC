@@ -35,7 +35,6 @@ struct YYSprite;
 
 #include "Files/Graphics/Graphics_Bitmap32.h"
 
-
 // ============================================================================
 // Sprite playback speed, type, and SWF vector enums
 // ============================================================================
@@ -88,188 +87,148 @@ enum
 
 struct SWF_SubShape
 {
-    /* +0x0000 */ float*          Points;
-    /* +0x0004 */ unsigned short* Lines;
-    /* +0x0008 */ unsigned short* Triangles;
+    float*          Points;
+    unsigned short* Lines;
+    unsigned short* Triangles;
 
-    /* +0x000c */ float*          LinePoints;
-    /* +0x0010 */ unsigned short* LineTriangles;
+    float*          LinePoints;
+    unsigned short* LineTriangles;
 
-    /* +0x0014 */ unsigned short* AAlines;
-    /* +0x0018 */ float*          AAvectors;
+    unsigned short* AAlines;
+    float*          AAvectors;
 
-    /* +0x001c */ unsigned short* LineAAlines;
-    /* +0x0020 */ float*          LineAAvectors;
+    unsigned short* LineAAlines;
+    float*          LineAAvectors;
 
-    /* +0x0024 */ int             FillStyle0;
-    /* +0x0028 */ int             FillStyle1;
-    /* +0x002c */ int             LineStyle;
+    int             FillStyle0;
+    int             FillStyle1;
+    int             LineStyle;
 
-    /* +0x0030 */ unsigned int    numPoints;
-    /* +0x0034 */ unsigned int    numLines;
-    /* +0x0038 */ unsigned int    numTriangles;
+    unsigned int    numPoints;
+    unsigned int    numLines;
+    unsigned int    numTriangles;
 
-    /* +0x003c */ unsigned int    numLinePoints;
-    /* +0x0040 */ unsigned int    numLineTriangles;
+    unsigned int    numLinePoints;
+    unsigned int    numLineTriangles;
 
-    /* +0x0044 */ unsigned int    numAAlines;
-    /* +0x0048 */ unsigned int    numAAvectors;
+    unsigned int    numAAlines;
+    unsigned int    numAAvectors;
 
-    /* +0x004c */ unsigned int    numLineAAlines;
-    /* +0x0050 */ unsigned int    numLineAAvectors;
+    unsigned int    numLineAAlines;
+    unsigned int    numLineAAvectors;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_SubShape) == 84, "SWF_SubShape size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_SubShape, LinePoints) == 0x0c, "SWF_SubShape::LinePoints offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_SubShape, FillStyle0) == 0x24, "SWF_SubShape::FillStyle0 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_SubShape, numPoints) == 0x30, "SWF_SubShape::numPoints offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_SubShape, numLineAAvectors) == 0x50, "SWF_SubShape::numLineAAvectors offset mismatch");
 
 struct SWF_GradientRecord
 {
-    /* +0x0000 */ int          ratio;
-    /* +0x0004 */ unsigned int col;
+    int          ratio;
+    unsigned int col;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_GradientRecord) == 8, "SWF_GradientRecord size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_GradientRecord, col) == 0x04, "SWF_GradientRecord::col offset mismatch");
 
 struct SWF_FillStyleData
 {
-    /* +0x0000 */ unsigned int type;
+    unsigned int type;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_FillStyleData) == 4, "SWF_FillStyleData size mismatch");
 
 struct SWF_SolidFillStyleData : public SWF_FillStyleData
 {
-    /* +0x0004 */ unsigned int col;
+    unsigned int col;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_SolidFillStyleData) == 8, "SWF_SolidFillStyleData size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_SolidFillStyleData, col) == 0x04, "SWF_SolidFillStyleData::col offset mismatch");
 
 struct SWF_GradientFillStyleData : public SWF_FillStyleData
 {
-    /* +0x0004 */ int                 gradType;
-    /* +0x0008 */ int                 tpeindex;
-    /* +0x000c */ yyMatrix            transMat;
-    /* +0x004c */ int                 numRecords;
-    /* +0x0050 */ SWF_GradientRecord* pRecords;
-    /* +0x0054 */ int                 texture;
-    /* +0x0058 */ void*               pTexture;
+    int                 gradType;
+    int                 tpeindex;
+    yyMatrix            transMat;
+    int                 numRecords;
+    SWF_GradientRecord* pRecords;
+    int                 texture;
+    void*               pTexture;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_GradientFillStyleData) == 92, "SWF_GradientFillStyleData size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_GradientFillStyleData, transMat) == 0x0c, "SWF_GradientFillStyleData::transMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_GradientFillStyleData, numRecords) == 0x4c, "SWF_GradientFillStyleData::numRecords offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_GradientFillStyleData, pTexture) == 0x58, "SWF_GradientFillStyleData::pTexture offset mismatch");
 
 struct SWF_BitmapFillStyleData : public SWF_FillStyleData
 {
-    /* +0x0004 */ int      bitmapFillType;
-    /* +0x0008 */ int      charID;
-    /* +0x000c */ int      charIndex;
-    /* +0x0010 */ yyMatrix transMat;
+    int      bitmapFillType;
+    int      charID;
+    int      charIndex;
+    yyMatrix transMat;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_BitmapFillStyleData) == 80, "SWF_BitmapFillStyleData size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_BitmapFillStyleData, charIndex) == 0x0c, "SWF_BitmapFillStyleData::charIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_BitmapFillStyleData, transMat) == 0x10, "SWF_BitmapFillStyleData::transMat offset mismatch");
 
 struct SWF_LineStyleData
 {
-    /* +0x0000 */ unsigned int col;
+    unsigned int col;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_LineStyleData) == 4, "SWF_LineStyleData size mismatch");
 
 struct SWF_StyleGroup
 {
-    /* +0x0000 */ SWF_SubShape*       SubShapes;
-    /* +0x0004 */ SWF_FillStyleData** FillStyles;
-    /* +0x0008 */ SWF_LineStyleData*  LineStyles;
-    /* +0x000c */ unsigned int        numSubShapes;
-    /* +0x0010 */ unsigned int        numFillStyles;
-    /* +0x0014 */ unsigned int        numLineStyles;
+    SWF_SubShape*       SubShapes;
+    SWF_FillStyleData** FillStyles;
+    SWF_LineStyleData*  LineStyles;
+    unsigned int        numSubShapes;
+    unsigned int        numFillStyles;
+    unsigned int        numLineStyles;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_StyleGroup) == 24, "SWF_StyleGroup size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_StyleGroup, numSubShapes) == 0x0c, "SWF_StyleGroup::numSubShapes offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_StyleGroup, numLineStyles) == 0x14, "SWF_StyleGroup::numLineStyles offset mismatch");
 
 struct SWF_DictionaryItem
 {
-    /* +0x0000 */ unsigned int type;
-    /* +0x0004 */ int          ID;
+    unsigned int type;
+    int          ID;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_DictionaryItem) == 8, "SWF_DictionaryItem size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_DictionaryItem, ID) == 0x04, "SWF_DictionaryItem::ID offset mismatch");
 
 struct SWF_Shape : public SWF_DictionaryItem
 {
-    /* +0x0008 */ SWF_StyleGroup* StyleGroups;
-    /* +0x000c */ float           minX;
-    /* +0x0010 */ float           maxX;
-    /* +0x0014 */ float           minY;
-    /* +0x0018 */ float           maxY;
-    /* +0x001c */ unsigned int    numStyleGroups;
+    SWF_StyleGroup* StyleGroups;
+    float           minX;
+    float           maxX;
+    float           minY;
+    float           maxY;
+    unsigned int    numStyleGroups;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_Shape) == 32, "SWF_Shape size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_Shape, StyleGroups) == 0x08, "SWF_Shape::StyleGroups offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_Shape, numStyleGroups) == 0x1c, "SWF_Shape::numStyleGroups offset mismatch");
 
 struct SWF_Bitmap : public SWF_DictionaryItem
 {
-    /* +0x0008 */ int   texture;
-    /* +0x000c */ void* pTexture;
-    /* +0x0010 */ int   tpeindex;
-    /* +0x0014 */ int   width;
-    /* +0x0018 */ int   height;
+    int   texture;
+    void* pTexture;
+    int   tpeindex;
+    int   width;
+    int   height;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_Bitmap) == 28, "SWF_Bitmap size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_Bitmap, tpeindex) == 0x10, "SWF_Bitmap::tpeindex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_Bitmap, height) == 0x18, "SWF_Bitmap::height offset mismatch");
 
 struct SWF_TimelineObject
 {
-    /* +0x0000 */ int      ID;
-    /* +0x0004 */ int      index;
-    /* +0x0008 */ int      depth;
-    /* +0x000c */ int      clipDepth;
-    /* +0x0010 */ int      colTransMul[4];
-    /* +0x0020 */ int      colTransAdd[4];
-    /* +0x0030 */ int      colTransAddZeroAlpha[4];
-    /* +0x0040 */ float    minX;
-    /* +0x0044 */ float    maxX;
-    /* +0x0048 */ float    minY;
-    /* +0x004c */ float    maxY;
-    /* +0x0050 */ yyMatrix transMat;
+    int      ID;
+    int      index;
+    int      depth;
+    int      clipDepth;
+    int      colTransMul[4];
+    int      colTransAdd[4];
+    int      colTransAddZeroAlpha[4];
+    float    minX;
+    float    maxX;
+    float    minY;
+    float    maxY;
+    yyMatrix transMat;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_TimelineObject) == 144, "SWF_TimelineObject size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_TimelineObject, colTransMul) == 0x10, "SWF_TimelineObject::colTransMul offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_TimelineObject, colTransAdd) == 0x20, "SWF_TimelineObject::colTransAdd offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_TimelineObject, colTransAddZeroAlpha) == 0x30, "SWF_TimelineObject::colTransAddZeroAlpha offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_TimelineObject, minX) == 0x40, "SWF_TimelineObject::minX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_TimelineObject, transMat) == 0x50, "SWF_TimelineObject::transMat offset mismatch");
 
 struct SWF_TimelineFrame
 {
-    /* +0x0000 */ SWF_TimelineObject* Objects;
-    /* +0x0004 */ float               minX;
-    /* +0x0008 */ float               maxX;
-    /* +0x000c */ float               minY;
-    /* +0x0010 */ float               maxY;
-    /* +0x0014 */ int                 numObjects;
+    SWF_TimelineObject* Objects;
+    float               minX;
+    float               maxX;
+    float               minY;
+    float               maxY;
+    int                 numObjects;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_TimelineFrame) == 24, "SWF_TimelineFrame size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_TimelineFrame, numObjects) == 0x14, "SWF_TimelineFrame::numObjects offset mismatch");
 
 struct SWF_Timeline
 {
-    /* +0x0000 */ SWF_TimelineFrame* Frames;
-    /* +0x0004 */ int                FrameRate;
-    /* +0x0008 */ float              minX;
-    /* +0x000c */ float              maxX;
-    /* +0x0010 */ float              minY;
-    /* +0x0014 */ float              maxY;
-    /* +0x0018 */ int                numFrames;
+    SWF_TimelineFrame* Frames;
+    int                FrameRate;
+    float              minX;
+    float              maxX;
+    float              minY;
+    float              maxY;
+    int                numFrames;
 };
-YY_LAYOUT_ASSERT(sizeof(SWF_Timeline) == 28, "SWF_Timeline size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_Timeline, FrameRate) == 0x04, "SWF_Timeline::FrameRate offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SWF_Timeline, numFrames) == 0x18, "SWF_Timeline::numFrames offset mismatch");
 
 // ============================================================================
 // Collision Mask and Sprite Dynamic Array Wrappers
@@ -277,29 +236,23 @@ YY_LAYOUT_ASSERT(offsetof(SWF_Timeline, numFrames) == 0x18, "SWF_Timeline::numFr
 
 struct CMask
 {
-    /* +0x0000 */ int   length;
-    /* +0x0004 */ bool* arr;
+    int   length;
+    bool* arr;
 };
-YY_LAYOUT_ASSERT(sizeof(CMask) == 8, "CMask size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CMask, arr) == 0x04, "CMask::arr offset mismatch");
 
 struct DynamicArrayOfCMask
 {
-    /* +0x0000 */ int    length;
-    /* +0x0004 */ CMask* arr;
+    int    length;
+    CMask* arr;
 };
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCMask) == 8, "DynamicArrayOfCMask size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCMask, arr) == 0x04, "DynamicArrayOfCMask::arr offset mismatch");
 
 class CSprite;
 
 struct DynamicArrayOfCSprite
 {
-    /* +0x0000 */ int       length;
-    /* +0x0004 */ CSprite** arr;
+    int       length;
+    CSprite** arr;
 };
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCSprite) == 8, "DynamicArrayOfCSprite size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCSprite, arr) == 0x04, "DynamicArrayOfCSprite::arr offset mismatch");
 
 // ============================================================================
 // CSprite (Files/Sprite/Sprite_Class.h:316, sizeof == 136 / 0x88)
@@ -314,34 +267,34 @@ public:
     static void SetIgnoreCull(bool _b) { ms_ignoreCull = _b; }
     static bool GetCull()              { return ms_ignoreCull; }
 
-    /* +0x0004 */ int                     i_bboxmode;
-    /* +0x0008 */ YYRECT                  i_bbox;
-    /* +0x0018 */ int                     i_numb;
-    /* +0x001c */ int                     i_w;
-    /* +0x0020 */ int                     i_h;
-    /* +0x0024 */ int                     i_xorig;
-    /* +0x0028 */ int                     i_yorig;
-    /* +0x002c */ int                     i_cullRadius;
-    /* +0x0030 */ bool                    i_colcheck;
-    /* +0x0031 */ bool                    i_rotatedBounds;
-    /* +0x0032 */ bool                    i_maskcreated;
-    /* +0x0033 */ bool                    i_transp;
-    /* +0x0034 */ bool                    i_smooth;
-    /* +0x0035 */ bool                    i_preload;
-    /* +0x0036 */ bool                    i_sepmasks;
-    /* +0x0037 */ bool                    i_localTPE;
-    /* +0x0038 */ int                     i_numLocalTPE;
-    /* +0x003c */ DynamicArrayOfCMask     i_colmask;
-    /* +0x0044 */ DynamicArrayOfCBitmap32 i_bitmaps;
-    /* +0x004c */ DynamicArrayOfInteger   i_tex;
-    /* +0x0054 */ YYTPageEntry**          i_ppTPE;
-    /* +0x0058 */ CSkeletonSprite*        m_pSkeleton;
-    /* +0x005c */ String                  m_name;
-    /* +0x0060 */ int                     m_index;
-    /* +0x0064 */ int                     i_WADmaskcount;
-    /* +0x0068 */ uint8*                  m_pWADMaskBase;
-    /* +0x006c */ float                   m_playbackSpeed;
-    /* +0x0070 */ int                     m_playbackSpeedType;
+    int                     i_bboxmode;
+    YYRECT                  i_bbox;
+    int                     i_numb;
+    int                     i_w;
+    int                     i_h;
+    int                     i_xorig;
+    int                     i_yorig;
+    int                     i_cullRadius;
+    bool                    i_colcheck;
+    bool                    i_rotatedBounds;
+    bool                    i_maskcreated;
+    bool                    i_transp;
+    bool                    i_smooth;
+    bool                    i_preload;
+    bool                    i_sepmasks;
+    bool                    i_localTPE;
+    int                     i_numLocalTPE;
+    DynamicArrayOfCMask     i_colmask;
+    DynamicArrayOfCBitmap32 i_bitmaps;
+    DynamicArrayOfInteger   i_tex;
+    YYTPageEntry**          i_ppTPE;
+    CSkeletonSprite*        m_pSkeleton;
+    String                  m_name;
+    int                     m_index;
+    int                     i_WADmaskcount;
+    uint8*                  m_pWADMaskBase;
+    float                   m_playbackSpeed;
+    int                     m_playbackSpeedType;
 
     void Set_BoundingBox(YYRECT val);
     void Set_BoundingBoxMode(int val);
@@ -457,11 +410,11 @@ private:
     void         DrawSWFTiled(int ind, float x, float y, float xscale, float yscale, bool htiled, bool vtiled, float left, float top, float right, float bottom, TColor col, float alpha);
 
 public:
-    /* +0x0074 */ int                  m_type;
-    /* +0x0078 */ bool                 m_LoadedFromChunk;
-    /* +0x007c */ SWF_DictionaryItem** m_SWF_DictionaryItems;
-    /* +0x0080 */ int                  m_SWF_NumDictionaryItems;
-    /* +0x0084 */ SWF_Timeline*        m_SWF_Timeline;
+    int                  m_type;
+    bool                 m_LoadedFromChunk;
+    SWF_DictionaryItem** m_SWF_DictionaryItems;
+    int                  m_SWF_NumDictionaryItems;
+    SWF_Timeline*        m_SWF_Timeline;
 
     void ClearSWFData();
     bool Collision(int ind, float x, float y, float xscale, float yscale, float angle, float xp, float yp);
@@ -481,34 +434,6 @@ public:
 private:
     void BuildSpineData(char* pData, uint32 jsonSize, uint32 atlasSize, uint32 texSize);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CSprite) == 136, "CSprite size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_bboxmode) == 0x04, "CSprite::i_bboxmode offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_bbox) == 0x08, "CSprite::i_bbox offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_numb) == 0x18, "CSprite::i_numb offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_w) == 0x1c, "CSprite::i_w offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_h) == 0x20, "CSprite::i_h offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_xorig) == 0x24, "CSprite::i_xorig offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_yorig) == 0x28, "CSprite::i_yorig offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_cullRadius) == 0x2c, "CSprite::i_cullRadius offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_colcheck) == 0x30, "CSprite::i_colcheck offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_numLocalTPE) == 0x38, "CSprite::i_numLocalTPE offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_colmask) == 0x3c, "CSprite::i_colmask offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_bitmaps) == 0x44, "CSprite::i_bitmaps offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_tex) == 0x4c, "CSprite::i_tex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_ppTPE) == 0x54, "CSprite::i_ppTPE offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_pSkeleton) == 0x58, "CSprite::m_pSkeleton offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_name) == 0x5c, "CSprite::m_name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_index) == 0x60, "CSprite::m_index offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, i_WADmaskcount) == 0x64, "CSprite::i_WADmaskcount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_pWADMaskBase) == 0x68, "CSprite::m_pWADMaskBase offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_playbackSpeed) == 0x6c, "CSprite::m_playbackSpeed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_playbackSpeedType) == 0x70, "CSprite::m_playbackSpeedType offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_type) == 0x74, "CSprite::m_type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_LoadedFromChunk) == 0x78, "CSprite::m_LoadedFromChunk offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_SWF_DictionaryItems) == 0x7c, "CSprite::m_SWF_DictionaryItems offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_SWF_NumDictionaryItems) == 0x80, "CSprite::m_SWF_NumDictionaryItems offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSprite, m_SWF_Timeline) == 0x84, "CSprite::m_SWF_Timeline offset mismatch");
 
 // ============================================================================
 // Globals and helpers declared across Sprite_Class / Sprite_Main

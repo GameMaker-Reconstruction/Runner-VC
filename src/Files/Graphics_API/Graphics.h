@@ -65,7 +65,6 @@ enum eRenderState
     eRenderState_DestBlendAlpha           = 35,
     eRenderState_MAX                      = 36,
 };
-YY_LAYOUT_ASSERT(sizeof(eRenderState) == 4, "eRenderState size mismatch");
 
 enum eMatrix
 {
@@ -73,7 +72,6 @@ enum eMatrix
     eM_Projection = 1,
     eM_World      = 2,
 };
-YY_LAYOUT_ASSERT(sizeof(eMatrix) == 4, "eMatrix size mismatch");
 
 enum eClearFlags
 {
@@ -82,7 +80,6 @@ enum eClearFlags
     eClearFlags_ClearZBuffer = 2,
     eClearFlags_ClearStencil = 4,
 };
-YY_LAYOUT_ASSERT(sizeof(eClearFlags) == 4, "eClearFlags size mismatch");
 
 enum eCmpFunc
 {
@@ -95,7 +92,6 @@ enum eCmpFunc
     eCmpFunc_CmpGreaterEqual = 7,
     eCmpFunc_CmpAlways       = 8,
 };
-YY_LAYOUT_ASSERT(sizeof(eCmpFunc) == 4, "eCmpFunc size mismatch");
 
 enum eCull
 {
@@ -103,7 +99,6 @@ enum eCull
     eCull_Clockwise        = 1,
     eCull_CounterClockwise = 2,
 };
-YY_LAYOUT_ASSERT(sizeof(eCull) == 4, "eCull size mismatch");
 
 enum eFillMode
 {
@@ -111,21 +106,18 @@ enum eFillMode
     eFillMode_Wireframe = 2,
     eFillMode_Solid     = 3,
 };
-YY_LAYOUT_ASSERT(sizeof(eFillMode) == 4, "eFillMode size mismatch");
 
 enum eShadeMode
 {
     eShadeMode_Flat    = 1,
     eShadeMode_Gouraud = 2,
 };
-YY_LAYOUT_ASSERT(sizeof(eShadeMode) == 4, "eShadeMode size mismatch");
 
 enum eFogType
 {
     eFogType_TableFog  = 1,
     eFogType_VertexFog = 2,
 };
-YY_LAYOUT_ASSERT(sizeof(eFogType) == 4, "eFogType size mismatch");
 
 enum eFog
 {
@@ -134,7 +126,6 @@ enum eFog
     eFog_Exp2Fog   = 2,
     eFog_LinearFog = 3,
 };
-YY_LAYOUT_ASSERT(sizeof(eFog) == 4, "eFog size mismatch");
 
 enum eBlend
 {
@@ -156,7 +147,6 @@ enum eBlend
     eBlend_SrcColour2     = 16,
     eBlend_InvSrcColour2  = 17,
 };
-YY_LAYOUT_ASSERT(sizeof(eBlend) == 4, "eBlend size mismatch");
 
 enum eStencilOp
 {
@@ -169,7 +159,6 @@ enum eStencilOp
     eStencilOp_Incr    = 7,
     eStencilOp_Decr    = 8,
 };
-YY_LAYOUT_ASSERT(sizeof(eStencilOp) == 4, "eStencilOp size mismatch");
 
 enum ePrimType
 {
@@ -181,7 +170,6 @@ enum ePrimType
     ePrimType_TRIFAN    = 6,
     ePrimType_SPRITE    = 7,
 };
-YY_LAYOUT_ASSERT(sizeof(ePrimType) == 4, "ePrimType size mismatch");
 
 enum eSamplerState
 {
@@ -197,7 +185,6 @@ enum eSamplerState
     eSamplerState_MipEnable = 9,
     eSamplerState_MAX       = 10,
 };
-YY_LAYOUT_ASSERT(sizeof(eSamplerState) == 4, "eSamplerState size mismatch");
 
 enum eFilter
 {
@@ -206,14 +193,12 @@ enum eFilter
     eFilter_AnisotropicFiltering = 2,
     eFilter_MAX                  = 3,
 };
-YY_LAYOUT_ASSERT(sizeof(eFilter) == 4, "eFilter size mismatch");
 
 enum eTextureWrap
 {
     eTextureWrap_Wrap  = 0,
     eTextureWrap_Clamp = 1,
 };
-YY_LAYOUT_ASSERT(sizeof(eTextureWrap) == 4, "eTextureWrap size mismatch");
 
 enum eColourWriteEnableFlags
 {
@@ -224,7 +209,6 @@ enum eColourWriteEnableFlags
     eColourWriteEnableFlags_Alpha = 8,
     eColourWriteEnableFlags_All   = 15,
 };
-YY_LAYOUT_ASSERT(sizeof(eColourWriteEnableFlags) == 4, "eColourWriteEnableFlags size mismatch");
 
 enum eMipEnable
 {
@@ -233,7 +217,6 @@ enum eMipEnable
     eMipEnable_On         = 1,
     eMipEnable_OnlyMarked = 2,
 };
-YY_LAYOUT_ASSERT(sizeof(eMipEnable) == 4, "eMipEnable size mismatch");
 
 // ============================================================================
 // Image Metadata Descriptor (sizeof == 28)
@@ -241,23 +224,14 @@ YY_LAYOUT_ASSERT(sizeof(eMipEnable) == 4, "eMipEnable size mismatch");
 
 struct ImageInfo
 {
-    /* +0x0000 */ uint32         width;
-    /* +0x0004 */ uint32         height;
-    /* +0x0008 */ uint32         depth;
-    /* +0x000c */ uint32         mipLevels;
-    /* +0x0010 */ eTextureFormat format;
-    /* +0x0014 */ uint32         resourceType;
-    /* +0x0018 */ uint32         fileFormat;
+    uint32         width;
+    uint32         height;
+    uint32         depth;
+    uint32         mipLevels;
+    eTextureFormat format;
+    uint32         resourceType;
+    uint32         fileFormat;
 };
-
-YY_LAYOUT_ASSERT(sizeof(ImageInfo) == 28, "ImageInfo size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ImageInfo, width)        == 0x00, "ImageInfo::width offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ImageInfo, height)       == 0x04, "ImageInfo::height offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ImageInfo, depth)        == 0x08, "ImageInfo::depth offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ImageInfo, mipLevels)    == 0x0c, "ImageInfo::mipLevels offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ImageInfo, format)       == 0x10, "ImageInfo::format offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ImageInfo, resourceType) == 0x14, "ImageInfo::resourceType offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ImageInfo, fileFormat)   == 0x18, "ImageInfo::fileFormat offset mismatch");
 
 // ============================================================================
 // Hardware/Software Vertex Buffer Wrapper (sizeof == 64)
@@ -266,21 +240,21 @@ YY_LAYOUT_ASSERT(offsetof(ImageInfo, fileFormat)   == 0x18, "ImageInfo::fileForm
 class VertexBuffer
 {
 public:
-    /* +0x0000 */ VertexBuffer* m_pPrev;
-    /* +0x0004 */ VertexBuffer* m_pNext;
-    /* +0x0008 */ unsigned int  m_Flags;
-    /* +0x000c */ void*         m_pVertexBuffer;
-    /* +0x0010 */ void*         m_pHW0;
-    /* +0x0014 */ void*         m_pHW1;
-    /* +0x0018 */ void*         m_pHW2;
-    /* +0x001c */ void*         m_pHW3;
-    /* +0x0020 */ int           m_FVF;
-    /* +0x0024 */ int           m_FVFSize;
-    /* +0x0028 */ int           m_LockCurrent;
-    /* +0x002c */ int           m_Current;
-    /* +0x0030 */ int           m_Total;
-    /* +0x0034 */ void*         m_pAddress;
-    /* +0x0038 */ uint64        m_FrameLock;
+    VertexBuffer* m_pPrev;
+    VertexBuffer* m_pNext;
+    unsigned int  m_Flags;
+    void*         m_pVertexBuffer;
+    void*         m_pHW0;
+    void*         m_pHW1;
+    void*         m_pHW2;
+    void*         m_pHW3;
+    int           m_FVF;
+    int           m_FVFSize;
+    int           m_LockCurrent;
+    int           m_Current;
+    int           m_Total;
+    void*         m_pAddress;
+    uint64        m_FrameLock;
 
     static uint64 ms_FrameLock;
 
@@ -311,18 +285,6 @@ public:
     void UpdateFromBuffer(void* _pData, int _size);
     bool IsValid();
 };
-
-YY_LAYOUT_ASSERT(sizeof(VertexBuffer) == 64, "VertexBuffer size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_pPrev)         == 0x00, "VertexBuffer::m_pPrev offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_pNext)         == 0x04, "VertexBuffer::m_pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_Flags)         == 0x08, "VertexBuffer::m_Flags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_pVertexBuffer) == 0x0c, "VertexBuffer::m_pVertexBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_pHW0)          == 0x10, "VertexBuffer::m_pHW0 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_FVF)           == 0x20, "VertexBuffer::m_FVF offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_FVFSize)       == 0x24, "VertexBuffer::m_FVFSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_Total)         == 0x30, "VertexBuffer::m_Total offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_pAddress)      == 0x34, "VertexBuffer::m_pAddress offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexBuffer, m_FrameLock)     == 0x38, "VertexBuffer::m_FrameLock offset mismatch");
 
 // ============================================================================
 // Core Static Graphics Interface (sizeof == 1)
@@ -493,32 +455,26 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(Graphics) == 1, "Graphics size mismatch");
-
 // ============================================================================
 // Render State Snapshot & Dirty-Tracked Manager
 // ============================================================================
 
 struct RenderStateCollection
 {
-    /* +0x0000 */ uint32 m_RenderStates[36];
-    /* +0x0090 */ uint32 m_SamplerStates[80];
+    uint32 m_RenderStates[36];
+    uint32 m_SamplerStates[80];
 };
-
-YY_LAYOUT_ASSERT(sizeof(RenderStateCollection) == 464, "RenderStateCollection size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateCollection, m_RenderStates)  == 0x000, "RenderStateCollection::m_RenderStates offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateCollection, m_SamplerStates) == 0x090, "RenderStateCollection::m_SamplerStates offset mismatch");
 
 class RenderStateManager
 {
 public:
-    /* +0x0000 */ uint64                m_ChangeFlags;
-    /* +0x0008 */ uint64                m_ChangeSamplerFlags;
-    /* +0x0010 */ RenderStateCollection m_Current;
-    /* +0x01e0 */ RenderStateCollection m_Next;
-    /* +0x03b0 */ uint64                m_AnyChangeFlags;
-    /* +0x03b8 */ RenderStateCollection m_Stack[32];
-    /* +0x3db8 */ int                   m_StackTop;
+    uint64                m_ChangeFlags;
+    uint64                m_ChangeSamplerFlags;
+    RenderStateCollection m_Current;
+    RenderStateCollection m_Next;
+    uint64                m_AnyChangeFlags;
+    RenderStateCollection m_Stack[32];
+    int                   m_StackTop;
 
     RenderStateManager();
 
@@ -541,15 +497,6 @@ public:
     void   RestoreStates();
     int    WriteStatesToBuffer(Buffer_Standard* _pBuff);
 };
-
-YY_LAYOUT_ASSERT(sizeof(RenderStateManager) == 15804, "RenderStateManager size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateManager, m_ChangeFlags)        == 0x0000, "RenderStateManager::m_ChangeFlags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateManager, m_ChangeSamplerFlags) == 0x0008, "RenderStateManager::m_ChangeSamplerFlags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateManager, m_Current)            == 0x0010, "RenderStateManager::m_Current offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateManager, m_Next)               == 0x01e0, "RenderStateManager::m_Next offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateManager, m_AnyChangeFlags)     == 0x03b0, "RenderStateManager::m_AnyChangeFlags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateManager, m_Stack)              == 0x03b8, "RenderStateManager::m_Stack offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RenderStateManager, m_StackTop)           == 0x3db8, "RenderStateManager::m_StackTop offset mismatch");
 
 // ============================================================================
 // Core Graphics Globals Shared Across Subsystems

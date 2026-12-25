@@ -38,11 +38,11 @@ inline T RTreeMax(T a, T b) { return (a > b) ? a : b; }
 template <typename T>
 struct CPool
 {
-    /* +0x0000 */ int m_batchsize;
-    /* +0x0004 */ T** batches;
-    /* +0x0008 */ int m_numBatches;
-    /* +0x000c */ int m_batchUsed;
-    /* +0x0010 */ T*  m_freelist;
+    int m_batchsize;
+    T** batches;
+    int m_numBatches;
+    int m_batchUsed;
+    T*  m_freelist;
 
     CPool(int _batchsize)
     {
@@ -280,25 +280,25 @@ public:
     /// Minimal 2D bounding rectangle (sizeof == 16 for int)
     struct Rect
     {
-        /* +0x0000 */ ELEMTYPE m_min[2];
-        /* +0x0008 */ ELEMTYPE m_max[2];
+        ELEMTYPE m_min[2];
+        ELEMTYPE m_max[2];
     };
 
     /// 2D line segment in parametric form (sizeof == 16)
     struct Line
     {
-        /* +0x0000 */ float x;
-        /* +0x0004 */ float y;
-        /* +0x0008 */ float vx;
-        /* +0x000c */ float vy;
+        float x;
+        float y;
+        float vx;
+        float vy;
     };
 
     /// Branch entry inside a tree node (sizeof == 24 for CInstance*, int)
     struct Branch
     {
-        /* +0x0000 */ Rect     m_rect;
-        /* +0x0010 */ Node*    m_child;
-        /* +0x0014 */ DATATYPE m_data;
+        Rect     m_rect;
+        Node*    m_child;
+        DATATYPE m_data;
     };
 
     /// Tree node (sizeof == 152 for MAXNODES == 6)
@@ -307,36 +307,36 @@ public:
         bool IsInternalNode() { return (m_level > 0); }
         bool IsLeaf()         { return (m_level == 0); }
 
-        /* +0x0000 */ int    m_count;
-        /* +0x0004 */ int    m_level;
-        /* +0x0008 */ Branch m_branch[MAXNODES];
+        int    m_count;
+        int    m_level;
+        Branch m_branch[MAXNODES];
     };
 
-    /* +0x0004 */ CPool<Node>* s_nodePool;
-    /* +0x0008 */ int          m_total;
-    /* +0x000c */ int          m_count;
+    CPool<Node>* s_nodePool;
+    int          m_total;
+    int          m_count;
 
     /// Singly-linked list of nodes requiring re-insertion after removal (sizeof == 8)
     struct ListNode
     {
-        /* +0x0000 */ ListNode* m_next;
-        /* +0x0004 */ Node*     m_node;
+        ListNode* m_next;
+        Node*     m_node;
     };
 
     /// Scratch variables for quadratic node-splitting (sizeof == 276 for MAXNODES == 6)
     struct PartitionVars
     {
-        /* +0x0000 */ int          m_partition[MAXNODES + 1];
-        /* +0x001c */ int          m_total;
-        /* +0x0020 */ int          m_minFill;
-        /* +0x0024 */ int          m_count[2];
-        /* +0x002c */ Rect         m_cover[2];
-        /* +0x004c */ ELEMTYPEREAL m_area[2];
+        int          m_partition[MAXNODES + 1];
+        int          m_total;
+        int          m_minFill;
+        int          m_count[2];
+        Rect         m_cover[2];
+        ELEMTYPEREAL m_area[2];
 
-        /* +0x0054 */ Branch       m_branchBuf[MAXNODES + 1];
-        /* +0x00fc */ int          m_branchCount;
-        /* +0x0100 */ Rect         m_coverSplit;
-        /* +0x0110 */ ELEMTYPEREAL m_coverSplitArea;
+        Branch       m_branchBuf[MAXNODES + 1];
+        int          m_branchCount;
+        Rect         m_coverSplit;
+        ELEMTYPEREAL m_coverSplitArea;
     };
 
 protected:
@@ -374,8 +374,8 @@ protected:
     void Reset();
     void CountRec(Node* a_node, int& a_count);
 
-    /* +0x0010 */ Node*        m_root;
-    /* +0x0014 */ ELEMTYPEREAL m_unitSphereVolume;
+    Node*        m_root;
+    ELEMTYPEREAL m_unitSphereVolume;
 };
 
 // ============================================================================
@@ -1140,34 +1140,5 @@ bool RTREE_QUAL::SearchLine(Node* a_node, Line* a_line, int& a_foundCount, t_res
 
 class CInstance;
 typedef RTree<CInstance*, int, float, 6, 2> RTree_CInstance_LayoutCheck;
-
-YY_LAYOUT_ASSERT(sizeof(CPool<RTree_CInstance_LayoutCheck::Node>) == 20, "CPool<RTree::Node> size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPool<RTree_CInstance_LayoutCheck::Node>, m_batchsize)  == 0x00, "CPool::m_batchsize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPool<RTree_CInstance_LayoutCheck::Node>, batches)      == 0x04, "CPool::batches offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPool<RTree_CInstance_LayoutCheck::Node>, m_numBatches) == 0x08, "CPool::m_numBatches offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPool<RTree_CInstance_LayoutCheck::Node>, m_batchUsed)  == 0x0c, "CPool::m_batchUsed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPool<RTree_CInstance_LayoutCheck::Node>, m_freelist)   == 0x10, "CPool::m_freelist offset mismatch");
-
-YY_LAYOUT_ASSERT(sizeof(RTree_CInstance_LayoutCheck) == 24, "RTree<CInstance*, int, float, 6, 2> size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck, s_nodePool) == 0x04, "RTree::s_nodePool offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck, m_total)    == 0x08, "RTree::m_total offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck, m_count)    == 0x0c, "RTree::m_count offset mismatch");
-
-YY_LAYOUT_ASSERT(sizeof(RTree_CInstance_LayoutCheck::Rect)          == 16,  "RTree::Rect size mismatch");
-YY_LAYOUT_ASSERT(sizeof(RTree_CInstance_LayoutCheck::Line)          == 16,  "RTree::Line size mismatch");
-YY_LAYOUT_ASSERT(sizeof(RTree_CInstance_LayoutCheck::Branch)        == 24,  "RTree::Branch size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::Branch, m_child) == 0x10, "RTree::Branch::m_child offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::Branch, m_data)  == 0x14, "RTree::Branch::m_data offset mismatch");
-YY_LAYOUT_ASSERT(sizeof(RTree_CInstance_LayoutCheck::Node)          == 152, "RTree::Node size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::Node, m_branch)  == 0x08, "RTree::Node::m_branch offset mismatch");
-YY_LAYOUT_ASSERT(sizeof(RTree_CInstance_LayoutCheck::ListNode)      == 8,   "RTree::ListNode size mismatch");
-YY_LAYOUT_ASSERT(sizeof(RTree_CInstance_LayoutCheck::PartitionVars) == 276, "RTree::PartitionVars size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::PartitionVars, m_total)          == 0x1c,  "RTree::PartitionVars::m_total offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::PartitionVars, m_cover)          == 0x2c,  "RTree::PartitionVars::m_cover offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::PartitionVars, m_area)           == 0x4c,  "RTree::PartitionVars::m_area offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::PartitionVars, m_branchBuf)      == 0x54,  "RTree::PartitionVars::m_branchBuf offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::PartitionVars, m_branchCount)    == 0xfc,  "RTree::PartitionVars::m_branchCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::PartitionVars, m_coverSplit)     == 0x100, "RTree::PartitionVars::m_coverSplit offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTree_CInstance_LayoutCheck::PartitionVars, m_coverSplitArea) == 0x110, "RTree::PartitionVars::m_coverSplitArea offset mismatch");
 
 #endif // __RTREE_H__

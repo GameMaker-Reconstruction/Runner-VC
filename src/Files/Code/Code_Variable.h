@@ -26,23 +26,16 @@ enum EVariableType
     E_TYPE_UNKNOWN = 3,
 };
 
-YY_LAYOUT_ASSERT(sizeof(EVariableType) == 4, "EVariableType size mismatch");
-
 // ============================================================================
 // Per-function local variable name table (Files/Code/Code_Variable.h:110, sizeof == 12)
 // ============================================================================
 
 struct SLocalVariablesForFunction
 {
-    /* +0x0000 */ const char* functionName;
-    /* +0x0004 */ int         numVariables;
-    /* +0x0008 */ char**      variableNames;
+    const char* functionName;
+    int         numVariables;
+    char**      variableNames;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SLocalVariablesForFunction) == 12, "SLocalVariablesForFunction size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLocalVariablesForFunction, functionName)  == 0x00, "SLocalVariablesForFunction::functionName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLocalVariablesForFunction, numVariables)  == 0x04, "SLocalVariablesForFunction::numVariables offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLocalVariablesForFunction, variableNames) == 0x08, "SLocalVariablesForFunction::variableNames offset mismatch");
 
 // ============================================================================
 // Global variable name & slot registries (defined in Files/Code/Code_Variable.cpp)

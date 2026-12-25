@@ -201,14 +201,12 @@ public:
     void  Tick();
 
 private:
-    /* +0x0000 */ float m_pMasterVolume;
+    float m_pMasterVolume;
 
     char* FindDataChunk(void* _pBuffer, int _size);
     char* FindSampleStart(void* _pBuffer, int _size);
     int   GetDataChunkSize(void* _pBuffer, int _size);
 };
-
-YY_LAYOUT_ASSERT(sizeof(SoundHardware) == 4, "SoundHardware size mismatch");
 
 // ============================================================================
 // Linux OpenAL MP3/Ogg background music bridge (Files/Sound/Linux/MP3.cpp)

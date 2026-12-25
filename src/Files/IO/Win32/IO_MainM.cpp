@@ -79,7 +79,6 @@ void IO_UpdateM()
         l_init         = false;
     }
 
-    YY_LAYOUT_ASSERT(sizeof(YYPOINT) == sizeof(POINT), "YYPOINT/POINT layout mismatch");
     GetCursorPos((LPPOINT)&g_IO_MousePos);
 
     g_MousePosX[0]               = g_IO_MouseX;

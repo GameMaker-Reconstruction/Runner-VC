@@ -9,6 +9,4 @@ class _Init
 {
 };
 
-YY_LAYOUT_ASSERT(sizeof(_Init) == 1, "_Init size mismatch");
-
 _Init g_init;

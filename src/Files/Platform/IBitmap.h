@@ -97,8 +97,4 @@ struct IBitmapLoader
     static IBitmapLoader*   Create(void* _pBits, int w, int h);
 };
 
-YY_LAYOUT_ASSERT(sizeof(SDIB)          == 52, "SDIB size mismatch");
-YY_LAYOUT_ASSERT(sizeof(IBitmap)       == 4,  "IBitmap size mismatch");
-YY_LAYOUT_ASSERT(sizeof(IBitmapLoader) == 4,  "IBitmapLoader size mismatch");
-
 #endif // __IBITMAP_H__

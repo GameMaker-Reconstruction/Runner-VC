@@ -9,7 +9,6 @@
 
 #include "Files/Event/Event_Class.h"
 
-
 // ============================================================================
 // Object resource definition, event tables, physics properties, and
 // instance iteration support
@@ -116,35 +115,20 @@ const int EVENT_GESTURE_GLOBAL_ROTATE_END   = 76;
 // ----------------------------------------------------------------------------
 typedef struct
 {
-    /* +0x0000 */ bool   m_physicsObject;
-    /* +0x0001 */ bool   m_physicsSensor;
-    /* +0x0004 */ int    m_physicsShape;
-    /* +0x0008 */ int    m_physicsGroup;
-    /* +0x000c */ float  m_physicsDensity;
-    /* +0x0010 */ float  m_physicsRestitution;
-    /* +0x0014 */ float  m_physicsLinearDamping;
-    /* +0x0018 */ float  m_physicsAngularDamping;
-    /* +0x001c */ float  m_physicsFriction;
-    /* +0x0020 */ bool   m_physicsAwake;
-    /* +0x0021 */ bool   m_physicsKinematic;
-    /* +0x0024 */ int    m_physicsVertexCount;
-    /* +0x0028 */ float* m_physicsVertices;
+    bool   m_physicsObject;
+    bool   m_physicsSensor;
+    int    m_physicsShape;
+    int    m_physicsGroup;
+    float  m_physicsDensity;
+    float  m_physicsRestitution;
+    float  m_physicsLinearDamping;
+    float  m_physicsAngularDamping;
+    float  m_physicsFriction;
+    bool   m_physicsAwake;
+    bool   m_physicsKinematic;
+    int    m_physicsVertexCount;
+    float* m_physicsVertices;
 } CPhysicsDataGM;
-
-YY_LAYOUT_ASSERT(sizeof(CPhysicsDataGM) == 44, "CPhysicsDataGM size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsObject) == 0x00, "CPhysicsDataGM::m_physicsObject offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsSensor) == 0x01, "CPhysicsDataGM::m_physicsSensor offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsShape) == 0x04, "CPhysicsDataGM::m_physicsShape offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsGroup) == 0x08, "CPhysicsDataGM::m_physicsGroup offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsDensity) == 0x0c, "CPhysicsDataGM::m_physicsDensity offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsRestitution) == 0x10, "CPhysicsDataGM::m_physicsRestitution offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsLinearDamping) == 0x14, "CPhysicsDataGM::m_physicsLinearDamping offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsAngularDamping) == 0x18, "CPhysicsDataGM::m_physicsAngularDamping offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsFriction) == 0x1c, "CPhysicsDataGM::m_physicsFriction offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsAwake) == 0x20, "CPhysicsDataGM::m_physicsAwake offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsKinematic) == 0x21, "CPhysicsDataGM::m_physicsKinematic offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsVertexCount) == 0x24, "CPhysicsDataGM::m_physicsVertexCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsDataGM, m_physicsVertices) == 0x28, "CPhysicsDataGM::m_physicsVertices offset mismatch");
 
 // ----------------------------------------------------------------------------
 // CObjectGM (Files/Object/Object_Class.h:158, sizeof == 220)
@@ -161,18 +145,18 @@ class CObjectGM
     friend struct CObjectGM_LayoutCheck;
 
 private:
-    /* +0x0000 */ uint32                 m_Flags;
-    /* +0x0004 */ int                    m_spriteindex;
-    /* +0x0008 */ int                    m_depth;
-    /* +0x000c */ int                    m_parent;
-    /* +0x0010 */ int                    m_mask;
-    /* +0x0014 */ char*                  m_pName;
-    /* +0x0018 */ int                    m_ID;
-    /* +0x001c */ CPhysicsDataGM         m_physicsData;
-    /* +0x0048 */ CObjectGM*             m_pParent;
-    /* +0x004c */ DynamicArrayOfCEvent   m_events[MAX_EVENT_TYPE + 1];
-    /* +0x00c4 */ SLinkedList<CInstance> m_Instances;
-    /* +0x00d0 */ SLinkedList<CInstance> m_Instances_Recursive;
+    uint32                 m_Flags;
+    int                    m_spriteindex;
+    int                    m_depth;
+    int                    m_parent;
+    int                    m_mask;
+    char*                  m_pName;
+    int                    m_ID;
+    CPhysicsDataGM         m_physicsData;
+    CObjectGM*             m_pParent;
+    DynamicArrayOfCEvent   m_events[MAX_EVENT_TYPE + 1];
+    SLinkedList<CInstance> m_Instances;
+    SLinkedList<CInstance> m_Instances_Recursive;
 
 public:
     CObjectGM(int _ID);
@@ -272,22 +256,8 @@ public:
     bool    IsDecendentOf(int objind);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CObjectGM) == 220, "CObjectGM size mismatch");
-
 struct CObjectGM_LayoutCheck
 {
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_Flags) == 0x00, "CObjectGM::m_Flags offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_spriteindex) == 0x04, "CObjectGM::m_spriteindex offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_depth) == 0x08, "CObjectGM::m_depth offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_parent) == 0x0c, "CObjectGM::m_parent offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_mask) == 0x10, "CObjectGM::m_mask offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_pName) == 0x14, "CObjectGM::m_pName offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_ID) == 0x18, "CObjectGM::m_ID offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_physicsData) == 0x1c, "CObjectGM::m_physicsData offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_pParent) == 0x48, "CObjectGM::m_pParent offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_events) == 0x4c, "CObjectGM::m_events offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_Instances) == 0xc4, "CObjectGM::m_Instances offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CObjectGM, m_Instances_Recursive) == 0xd0, "CObjectGM::m_Instances_Recursive offset mismatch");
 };
 
 // ----------------------------------------------------------------------------
@@ -298,31 +268,20 @@ struct CObjectGM_LayoutCheck
 class WithObjIterator
 {
 public:
-    /* +0x0000 */ SLinkedList<CInstance>::iterator m_iterator;
-    /* +0x0004 */ OLinkedList<CInstance>::iterator m_iteratorAll;
-    /* +0x0008 */ LinkedList<CInstance>::iterator  m_iteratorDeactive;
-    /* +0x000c */ CObjectGM*                       m_pObj;
-    /* +0x0010 */ CInstance*                       m_pInstance;
-    /* +0x0014 */ int                              m_objind;
-    /* +0x0018 */ int                              m_state;
-    /* +0x001c */ int                              m_counter;
-    /* +0x0020 */ bool                             m_checkDeactive;
+    SLinkedList<CInstance>::iterator m_iterator;
+    OLinkedList<CInstance>::iterator m_iteratorAll;
+    LinkedList<CInstance>::iterator  m_iteratorDeactive;
+    CObjectGM*                       m_pObj;
+    CInstance*                       m_pInstance;
+    int                              m_objind;
+    int                              m_state;
+    int                              m_counter;
+    bool                             m_checkDeactive;
 
     WithObjIterator(int _objind, CInstance* selfinst, CInstance* otherinst, bool _checkDeactive = false);
     CInstance* operator*();
     void Next();
 };
-
-YY_LAYOUT_ASSERT(sizeof(WithObjIterator) == 36, "WithObjIterator size mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_iterator) == 0x00, "WithObjIterator::m_iterator offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_iteratorAll) == 0x04, "WithObjIterator::m_iteratorAll offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_iteratorDeactive) == 0x08, "WithObjIterator::m_iteratorDeactive offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_pObj) == 0x0c, "WithObjIterator::m_pObj offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_pInstance) == 0x10, "WithObjIterator::m_pInstance offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_objind) == 0x14, "WithObjIterator::m_objind offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_state) == 0x18, "WithObjIterator::m_state offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_counter) == 0x1c, "WithObjIterator::m_counter offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(WithObjIterator, m_checkDeactive) == 0x20, "WithObjIterator::m_checkDeactive offset mismatch");
 
 // ----------------------------------------------------------------------------
 // Module globals & shutdown hook

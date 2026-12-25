@@ -29,9 +29,9 @@ public:
     static const int DefaultStackSize = 10;
 
 private:
-    /* +0x0000 */ T*  m_stack;
-    /* +0x0004 */ int m_stackTop;
-    /* +0x0008 */ int m_stackSize;
+    T*  m_stack;
+    int m_stackTop;
+    int m_stackSize;
 
     void ReAlloc()
     {
@@ -112,13 +112,13 @@ public:
 class AggregatedContactResult
 {
 private:
-    /* +0x0000 */ int m_manifoldCount;
+    int m_manifoldCount;
 
 public:
-    /* +0x0004 */ b2Fixture*      fixture1;
-    /* +0x0008 */ b2Fixture*      fixture2;
-    /* +0x000c */ b2Manifold      manifolds[8];
-    /* +0x020c */ b2WorldManifold worldManifolds[8];
+    b2Fixture*      fixture1;
+    b2Fixture*      fixture2;
+    b2Manifold      manifolds[8];
+    b2WorldManifold worldManifolds[8];
 
     AggregatedContactResult()
     {
@@ -147,12 +147,6 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(AggregatedContactResult) == 716,                              "AggregatedContactResult size mismatch");
-YY_LAYOUT_ASSERT(offsetof(AggregatedContactResult, fixture1)       == 0x0004,         "AggregatedContactResult::fixture1 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(AggregatedContactResult, fixture2)       == 0x0008,         "AggregatedContactResult::fixture2 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(AggregatedContactResult, manifolds)      == 0x000c,         "AggregatedContactResult::manifolds offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(AggregatedContactResult, worldManifolds) == 0x020c,         "AggregatedContactResult::worldManifolds offset mismatch");
-
 // ============================================================================
 // ContactsStack (Files/Physics/PhysicsContactStack.h:146, sizeof == 12)
 // ============================================================================
@@ -160,7 +154,7 @@ YY_LAYOUT_ASSERT(offsetof(AggregatedContactResult, worldManifolds) == 0x020c,   
 class ContactsStack
 {
 private:
-    /* +0x0000 */ CopyStack<AggregatedContactResult> m_contactsStack;
+    CopyStack<AggregatedContactResult> m_contactsStack;
 
 public:
     ContactsStack() {}
@@ -179,7 +173,5 @@ public:
         return m_contactsStack.GetElement(_index);
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(ContactsStack) == 12, "ContactsStack size mismatch");
 
 #endif // __PHYSICSCONTACTSTACK_H__

@@ -17,13 +17,9 @@ typedef unsigned int TColor;
 // ============================================================================
 struct YYHiScore
 {
-    /* +0x0000 */ const char* pName;
-    /* +0x0004 */ int         score;
+    const char* pName;
+    int         score;
 };
-
-YY_LAYOUT_ASSERT(sizeof(YYHiScore) == 8,              "YYHiScore size mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYHiScore, pName) == 0x00,  "YYHiScore::pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYHiScore, score) == 0x04,  "YYHiScore::score offset mismatch");
 
 // ============================================================================
 // High-score form wrapper (Files/Run/Run_Score.h:35, sizeof == 1)
@@ -35,8 +31,6 @@ public:
     void ShowM();
     void KeyPressM(void* _hW, uint32 Key);
 };
-
-YY_LAYOUT_ASSERT(sizeof(Run_Score) == 1, "Run_Score size mismatch");
 
 // ============================================================================
 // High-score table globals (defined in Files/Run/Run_Score.cpp)

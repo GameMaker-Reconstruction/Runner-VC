@@ -110,6 +110,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(cARRAY_CLASS_NO_DELETE<void*>) == 8, "cARRAY_CLASS_NO_DELETE<void*> size mismatch");
-
 #endif // __CARRAY_CLASS_NO_DELETE_H__

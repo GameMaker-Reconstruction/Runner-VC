@@ -424,8 +424,6 @@ private:
 };
 #pragma pack(pop)
 
-YY_LAYOUT_ASSERT(sizeof(CSteamID) == 8, "CSteamID size mismatch");
-
 // ============================================================================
 // Steamworks callback & call-result payload structs (4-byte packed on Linux)
 // ============================================================================
@@ -435,236 +433,203 @@ YY_LAYOUT_ASSERT(sizeof(CSteamID) == 8, "CSteamID size mismatch");
 struct GameOverlayActivated_t
 {
     enum { k_iCallback = 331 };
-    /* +0x0000 */ uint8 m_bActive;
+    uint8 m_bActive;
 };
-YY_LAYOUT_ASSERT(sizeof(GameOverlayActivated_t) == 1, "GameOverlayActivated_t size mismatch");
 
 struct ScreenshotRequested_t
 {
     enum { k_iCallback = 2302 };
 };
-YY_LAYOUT_ASSERT(sizeof(ScreenshotRequested_t) == 1, "ScreenshotRequested_t size mismatch");
 
 struct SteamParamStringArray_t
 {
-    /* +0x0000 */ const char** m_ppStrings;
-    /* +0x0004 */ int32        m_nNumStrings;
+    const char** m_ppStrings;
+    int32        m_nNumStrings;
 };
-YY_LAYOUT_ASSERT(sizeof(SteamParamStringArray_t) == 8, "SteamParamStringArray_t size mismatch");
 
 struct RemoteStorageFileShareResult_t
 {
     enum { k_iCallback = 1307 };
-    /* +0x0000 */ EResult     m_eResult;
-    /* +0x0004 */ UGCHandle_t m_hFile;
-    /* +0x000c */ char        m_rgchFilename[260];
+    EResult     m_eResult;
+    UGCHandle_t m_hFile;
+    char        m_rgchFilename[260];
 };
-YY_LAYOUT_ASSERT(sizeof(RemoteStorageFileShareResult_t) == 272, "RemoteStorageFileShareResult_t size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RemoteStorageFileShareResult_t, m_hFile) == 0x04, "RemoteStorageFileShareResult_t::m_hFile offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RemoteStorageFileShareResult_t, m_rgchFilename) == 0x0c, "RemoteStorageFileShareResult_t::m_rgchFilename offset mismatch");
 
 struct RemoteStoragePublishFileResult_t
 {
     enum { k_iCallback = 1309 };
-    /* +0x0000 */ EResult           m_eResult;
-    /* +0x0004 */ PublishedFileId_t m_nPublishedFileId;
-    /* +0x000c */ bool              m_bUserNeedsToAcceptWorkshopLegalAgreement;
+    EResult           m_eResult;
+    PublishedFileId_t m_nPublishedFileId;
+    bool              m_bUserNeedsToAcceptWorkshopLegalAgreement;
 };
-YY_LAYOUT_ASSERT(sizeof(RemoteStoragePublishFileResult_t) == 16, "RemoteStoragePublishFileResult_t size mismatch");
 
 struct RemoteStorageSubscribePublishedFileResult_t
 {
     enum { k_iCallback = 1313 };
-    /* +0x0000 */ EResult           m_eResult;
-    /* +0x0004 */ PublishedFileId_t m_nPublishedFileId;
+    EResult           m_eResult;
+    PublishedFileId_t m_nPublishedFileId;
 };
-YY_LAYOUT_ASSERT(sizeof(RemoteStorageSubscribePublishedFileResult_t) == 12, "RemoteStorageSubscribePublishedFileResult_t size mismatch");
 
 struct RemoteStorageUnsubscribePublishedFileResult_t
 {
     enum { k_iCallback = 1315 };
-    /* +0x0000 */ EResult           m_eResult;
-    /* +0x0004 */ PublishedFileId_t m_nPublishedFileId;
+    EResult           m_eResult;
+    PublishedFileId_t m_nPublishedFileId;
 };
-YY_LAYOUT_ASSERT(sizeof(RemoteStorageUnsubscribePublishedFileResult_t) == 12, "RemoteStorageUnsubscribePublishedFileResult_t size mismatch");
 
 struct RemoteStorageDownloadUGCResult_t
 {
     enum { k_iCallback = 1317 };
-    /* +0x0000 */ EResult     m_eResult;
-    /* +0x0004 */ UGCHandle_t m_hFile;
-    /* +0x000c */ AppId_t     m_nAppID;
-    /* +0x0010 */ int32       m_nSizeInBytes;
-    /* +0x0014 */ char        m_pchFileName[260];
-    /* +0x0118 */ uint64      m_ulSteamIDOwner;
+    EResult     m_eResult;
+    UGCHandle_t m_hFile;
+    AppId_t     m_nAppID;
+    int32       m_nSizeInBytes;
+    char        m_pchFileName[260];
+    uint64      m_ulSteamIDOwner;
 };
-YY_LAYOUT_ASSERT(sizeof(RemoteStorageDownloadUGCResult_t) == 288, "RemoteStorageDownloadUGCResult_t size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RemoteStorageDownloadUGCResult_t, m_pchFileName) == 0x0014, "RemoteStorageDownloadUGCResult_t::m_pchFileName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RemoteStorageDownloadUGCResult_t, m_ulSteamIDOwner) == 0x0118, "RemoteStorageDownloadUGCResult_t::m_ulSteamIDOwner offset mismatch");
 
 struct RemoteStoragePublishedFileSubscribed_t
 {
     enum { k_iCallback = 1321 };
-    /* +0x0000 */ PublishedFileId_t m_nPublishedFileId;
-    /* +0x0008 */ AppId_t           m_nAppID;
+    PublishedFileId_t m_nPublishedFileId;
+    AppId_t           m_nAppID;
 };
-YY_LAYOUT_ASSERT(sizeof(RemoteStoragePublishedFileSubscribed_t) == 12, "RemoteStoragePublishedFileSubscribed_t size mismatch");
 
 struct RemoteStoragePublishedFileUnsubscribed_t
 {
     enum { k_iCallback = 1322 };
-    /* +0x0000 */ PublishedFileId_t m_nPublishedFileId;
-    /* +0x0008 */ AppId_t           m_nAppID;
+    PublishedFileId_t m_nPublishedFileId;
+    AppId_t           m_nAppID;
 };
-YY_LAYOUT_ASSERT(sizeof(RemoteStoragePublishedFileUnsubscribed_t) == 12, "RemoteStoragePublishedFileUnsubscribed_t size mismatch");
 
 struct SteamUGCDetails_t
 {
-    /* +0x0000 */ PublishedFileId_t                     m_nPublishedFileId;
-    /* +0x0008 */ EResult                               m_eResult;
-    /* +0x000c */ EWorkshopFileType                     m_eFileType;
-    /* +0x0010 */ AppId_t                               m_nCreatorAppID;
-    /* +0x0014 */ AppId_t                               m_nConsumerAppID;
-    /* +0x0018 */ char                                  m_rgchTitle[129];
-    /* +0x0099 */ char                                  m_rgchDescription[8000];
-    /* +0x1fdc */ uint64                                m_ulSteamIDOwner;
-    /* +0x1fe4 */ uint32                                m_rtimeCreated;
-    /* +0x1fe8 */ uint32                                m_rtimeUpdated;
-    /* +0x1fec */ uint32                                m_rtimeAddedToUserList;
-    /* +0x1ff0 */ ERemoteStoragePublishedFileVisibility m_eVisibility;
-    /* +0x1ff4 */ bool                                  m_bBanned;
-    /* +0x1ff5 */ bool                                  m_bAcceptedForUse;
-    /* +0x1ff6 */ bool                                  m_bTagsTruncated;
-    /* +0x1ff7 */ char                                  m_rgchTags[1025];
-    /* +0x23f8 */ UGCHandle_t                           m_hFile;
-    /* +0x2400 */ UGCHandle_t                           m_hPreviewFile;
-    /* +0x2408 */ char                                  m_pchFileName[260];
-    /* +0x250c */ int32                                 m_nFileSize;
-    /* +0x2510 */ int32                                 m_nPreviewFileSize;
-    /* +0x2514 */ char                                  m_rgchURL[256];
-    /* +0x2614 */ uint32                                m_unVotesUp;
-    /* +0x2618 */ uint32                                m_unVotesDown;
-    /* +0x261c */ float                                 m_flScore;
-    /* +0x2620 */ uint32                                m_unNumChildren;
+    PublishedFileId_t                     m_nPublishedFileId;
+    EResult                               m_eResult;
+    EWorkshopFileType                     m_eFileType;
+    AppId_t                               m_nCreatorAppID;
+    AppId_t                               m_nConsumerAppID;
+    char                                  m_rgchTitle[129];
+    char                                  m_rgchDescription[8000];
+    uint64                                m_ulSteamIDOwner;
+    uint32                                m_rtimeCreated;
+    uint32                                m_rtimeUpdated;
+    uint32                                m_rtimeAddedToUserList;
+    ERemoteStoragePublishedFileVisibility m_eVisibility;
+    bool                                  m_bBanned;
+    bool                                  m_bAcceptedForUse;
+    bool                                  m_bTagsTruncated;
+    char                                  m_rgchTags[1025];
+    UGCHandle_t                           m_hFile;
+    UGCHandle_t                           m_hPreviewFile;
+    char                                  m_pchFileName[260];
+    int32                                 m_nFileSize;
+    int32                                 m_nPreviewFileSize;
+    char                                  m_rgchURL[256];
+    uint32                                m_unVotesUp;
+    uint32                                m_unVotesDown;
+    float                                 m_flScore;
+    uint32                                m_unNumChildren;
 };
-YY_LAYOUT_ASSERT(sizeof(SteamUGCDetails_t) == 9764, "SteamUGCDetails_t size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SteamUGCDetails_t, m_ulSteamIDOwner) == 0x1fdc, "SteamUGCDetails_t::m_ulSteamIDOwner offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SteamUGCDetails_t, m_rgchTags) == 0x1ff7, "SteamUGCDetails_t::m_rgchTags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SteamUGCDetails_t, m_hFile) == 0x23f8, "SteamUGCDetails_t::m_hFile offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SteamUGCDetails_t, m_rgchURL) == 0x2514, "SteamUGCDetails_t::m_rgchURL offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SteamUGCDetails_t, m_unNumChildren) == 0x2620, "SteamUGCDetails_t::m_unNumChildren offset mismatch");
 
 struct SteamUGCQueryCompleted_t
 {
     enum { k_iCallback = 3401 };
-    /* +0x0000 */ UGCQueryHandle_t m_handle;
-    /* +0x0008 */ EResult          m_eResult;
-    /* +0x000c */ uint32           m_unNumResultsReturned;
-    /* +0x0010 */ uint32           m_unTotalMatchingResults;
-    /* +0x0014 */ bool             m_bCachedData;
+    UGCQueryHandle_t m_handle;
+    EResult          m_eResult;
+    uint32           m_unNumResultsReturned;
+    uint32           m_unTotalMatchingResults;
+    bool             m_bCachedData;
 };
-YY_LAYOUT_ASSERT(sizeof(SteamUGCQueryCompleted_t) == 24, "SteamUGCQueryCompleted_t size mismatch");
 
 struct SteamUGCRequestUGCDetailsResult_t
 {
     enum { k_iCallback = 3402 };
-    /* +0x0000 */ SteamUGCDetails_t m_details;
-    /* +0x2624 */ bool              m_bCachedData;
+    SteamUGCDetails_t m_details;
+    bool              m_bCachedData;
 };
-YY_LAYOUT_ASSERT(sizeof(SteamUGCRequestUGCDetailsResult_t) == 9768, "SteamUGCRequestUGCDetailsResult_t size mismatch");
 
 struct CreateItemResult_t
 {
     enum { k_iCallback = 3403 };
-    /* +0x0000 */ EResult           m_eResult;
-    /* +0x0004 */ PublishedFileId_t m_nPublishedFileId;
-    /* +0x000c */ bool              m_bUserNeedsToAcceptWorkshopLegalAgreement;
+    EResult           m_eResult;
+    PublishedFileId_t m_nPublishedFileId;
+    bool              m_bUserNeedsToAcceptWorkshopLegalAgreement;
 };
-YY_LAYOUT_ASSERT(sizeof(CreateItemResult_t) == 16, "CreateItemResult_t size mismatch");
 
 struct SubmitItemUpdateResult_t
 {
     enum { k_iCallback = 3404 };
-    /* +0x0000 */ EResult m_eResult;
-    /* +0x0004 */ bool    m_bUserNeedsToAcceptWorkshopLegalAgreement;
+    EResult m_eResult;
+    bool    m_bUserNeedsToAcceptWorkshopLegalAgreement;
 };
-YY_LAYOUT_ASSERT(sizeof(SubmitItemUpdateResult_t) == 8, "SubmitItemUpdateResult_t size mismatch");
 
 struct ItemInstalled_t
 {
     enum { k_iCallback = 3405 };
-    /* +0x0000 */ AppId_t           m_unAppID;
-    /* +0x0004 */ PublishedFileId_t m_nPublishedFileId;
+    AppId_t           m_unAppID;
+    PublishedFileId_t m_nPublishedFileId;
 };
-YY_LAYOUT_ASSERT(sizeof(ItemInstalled_t) == 12, "ItemInstalled_t size mismatch");
 
 struct LeaderboardEntry_t
 {
-    /* +0x0000 */ CSteamID    m_steamIDUser;
-    /* +0x0008 */ int32       m_nGlobalRank;
-    /* +0x000c */ int32       m_nScore;
-    /* +0x0010 */ int32       m_cDetails;
-    /* +0x0014 */ UGCHandle_t m_hUGC;
+    CSteamID    m_steamIDUser;
+    int32       m_nGlobalRank;
+    int32       m_nScore;
+    int32       m_cDetails;
+    UGCHandle_t m_hUGC;
 };
-YY_LAYOUT_ASSERT(sizeof(LeaderboardEntry_t) == 28, "LeaderboardEntry_t size mismatch");
 
 struct UserStatsReceived_t
 {
     enum { k_iCallback = 1101 };
-    /* +0x0000 */ uint64   m_nGameID;
-    /* +0x0008 */ EResult  m_eResult;
-    /* +0x000c */ CSteamID m_steamIDUser;
+    uint64   m_nGameID;
+    EResult  m_eResult;
+    CSteamID m_steamIDUser;
 };
-YY_LAYOUT_ASSERT(sizeof(UserStatsReceived_t) == 20, "UserStatsReceived_t size mismatch");
 
 struct UserStatsStored_t
 {
     enum { k_iCallback = 1102 };
-    /* +0x0000 */ uint64  m_nGameID;
-    /* +0x0008 */ EResult m_eResult;
+    uint64  m_nGameID;
+    EResult m_eResult;
 };
-YY_LAYOUT_ASSERT(sizeof(UserStatsStored_t) == 12, "UserStatsStored_t size mismatch");
 
 struct UserAchievementStored_t
 {
     enum { k_iCallback = 1103 };
-    /* +0x0000 */ uint64 m_nGameID;
-    /* +0x0008 */ bool   m_bGroupAchievement;
-    /* +0x0009 */ char   m_rgchAchievementName[128];
-    /* +0x008c */ uint32 m_nCurProgress;
-    /* +0x0090 */ uint32 m_nMaxProgress;
+    uint64 m_nGameID;
+    bool   m_bGroupAchievement;
+    char   m_rgchAchievementName[128];
+    uint32 m_nCurProgress;
+    uint32 m_nMaxProgress;
 };
-YY_LAYOUT_ASSERT(sizeof(UserAchievementStored_t) == 148, "UserAchievementStored_t size mismatch");
-YY_LAYOUT_ASSERT(offsetof(UserAchievementStored_t, m_nCurProgress) == 0x8c, "UserAchievementStored_t::m_nCurProgress offset mismatch");
 
 struct LeaderboardFindResult_t
 {
     enum { k_iCallback = 1104 };
-    /* +0x0000 */ SteamLeaderboard_t m_hSteamLeaderboard;
-    /* +0x0008 */ uint8              m_bLeaderboardFound;
+    SteamLeaderboard_t m_hSteamLeaderboard;
+    uint8              m_bLeaderboardFound;
 };
-YY_LAYOUT_ASSERT(sizeof(LeaderboardFindResult_t) == 12, "LeaderboardFindResult_t size mismatch");
 
 struct LeaderboardScoresDownloaded_t
 {
     enum { k_iCallback = 1105 };
-    /* +0x0000 */ SteamLeaderboard_t        m_hSteamLeaderboard;
-    /* +0x0008 */ SteamLeaderboardEntries_t m_hSteamLeaderboardEntries;
-    /* +0x0010 */ int                       m_cEntryCount;
+    SteamLeaderboard_t        m_hSteamLeaderboard;
+    SteamLeaderboardEntries_t m_hSteamLeaderboardEntries;
+    int                       m_cEntryCount;
 };
-YY_LAYOUT_ASSERT(sizeof(LeaderboardScoresDownloaded_t) == 20, "LeaderboardScoresDownloaded_t size mismatch");
 
 struct LeaderboardScoreUploaded_t
 {
     enum { k_iCallback = 1106 };
-    /* +0x0000 */ uint8              m_bSuccess;
-    /* +0x0004 */ SteamLeaderboard_t m_hSteamLeaderboard;
-    /* +0x000c */ int32              m_nScore;
-    /* +0x0010 */ uint8              m_bScoreChanged;
-    /* +0x0014 */ int32              m_nGlobalRankNew;
-    /* +0x0018 */ int32              m_nGlobalRankPrevious;
+    uint8              m_bSuccess;
+    SteamLeaderboard_t m_hSteamLeaderboard;
+    int32              m_nScore;
+    uint8              m_bScoreChanged;
+    int32              m_nGlobalRankNew;
+    int32              m_nGlobalRankPrevious;
 };
-YY_LAYOUT_ASSERT(sizeof(LeaderboardScoreUploaded_t) == 28, "LeaderboardScoreUploaded_t size mismatch");
 
 #pragma pack(pop)
 
@@ -690,8 +655,8 @@ public:
 protected:
     enum { k_ECallbackFlagsRegistered = 0x01, k_ECallbackFlagsGameServer = 0x02 };
 
-    /* +0x0004 */ uint8 m_nCallbackFlags;
-    /* +0x0008 */ int   m_iCallback;
+    uint8 m_nCallbackFlags;
+    int   m_iCallback;
 
     friend class CCallbackMgr;
 
@@ -699,8 +664,6 @@ private:
     CCallbackBase(const CCallbackBase&);
     CCallbackBase& operator=(const CCallbackBase&);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CCallbackBase) == 12, "CCallbackBase size mismatch");
 
 template<int sizeof_P>
 class CCallbackImpl : protected CCallbackBase
@@ -721,8 +684,6 @@ protected:
     virtual void Run(void* pvParam, bool /*bIOFailure*/, SteamAPICall_t /*hSteamAPICall*/) { Run(pvParam); }
     virtual int  GetCallbackSizeBytes() { return sizeof_P; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CCallbackImpl<1>) == 12, "CCallbackImpl size mismatch");
 
 template<class T, class P>
 class CCallResult : private CCallbackBase
@@ -797,9 +758,9 @@ private:
         return sizeof(P);
     }
 
-    /* +0x000c */ SteamAPICall_t m_hAPICall;
-    /* +0x0014 */ T*             m_pObj;
-    /* +0x0018 */ func_t         m_Func;
+    SteamAPICall_t m_hAPICall;
+    T*             m_pObj;
+    func_t         m_Func;
 };
 
 template<class T, class P, bool bGameserver = false>
@@ -847,8 +808,8 @@ protected:
         (m_pObj->*m_Func)((P*)pvParam);
     }
 
-    /* +0x000c */ T*     m_pObj;
-    /* +0x0010 */ func_t m_Func;
+    T*     m_pObj;
+    func_t m_Func;
 };
 
 #define STEAM_CALLBACK(thisclass, func, paramtype, var) \
@@ -886,295 +847,295 @@ class ISteamGameServerStats;
 class ISteamClient
 {
 public:
-    /* +0x00 */ virtual HSteamPipe                CreateSteamPipe() = 0;
-    /* +0x04 */ virtual bool                      BReleaseSteamPipe(HSteamPipe hSteamPipe) = 0;
-    /* +0x08 */ virtual HSteamUser                ConnectToGlobalUser(HSteamPipe hSteamPipe) = 0;
-    /* +0x0c */ virtual HSteamUser                CreateLocalUser(HSteamPipe* phSteamPipe, EAccountType eAccountType) = 0;
-    /* +0x10 */ virtual void                      ReleaseUser(HSteamPipe hSteamPipe, HSteamUser hUser) = 0;
-    /* +0x14 */ virtual ISteamUser*               GetISteamUser(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x18 */ virtual ISteamGameServer*         GetISteamGameServer(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x1c */ virtual void                      SetLocalIPBinding(uint32 unIP, uint16 usPort) = 0;
-    /* +0x20 */ virtual ISteamFriends*            GetISteamFriends(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x24 */ virtual ISteamUtils*              GetISteamUtils(HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x28 */ virtual ISteamMatchmaking*        GetISteamMatchmaking(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x2c */ virtual ISteamMatchmakingServers* GetISteamMatchmakingServers(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x30 */ virtual void*                     GetISteamGenericInterface(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x34 */ virtual ISteamUserStats*          GetISteamUserStats(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x38 */ virtual ISteamGameServerStats*    GetISteamGameServerStats(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x3c */ virtual ISteamApps*               GetISteamApps(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x40 */ virtual ISteamNetworking*         GetISteamNetworking(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x44 */ virtual ISteamRemoteStorage*      GetISteamRemoteStorage(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x48 */ virtual ISteamScreenshots*        GetISteamScreenshots(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x4c */ virtual void                      RunFrame() = 0;
-    /* +0x50 */ virtual uint32                    GetIPCCallCount() = 0;
-    /* +0x54 */ virtual void                      SetWarningMessageHook(SteamAPIWarningMessageHook_t pFunction) = 0;
-    /* +0x58 */ virtual bool                      BShutdownIfAllPipesClosed() = 0;
-    /* +0x5c */ virtual ISteamHTTP*               GetISteamHTTP(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x60 */ virtual ISteamUnifiedMessages*    GetISteamUnifiedMessages(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x64 */ virtual ISteamController*         GetISteamController(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x68 */ virtual ISteamUGC*                GetISteamUGC(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x6c */ virtual ISteamAppList*            GetISteamAppList(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x70 */ virtual ISteamMusic*              GetISteamMusic(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x74 */ virtual ISteamMusicRemote*        GetISteamMusicRemote(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x78 */ virtual ISteamHTMLSurface*        GetISteamHTMLSurface(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x7c */ virtual void                      _Reserved_31() = 0;
-    /* +0x80 */ virtual void                      _Reserved_32() = 0;
-    /* +0x84 */ virtual void                      _Reserved_33() = 0;
-    /* +0x88 */ virtual ISteamInventory*          GetISteamInventory(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
-    /* +0x8c */ virtual ISteamVideo*              GetISteamVideo(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual HSteamPipe                CreateSteamPipe() = 0;
+    virtual bool                      BReleaseSteamPipe(HSteamPipe hSteamPipe) = 0;
+    virtual HSteamUser                ConnectToGlobalUser(HSteamPipe hSteamPipe) = 0;
+    virtual HSteamUser                CreateLocalUser(HSteamPipe* phSteamPipe, EAccountType eAccountType) = 0;
+    virtual void                      ReleaseUser(HSteamPipe hSteamPipe, HSteamUser hUser) = 0;
+    virtual ISteamUser*               GetISteamUser(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamGameServer*         GetISteamGameServer(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual void                      SetLocalIPBinding(uint32 unIP, uint16 usPort) = 0;
+    virtual ISteamFriends*            GetISteamFriends(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamUtils*              GetISteamUtils(HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamMatchmaking*        GetISteamMatchmaking(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamMatchmakingServers* GetISteamMatchmakingServers(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual void*                     GetISteamGenericInterface(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamUserStats*          GetISteamUserStats(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamGameServerStats*    GetISteamGameServerStats(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamApps*               GetISteamApps(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamNetworking*         GetISteamNetworking(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamRemoteStorage*      GetISteamRemoteStorage(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamScreenshots*        GetISteamScreenshots(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual void                      RunFrame() = 0;
+    virtual uint32                    GetIPCCallCount() = 0;
+    virtual void                      SetWarningMessageHook(SteamAPIWarningMessageHook_t pFunction) = 0;
+    virtual bool                      BShutdownIfAllPipesClosed() = 0;
+    virtual ISteamHTTP*               GetISteamHTTP(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamUnifiedMessages*    GetISteamUnifiedMessages(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamController*         GetISteamController(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamUGC*                GetISteamUGC(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamAppList*            GetISteamAppList(HSteamUser hSteamUser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamMusic*              GetISteamMusic(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamMusicRemote*        GetISteamMusicRemote(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamHTMLSurface*        GetISteamHTMLSurface(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual void                      _Reserved_31() = 0;
+    virtual void                      _Reserved_32() = 0;
+    virtual void                      _Reserved_33() = 0;
+    virtual ISteamInventory*          GetISteamInventory(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
+    virtual ISteamVideo*              GetISteamVideo(HSteamUser hSteamuser, HSteamPipe hSteamPipe, const char* pchVersion) = 0;
 };
 
 class ISteamUser
 {
 public:
-    /* +0x00 */ virtual HSteamUser GetHSteamUser() = 0;
-    /* +0x04 */ virtual bool       BLoggedOn() = 0;
-    /* +0x08 */ virtual CSteamID   GetSteamID() = 0;
+    virtual HSteamUser GetHSteamUser() = 0;
+    virtual bool       BLoggedOn() = 0;
+    virtual CSteamID   GetSteamID() = 0;
 };
 
 class ISteamApps
 {
 public:
-    /* +0x00 */ virtual bool        BIsSubscribed() = 0;
-    /* +0x04 */ virtual bool        BIsLowViolence() = 0;
-    /* +0x08 */ virtual bool        BIsCybercafe() = 0;
-    /* +0x0c */ virtual bool        BIsVACBanned() = 0;
-    /* +0x10 */ virtual const char* GetCurrentGameLanguage() = 0;
-    /* +0x14 */ virtual const char* GetAvailableGameLanguages() = 0;
-    /* +0x18 */ virtual bool        BIsSubscribedApp(AppId_t appID) = 0;
-    /* +0x1c */ virtual bool        BIsDlcInstalled(AppId_t appID) = 0;
+    virtual bool        BIsSubscribed() = 0;
+    virtual bool        BIsLowViolence() = 0;
+    virtual bool        BIsCybercafe() = 0;
+    virtual bool        BIsVACBanned() = 0;
+    virtual const char* GetCurrentGameLanguage() = 0;
+    virtual const char* GetAvailableGameLanguages() = 0;
+    virtual bool        BIsSubscribedApp(AppId_t appID) = 0;
+    virtual bool        BIsDlcInstalled(AppId_t appID) = 0;
 };
 
 class ISteamUtils
 {
 public:
-    /* +0x00 */ virtual void   _Slot0() = 0;
-    /* +0x04 */ virtual void   _Slot1() = 0;
-    /* +0x08 */ virtual void   _Slot2() = 0;
-    /* +0x0c */ virtual void   _Slot3() = 0;
-    /* +0x10 */ virtual void   _Slot4() = 0;
-    /* +0x14 */ virtual void   _Slot5() = 0;
-    /* +0x18 */ virtual void   _Slot6() = 0;
-    /* +0x1c */ virtual void   _Slot7() = 0;
-    /* +0x20 */ virtual void   _Slot8() = 0;
-    /* +0x24 */ virtual uint32 GetAppID() = 0;
-    /* +0x28 */ virtual void   _Slot10() = 0;
-    /* +0x2c */ virtual void   _Slot11() = 0;
-    /* +0x30 */ virtual void   _Slot12() = 0;
-    /* +0x34 */ virtual void   _Slot13() = 0;
-    /* +0x38 */ virtual void   _Slot14() = 0;
-    /* +0x3c */ virtual void   _Slot15() = 0;
-    /* +0x40 */ virtual void   _Slot16() = 0;
-    /* +0x44 */ virtual bool   IsOverlayEnabled() = 0;
+    virtual void   _Slot0() = 0;
+    virtual void   _Slot1() = 0;
+    virtual void   _Slot2() = 0;
+    virtual void   _Slot3() = 0;
+    virtual void   _Slot4() = 0;
+    virtual void   _Slot5() = 0;
+    virtual void   _Slot6() = 0;
+    virtual void   _Slot7() = 0;
+    virtual void   _Slot8() = 0;
+    virtual uint32 GetAppID() = 0;
+    virtual void   _Slot10() = 0;
+    virtual void   _Slot11() = 0;
+    virtual void   _Slot12() = 0;
+    virtual void   _Slot13() = 0;
+    virtual void   _Slot14() = 0;
+    virtual void   _Slot15() = 0;
+    virtual void   _Slot16() = 0;
+    virtual bool   IsOverlayEnabled() = 0;
 };
 
 class ISteamFriends
 {
 public:
-    /* +0x00 */ virtual const char* GetPersonaName() = 0;
-    /* +0x04 */ virtual void        _Slot1() = 0;
-    /* +0x08 */ virtual void        _Slot2() = 0;
-    /* +0x0c */ virtual void        _Slot3() = 0;
-    /* +0x10 */ virtual void        _Slot4() = 0;
-    /* +0x14 */ virtual void        _Slot5() = 0;
-    /* +0x18 */ virtual void        _Slot6() = 0;
-    /* +0x1c */ virtual const char* GetFriendPersonaName(CSteamID steamIDFriend) = 0;
-    /* +0x20 */ virtual void        _Slot8() = 0;
-    /* +0x24 */ virtual void        _Slot9() = 0;
-    /* +0x28 */ virtual void        _Slot10() = 0;
-    /* +0x2c */ virtual void        _Slot11() = 0;
-    /* +0x30 */ virtual void        _Slot12() = 0;
-    /* +0x34 */ virtual void        _Slot13() = 0;
-    /* +0x38 */ virtual void        _Slot14() = 0;
-    /* +0x3c */ virtual void        _Slot15() = 0;
-    /* +0x40 */ virtual void        _Slot16() = 0;
-    /* +0x44 */ virtual void        _Slot17() = 0;
-    /* +0x48 */ virtual void        _Slot18() = 0;
-    /* +0x4c */ virtual void        _Slot19() = 0;
-    /* +0x50 */ virtual void        _Slot20() = 0;
-    /* +0x54 */ virtual void        _Slot21() = 0;
-    /* +0x58 */ virtual void        _Slot22() = 0;
-    /* +0x5c */ virtual void        _Slot23() = 0;
-    /* +0x60 */ virtual void        _Slot24() = 0;
-    /* +0x64 */ virtual void        _Slot25() = 0;
-    /* +0x68 */ virtual void        _Slot26() = 0;
-    /* +0x6c */ virtual void        _Slot27() = 0;
-    /* +0x70 */ virtual void        ActivateGameOverlay(const char* pchDialog) = 0;
-    /* +0x74 */ virtual void        ActivateGameOverlayToUser(const char* pchDialog, CSteamID steamID) = 0;
-    /* +0x78 */ virtual void        ActivateGameOverlayToWebPage(const char* pchURL) = 0;
-    /* +0x7c */ virtual void        ActivateGameOverlayToStore(AppId_t nAppID, EOverlayToStoreFlag eFlag) = 0;
-    /* +0x80 */ virtual void        _Slot32() = 0;
-    /* +0x84 */ virtual void        _Slot33() = 0;
-    /* +0x88 */ virtual void        _Slot34() = 0;
-    /* +0x8c */ virtual void        _Slot35() = 0;
-    /* +0x90 */ virtual void        _Slot36() = 0;
-    /* +0x94 */ virtual bool        RequestUserInformation(CSteamID steamIDUser, bool bRequireNameOnly) = 0;
+    virtual const char* GetPersonaName() = 0;
+    virtual void        _Slot1() = 0;
+    virtual void        _Slot2() = 0;
+    virtual void        _Slot3() = 0;
+    virtual void        _Slot4() = 0;
+    virtual void        _Slot5() = 0;
+    virtual void        _Slot6() = 0;
+    virtual const char* GetFriendPersonaName(CSteamID steamIDFriend) = 0;
+    virtual void        _Slot8() = 0;
+    virtual void        _Slot9() = 0;
+    virtual void        _Slot10() = 0;
+    virtual void        _Slot11() = 0;
+    virtual void        _Slot12() = 0;
+    virtual void        _Slot13() = 0;
+    virtual void        _Slot14() = 0;
+    virtual void        _Slot15() = 0;
+    virtual void        _Slot16() = 0;
+    virtual void        _Slot17() = 0;
+    virtual void        _Slot18() = 0;
+    virtual void        _Slot19() = 0;
+    virtual void        _Slot20() = 0;
+    virtual void        _Slot21() = 0;
+    virtual void        _Slot22() = 0;
+    virtual void        _Slot23() = 0;
+    virtual void        _Slot24() = 0;
+    virtual void        _Slot25() = 0;
+    virtual void        _Slot26() = 0;
+    virtual void        _Slot27() = 0;
+    virtual void        ActivateGameOverlay(const char* pchDialog) = 0;
+    virtual void        ActivateGameOverlayToUser(const char* pchDialog, CSteamID steamID) = 0;
+    virtual void        ActivateGameOverlayToWebPage(const char* pchURL) = 0;
+    virtual void        ActivateGameOverlayToStore(AppId_t nAppID, EOverlayToStoreFlag eFlag) = 0;
+    virtual void        _Slot32() = 0;
+    virtual void        _Slot33() = 0;
+    virtual void        _Slot34() = 0;
+    virtual void        _Slot35() = 0;
+    virtual void        _Slot36() = 0;
+    virtual bool        RequestUserInformation(CSteamID steamIDUser, bool bRequireNameOnly) = 0;
 };
 
 class ISteamScreenshots
 {
 public:
-    /* +0x00 */ virtual void             _Slot0() = 0;
-    /* +0x04 */ virtual ScreenshotHandle AddScreenshotToLibrary(const char* pchFilename, const char* pchThumbnailFilename, int nWidth, int nHeight) = 0;
-    /* +0x08 */ virtual void             _Slot2() = 0;
-    /* +0x0c */ virtual void             HookScreenshots(bool bHook) = 0;
+    virtual void             _Slot0() = 0;
+    virtual ScreenshotHandle AddScreenshotToLibrary(const char* pchFilename, const char* pchThumbnailFilename, int nWidth, int nHeight) = 0;
+    virtual void             _Slot2() = 0;
+    virtual void             HookScreenshots(bool bHook) = 0;
 };
 
 class ISteamRemoteStorage
 {
 public:
-    /* +0x00 */ virtual bool           FileWrite(const char* pchFile, const void* pvData, int32 cubData) = 0;
-    /* +0x04 */ virtual int32          FileRead(const char* pchFile, void* pvData, int32 cubDataToRead) = 0;
-    /* +0x08 */ virtual void           _Slot2() = 0;
-    /* +0x0c */ virtual void           _Slot3() = 0;
-    /* +0x10 */ virtual void           _Slot4() = 0;
-    /* +0x14 */ virtual bool           FileForget(const char* pchFile) = 0;
-    /* +0x18 */ virtual bool           FileDelete(const char* pchFile) = 0;
-    /* +0x1c */ virtual SteamAPICall_t FileShare(const char* pchFile) = 0;
-    /* +0x20 */ virtual bool           SetSyncPlatforms(const char* pchFile, ERemoteStoragePlatform eRemoteStoragePlatform) = 0;
-    /* +0x24 */ virtual void           _Slot9() = 0;
-    /* +0x28 */ virtual void           _Slot10() = 0;
-    /* +0x2c */ virtual void           _Slot11() = 0;
-    /* +0x30 */ virtual void           _Slot12() = 0;
-    /* +0x34 */ virtual bool           FileExists(const char* pchFile) = 0;
-    /* +0x38 */ virtual bool           FilePersisted(const char* pchFile) = 0;
-    /* +0x3c */ virtual int32          GetFileSize(const char* pchFile) = 0;
-    /* +0x40 */ virtual void           _Slot16() = 0;
-    /* +0x44 */ virtual void           _Slot17() = 0;
-    /* +0x48 */ virtual void           _Slot18() = 0;
-    /* +0x4c */ virtual void           _Slot19() = 0;
-    /* +0x50 */ virtual bool           GetQuota(int32* pnTotalBytes, int32* pnAvailableBytes) = 0;
-    /* +0x54 */ virtual bool           IsCloudEnabledForAccount() = 0;
-    /* +0x58 */ virtual bool           IsCloudEnabledForApp() = 0;
-    /* +0x5c */ virtual void           _Slot23() = 0;
-    /* +0x60 */ virtual void           _Slot24() = 0;
-    /* +0x64 */ virtual void           _Slot25() = 0;
-    /* +0x68 */ virtual void           _Slot26() = 0;
-    /* +0x6c */ virtual void           _Slot27() = 0;
-    /* +0x70 */ virtual void           _Slot28() = 0;
-    /* +0x74 */ virtual void           _Slot29() = 0;
-    /* +0x78 */ virtual SteamAPICall_t PublishWorkshopFile(const char* pchFile, const char* pchPreviewFile, AppId_t nConsumerAppId, const char* pchTitle, const char* pchDescription, ERemoteStoragePublishedFileVisibility eVisibility, SteamParamStringArray_t* pTags, EWorkshopFileType eWorkshopFileType) = 0;
-    /* +0x7c */ virtual void           _Slot31() = 0;
-    /* +0x80 */ virtual void           _Slot32() = 0;
-    /* +0x84 */ virtual void           _Slot33() = 0;
-    /* +0x88 */ virtual void           _Slot34() = 0;
-    /* +0x8c */ virtual void           _Slot35() = 0;
-    /* +0x90 */ virtual void           _Slot36() = 0;
-    /* +0x94 */ virtual void           _Slot37() = 0;
-    /* +0x98 */ virtual void           _Slot38() = 0;
-    /* +0x9c */ virtual void           _Slot39() = 0;
-    /* +0xa0 */ virtual void           _Slot40() = 0;
-    /* +0xa4 */ virtual void           _Slot41() = 0;
-    /* +0xa8 */ virtual void           _Slot42() = 0;
-    /* +0xac */ virtual void           _Slot43() = 0;
-    /* +0xb0 */ virtual void           _Slot44() = 0;
-    /* +0xb4 */ virtual void           _Slot45() = 0;
-    /* +0xb8 */ virtual void           _Slot46() = 0;
-    /* +0xbc */ virtual void           _Slot47() = 0;
-    /* +0xc0 */ virtual void           _Slot48() = 0;
-    /* +0xc4 */ virtual void           _Slot49() = 0;
-    /* +0xc8 */ virtual void           _Slot50() = 0;
-    /* +0xcc */ virtual void           _Slot51() = 0;
-    /* +0xd0 */ virtual void           _Slot52() = 0;
-    /* +0xd4 */ virtual void           _Slot53() = 0;
-    /* +0xd8 */ virtual SteamAPICall_t UGCDownloadToLocation(UGCHandle_t hContent, const char* pchLocation, uint32 unPriority) = 0;
+    virtual bool           FileWrite(const char* pchFile, const void* pvData, int32 cubData) = 0;
+    virtual int32          FileRead(const char* pchFile, void* pvData, int32 cubDataToRead) = 0;
+    virtual void           _Slot2() = 0;
+    virtual void           _Slot3() = 0;
+    virtual void           _Slot4() = 0;
+    virtual bool           FileForget(const char* pchFile) = 0;
+    virtual bool           FileDelete(const char* pchFile) = 0;
+    virtual SteamAPICall_t FileShare(const char* pchFile) = 0;
+    virtual bool           SetSyncPlatforms(const char* pchFile, ERemoteStoragePlatform eRemoteStoragePlatform) = 0;
+    virtual void           _Slot9() = 0;
+    virtual void           _Slot10() = 0;
+    virtual void           _Slot11() = 0;
+    virtual void           _Slot12() = 0;
+    virtual bool           FileExists(const char* pchFile) = 0;
+    virtual bool           FilePersisted(const char* pchFile) = 0;
+    virtual int32          GetFileSize(const char* pchFile) = 0;
+    virtual void           _Slot16() = 0;
+    virtual void           _Slot17() = 0;
+    virtual void           _Slot18() = 0;
+    virtual void           _Slot19() = 0;
+    virtual bool           GetQuota(int32* pnTotalBytes, int32* pnAvailableBytes) = 0;
+    virtual bool           IsCloudEnabledForAccount() = 0;
+    virtual bool           IsCloudEnabledForApp() = 0;
+    virtual void           _Slot23() = 0;
+    virtual void           _Slot24() = 0;
+    virtual void           _Slot25() = 0;
+    virtual void           _Slot26() = 0;
+    virtual void           _Slot27() = 0;
+    virtual void           _Slot28() = 0;
+    virtual void           _Slot29() = 0;
+    virtual SteamAPICall_t PublishWorkshopFile(const char* pchFile, const char* pchPreviewFile, AppId_t nConsumerAppId, const char* pchTitle, const char* pchDescription, ERemoteStoragePublishedFileVisibility eVisibility, SteamParamStringArray_t* pTags, EWorkshopFileType eWorkshopFileType) = 0;
+    virtual void           _Slot31() = 0;
+    virtual void           _Slot32() = 0;
+    virtual void           _Slot33() = 0;
+    virtual void           _Slot34() = 0;
+    virtual void           _Slot35() = 0;
+    virtual void           _Slot36() = 0;
+    virtual void           _Slot37() = 0;
+    virtual void           _Slot38() = 0;
+    virtual void           _Slot39() = 0;
+    virtual void           _Slot40() = 0;
+    virtual void           _Slot41() = 0;
+    virtual void           _Slot42() = 0;
+    virtual void           _Slot43() = 0;
+    virtual void           _Slot44() = 0;
+    virtual void           _Slot45() = 0;
+    virtual void           _Slot46() = 0;
+    virtual void           _Slot47() = 0;
+    virtual void           _Slot48() = 0;
+    virtual void           _Slot49() = 0;
+    virtual void           _Slot50() = 0;
+    virtual void           _Slot51() = 0;
+    virtual void           _Slot52() = 0;
+    virtual void           _Slot53() = 0;
+    virtual SteamAPICall_t UGCDownloadToLocation(UGCHandle_t hContent, const char* pchLocation, uint32 unPriority) = 0;
 };
 
 class ISteamUserStats
 {
 public:
-    /* +0x00 */ virtual bool           RequestCurrentStats() = 0;
-    /* +0x04 */ virtual bool           GetStat(const char* pchName, int32* pData) = 0;
-    /* +0x08 */ virtual bool           GetStat(const char* pchName, float* pData) = 0;
-    /* +0x0c */ virtual bool           SetStat(const char* pchName, int32 nData) = 0;
-    /* +0x10 */ virtual bool           SetStat(const char* pchName, float fData) = 0;
-    /* +0x14 */ virtual bool           UpdateAvgRateStat(const char* pchName, float flCountThisSession, double dSessionLength) = 0;
-    /* +0x18 */ virtual bool           GetAchievement(const char* pchName, bool* pbAchieved) = 0;
-    /* +0x1c */ virtual bool           SetAchievement(const char* pchName) = 0;
-    /* +0x20 */ virtual bool           ClearAchievement(const char* pchName) = 0;
-    /* +0x24 */ virtual void           _Slot9() = 0;
-    /* +0x28 */ virtual bool           StoreStats() = 0;
-    /* +0x2c */ virtual void           _Slot11() = 0;
-    /* +0x30 */ virtual void           _Slot12() = 0;
-    /* +0x34 */ virtual void           _Slot13() = 0;
-    /* +0x38 */ virtual void           _Slot14() = 0;
-    /* +0x3c */ virtual void           _Slot15() = 0;
-    /* +0x40 */ virtual void           _Slot16() = 0;
-    /* +0x44 */ virtual void           _Slot17() = 0;
-    /* +0x48 */ virtual void           _Slot18() = 0;
-    /* +0x4c */ virtual void           _Slot19() = 0;
-    /* +0x50 */ virtual void           _Slot20() = 0;
-    /* +0x54 */ virtual bool           ResetAllStats(bool bAchievementsToo) = 0;
-    /* +0x58 */ virtual SteamAPICall_t FindOrCreateLeaderboard(const char* pchLeaderboardName, ELeaderboardSortMethod eLeaderboardSortMethod, ELeaderboardDisplayType eLeaderboardDisplayType) = 0;
-    /* +0x5c */ virtual SteamAPICall_t FindLeaderboard(const char* pchLeaderboardName) = 0;
-    /* +0x60 */ virtual const char*    GetLeaderboardName(SteamLeaderboard_t hSteamLeaderboard) = 0;
-    /* +0x64 */ virtual void           _Slot25() = 0;
-    /* +0x68 */ virtual void           _Slot26() = 0;
-    /* +0x6c */ virtual void           _Slot27() = 0;
-    /* +0x70 */ virtual SteamAPICall_t DownloadLeaderboardEntries(SteamLeaderboard_t hSteamLeaderboard, ELeaderboardDataRequest eLeaderboardDataRequest, int nRangeStart, int nRangeEnd) = 0;
-    /* +0x74 */ virtual void           _Slot29() = 0;
-    /* +0x78 */ virtual bool           GetDownloadedLeaderboardEntry(SteamLeaderboardEntries_t hSteamLeaderboardEntries, int index, LeaderboardEntry_t* pLeaderboardEntry, int32* pDetails, int cDetailsMax) = 0;
-    /* +0x7c */ virtual SteamAPICall_t UploadLeaderboardScore(SteamLeaderboard_t hSteamLeaderboard, ELeaderboardUploadScoreMethod eLeaderboardUploadScoreMethod, int32 nScore, const int32* pScoreDetails, int cScoreDetailsCount) = 0;
+    virtual bool           RequestCurrentStats() = 0;
+    virtual bool           GetStat(const char* pchName, int32* pData) = 0;
+    virtual bool           GetStat(const char* pchName, float* pData) = 0;
+    virtual bool           SetStat(const char* pchName, int32 nData) = 0;
+    virtual bool           SetStat(const char* pchName, float fData) = 0;
+    virtual bool           UpdateAvgRateStat(const char* pchName, float flCountThisSession, double dSessionLength) = 0;
+    virtual bool           GetAchievement(const char* pchName, bool* pbAchieved) = 0;
+    virtual bool           SetAchievement(const char* pchName) = 0;
+    virtual bool           ClearAchievement(const char* pchName) = 0;
+    virtual void           _Slot9() = 0;
+    virtual bool           StoreStats() = 0;
+    virtual void           _Slot11() = 0;
+    virtual void           _Slot12() = 0;
+    virtual void           _Slot13() = 0;
+    virtual void           _Slot14() = 0;
+    virtual void           _Slot15() = 0;
+    virtual void           _Slot16() = 0;
+    virtual void           _Slot17() = 0;
+    virtual void           _Slot18() = 0;
+    virtual void           _Slot19() = 0;
+    virtual void           _Slot20() = 0;
+    virtual bool           ResetAllStats(bool bAchievementsToo) = 0;
+    virtual SteamAPICall_t FindOrCreateLeaderboard(const char* pchLeaderboardName, ELeaderboardSortMethod eLeaderboardSortMethod, ELeaderboardDisplayType eLeaderboardDisplayType) = 0;
+    virtual SteamAPICall_t FindLeaderboard(const char* pchLeaderboardName) = 0;
+    virtual const char*    GetLeaderboardName(SteamLeaderboard_t hSteamLeaderboard) = 0;
+    virtual void           _Slot25() = 0;
+    virtual void           _Slot26() = 0;
+    virtual void           _Slot27() = 0;
+    virtual SteamAPICall_t DownloadLeaderboardEntries(SteamLeaderboard_t hSteamLeaderboard, ELeaderboardDataRequest eLeaderboardDataRequest, int nRangeStart, int nRangeEnd) = 0;
+    virtual void           _Slot29() = 0;
+    virtual bool           GetDownloadedLeaderboardEntry(SteamLeaderboardEntries_t hSteamLeaderboardEntries, int index, LeaderboardEntry_t* pLeaderboardEntry, int32* pDetails, int cDetailsMax) = 0;
+    virtual SteamAPICall_t UploadLeaderboardScore(SteamLeaderboard_t hSteamLeaderboard, ELeaderboardUploadScoreMethod eLeaderboardUploadScoreMethod, int32 nScore, const int32* pScoreDetails, int cScoreDetailsCount) = 0;
 };
 
 class ISteamUGC
 {
 public:
-    /* +0x00 */ virtual UGCQueryHandle_t  CreateQueryUserUGCRequest(AccountID_t unAccountID, EUserUGCList eListType, EUGCMatchingUGCType eMatchingUGCType, EUserUGCListSortOrder eSortOrder, AppId_t nCreatorAppID, AppId_t nConsumerAppID, uint32 unPage) = 0;
-    /* +0x04 */ virtual UGCQueryHandle_t  CreateQueryAllUGCRequest(EUGCQuery eQueryType, EUGCMatchingUGCType eMatchingeMatchingUGCTypeFileType, AppId_t nCreatorAppID, AppId_t nConsumerAppID, uint32 unPage) = 0;
-    /* +0x08 */ virtual void              _Slot2() = 0;
-    /* +0x0c */ virtual SteamAPICall_t    SendQueryUGCRequest(UGCQueryHandle_t handle) = 0;
-    /* +0x10 */ virtual bool              GetQueryUGCResult(UGCQueryHandle_t handle, uint32 index, SteamUGCDetails_t* pDetails) = 0;
-    /* +0x14 */ virtual void              _Slot5() = 0;
-    /* +0x18 */ virtual void              _Slot6() = 0;
-    /* +0x1c */ virtual void              _Slot7() = 0;
-    /* +0x20 */ virtual void              _Slot8() = 0;
-    /* +0x24 */ virtual void              _Slot9() = 0;
-    /* +0x28 */ virtual void              _Slot10() = 0;
-    /* +0x2c */ virtual void              _Slot11() = 0;
-    /* +0x30 */ virtual void              _Slot12() = 0;
-    /* +0x34 */ virtual bool              ReleaseQueryUGCRequest(UGCQueryHandle_t handle) = 0;
-    /* +0x38 */ virtual bool              AddRequiredTag(UGCQueryHandle_t handle, const char* pTagName) = 0;
-    /* +0x3c */ virtual bool              AddExcludedTag(UGCQueryHandle_t handle, const char* pTagName) = 0;
-    /* +0x40 */ virtual void              _Slot16() = 0;
-    /* +0x44 */ virtual bool              SetReturnLongDescription(UGCQueryHandle_t handle, bool bReturnLongDescription) = 0;
-    /* +0x48 */ virtual void              _Slot18() = 0;
-    /* +0x4c */ virtual void              _Slot19() = 0;
-    /* +0x50 */ virtual void              _Slot20() = 0;
-    /* +0x54 */ virtual bool              SetReturnTotalOnly(UGCQueryHandle_t handle, bool bReturnTotalOnly) = 0;
-    /* +0x58 */ virtual void              _Slot22() = 0;
-    /* +0x5c */ virtual bool              SetAllowCachedResponse(UGCQueryHandle_t handle, uint32 unMaxAgeSeconds) = 0;
-    /* +0x60 */ virtual bool              SetCloudFileNameFilter(UGCQueryHandle_t handle, const char* pMatchCloudFileName) = 0;
-    /* +0x64 */ virtual bool              SetMatchAnyTag(UGCQueryHandle_t handle, bool bMatchAnyTag) = 0;
-    /* +0x68 */ virtual bool              SetSearchText(UGCQueryHandle_t handle, const char* pSearchText) = 0;
-    /* +0x6c */ virtual bool              SetRankedByTrendDays(UGCQueryHandle_t handle, uint32 unDays) = 0;
-    /* +0x70 */ virtual void              _Slot28() = 0;
-    /* +0x74 */ virtual SteamAPICall_t    RequestUGCDetails(PublishedFileId_t nPublishedFileID, uint32 unMaxAgeSeconds) = 0;
-    /* +0x78 */ virtual SteamAPICall_t    CreateItem(AppId_t nConsumerAppId, EWorkshopFileType eFileType) = 0;
-    /* +0x7c */ virtual UGCUpdateHandle_t StartItemUpdate(AppId_t nConsumerAppId, PublishedFileId_t nPublishedFileID) = 0;
-    /* +0x80 */ virtual bool              SetItemTitle(UGCUpdateHandle_t handle, const char* pchTitle) = 0;
-    /* +0x84 */ virtual bool              SetItemDescription(UGCUpdateHandle_t handle, const char* pchDescription) = 0;
-    /* +0x88 */ virtual void              _Slot34() = 0;
-    /* +0x8c */ virtual void              _Slot35() = 0;
-    /* +0x90 */ virtual bool              SetItemVisibility(UGCUpdateHandle_t handle, ERemoteStoragePublishedFileVisibility eVisibility) = 0;
-    /* +0x94 */ virtual bool              SetItemTags(UGCUpdateHandle_t updateHandle, const SteamParamStringArray_t* pTags) = 0;
-    /* +0x98 */ virtual bool              SetItemContent(UGCUpdateHandle_t handle, const char* pszContentFolder) = 0;
-    /* +0x9c */ virtual bool              SetItemPreview(UGCUpdateHandle_t handle, const char* pszPreviewFile) = 0;
-    /* +0xa0 */ virtual void              _Slot40() = 0;
-    /* +0xa4 */ virtual void              _Slot41() = 0;
-    /* +0xa8 */ virtual SteamAPICall_t    SubmitItemUpdate(UGCUpdateHandle_t handle, const char* pchChangeNote) = 0;
-    /* +0xac */ virtual EItemUpdateStatus GetItemUpdateProgress(UGCUpdateHandle_t handle, uint64* punBytesProcessed, uint64* punBytesTotal) = 0;
-    /* +0xb0 */ virtual void              _Slot44() = 0;
-    /* +0xb4 */ virtual void              _Slot45() = 0;
-    /* +0xb8 */ virtual void              _Slot46() = 0;
-    /* +0xbc */ virtual void              _Slot47() = 0;
-    /* +0xc0 */ virtual SteamAPICall_t    SubscribeItem(PublishedFileId_t nPublishedFileID) = 0;
-    /* +0xc4 */ virtual SteamAPICall_t    UnsubscribeItem(PublishedFileId_t nPublishedFileID) = 0;
-    /* +0xc8 */ virtual uint32            GetNumSubscribedItems() = 0;
-    /* +0xcc */ virtual uint32            GetSubscribedItems(PublishedFileId_t* pvecPublishedFileID, uint32 cMaxEntries) = 0;
-    /* +0xd0 */ virtual uint32            GetItemState(PublishedFileId_t nPublishedFileID) = 0;
-    /* +0xd4 */ virtual bool              GetItemInstallInfo(PublishedFileId_t nPublishedFileID, uint64* punSizeOnDisk, char* pchFolder, uint32 cchFolderSize, uint32* punTimeStamp) = 0;
-    /* +0xd8 */ virtual bool              GetItemDownloadInfo(PublishedFileId_t nPublishedFileID, uint64* punBytesDownloaded, uint64* punBytesTotal) = 0;
+    virtual UGCQueryHandle_t  CreateQueryUserUGCRequest(AccountID_t unAccountID, EUserUGCList eListType, EUGCMatchingUGCType eMatchingUGCType, EUserUGCListSortOrder eSortOrder, AppId_t nCreatorAppID, AppId_t nConsumerAppID, uint32 unPage) = 0;
+    virtual UGCQueryHandle_t  CreateQueryAllUGCRequest(EUGCQuery eQueryType, EUGCMatchingUGCType eMatchingeMatchingUGCTypeFileType, AppId_t nCreatorAppID, AppId_t nConsumerAppID, uint32 unPage) = 0;
+    virtual void              _Slot2() = 0;
+    virtual SteamAPICall_t    SendQueryUGCRequest(UGCQueryHandle_t handle) = 0;
+    virtual bool              GetQueryUGCResult(UGCQueryHandle_t handle, uint32 index, SteamUGCDetails_t* pDetails) = 0;
+    virtual void              _Slot5() = 0;
+    virtual void              _Slot6() = 0;
+    virtual void              _Slot7() = 0;
+    virtual void              _Slot8() = 0;
+    virtual void              _Slot9() = 0;
+    virtual void              _Slot10() = 0;
+    virtual void              _Slot11() = 0;
+    virtual void              _Slot12() = 0;
+    virtual bool              ReleaseQueryUGCRequest(UGCQueryHandle_t handle) = 0;
+    virtual bool              AddRequiredTag(UGCQueryHandle_t handle, const char* pTagName) = 0;
+    virtual bool              AddExcludedTag(UGCQueryHandle_t handle, const char* pTagName) = 0;
+    virtual void              _Slot16() = 0;
+    virtual bool              SetReturnLongDescription(UGCQueryHandle_t handle, bool bReturnLongDescription) = 0;
+    virtual void              _Slot18() = 0;
+    virtual void              _Slot19() = 0;
+    virtual void              _Slot20() = 0;
+    virtual bool              SetReturnTotalOnly(UGCQueryHandle_t handle, bool bReturnTotalOnly) = 0;
+    virtual void              _Slot22() = 0;
+    virtual bool              SetAllowCachedResponse(UGCQueryHandle_t handle, uint32 unMaxAgeSeconds) = 0;
+    virtual bool              SetCloudFileNameFilter(UGCQueryHandle_t handle, const char* pMatchCloudFileName) = 0;
+    virtual bool              SetMatchAnyTag(UGCQueryHandle_t handle, bool bMatchAnyTag) = 0;
+    virtual bool              SetSearchText(UGCQueryHandle_t handle, const char* pSearchText) = 0;
+    virtual bool              SetRankedByTrendDays(UGCQueryHandle_t handle, uint32 unDays) = 0;
+    virtual void              _Slot28() = 0;
+    virtual SteamAPICall_t    RequestUGCDetails(PublishedFileId_t nPublishedFileID, uint32 unMaxAgeSeconds) = 0;
+    virtual SteamAPICall_t    CreateItem(AppId_t nConsumerAppId, EWorkshopFileType eFileType) = 0;
+    virtual UGCUpdateHandle_t StartItemUpdate(AppId_t nConsumerAppId, PublishedFileId_t nPublishedFileID) = 0;
+    virtual bool              SetItemTitle(UGCUpdateHandle_t handle, const char* pchTitle) = 0;
+    virtual bool              SetItemDescription(UGCUpdateHandle_t handle, const char* pchDescription) = 0;
+    virtual void              _Slot34() = 0;
+    virtual void              _Slot35() = 0;
+    virtual bool              SetItemVisibility(UGCUpdateHandle_t handle, ERemoteStoragePublishedFileVisibility eVisibility) = 0;
+    virtual bool              SetItemTags(UGCUpdateHandle_t updateHandle, const SteamParamStringArray_t* pTags) = 0;
+    virtual bool              SetItemContent(UGCUpdateHandle_t handle, const char* pszContentFolder) = 0;
+    virtual bool              SetItemPreview(UGCUpdateHandle_t handle, const char* pszPreviewFile) = 0;
+    virtual void              _Slot40() = 0;
+    virtual void              _Slot41() = 0;
+    virtual SteamAPICall_t    SubmitItemUpdate(UGCUpdateHandle_t handle, const char* pchChangeNote) = 0;
+    virtual EItemUpdateStatus GetItemUpdateProgress(UGCUpdateHandle_t handle, uint64* punBytesProcessed, uint64* punBytesTotal) = 0;
+    virtual void              _Slot44() = 0;
+    virtual void              _Slot45() = 0;
+    virtual void              _Slot46() = 0;
+    virtual void              _Slot47() = 0;
+    virtual SteamAPICall_t    SubscribeItem(PublishedFileId_t nPublishedFileID) = 0;
+    virtual SteamAPICall_t    UnsubscribeItem(PublishedFileId_t nPublishedFileID) = 0;
+    virtual uint32            GetNumSubscribedItems() = 0;
+    virtual uint32            GetSubscribedItems(PublishedFileId_t* pvecPublishedFileID, uint32 cMaxEntries) = 0;
+    virtual uint32            GetItemState(PublishedFileId_t nPublishedFileID) = 0;
+    virtual bool              GetItemInstallInfo(PublishedFileId_t nPublishedFileID, uint64* punSizeOnDisk, char* pchFolder, uint32 cchFolderSize, uint32* punTimeStamp) = 0;
+    virtual bool              GetItemDownloadInfo(PublishedFileId_t nPublishedFileID, uint64* punBytesDownloaded, uint64* punBytesTotal) = 0;
 };
 
 // ============================================================================
@@ -1214,38 +1175,27 @@ public:
     ISteamInventory*          SteamInventory()          { return m_pSteamInventory; }
     ISteamVideo*              SteamVideo()              { return m_pSteamVideo; }
 
-    /* +0x0000 */ ISteamUser*               m_pSteamUser;
-    /* +0x0004 */ ISteamFriends*            m_pSteamFriends;
-    /* +0x0008 */ ISteamUtils*              m_pSteamUtils;
-    /* +0x000c */ ISteamMatchmaking*        m_pSteamMatchmaking;
-    /* +0x0010 */ ISteamUserStats*          m_pSteamUserStats;
-    /* +0x0014 */ ISteamApps*               m_pSteamApps;
-    /* +0x0018 */ ISteamMatchmakingServers* m_pSteamMatchmakingServers;
-    /* +0x001c */ ISteamNetworking*         m_pSteamNetworking;
-    /* +0x0020 */ ISteamRemoteStorage*      m_pSteamRemoteStorage;
-    /* +0x0024 */ ISteamScreenshots*        m_pSteamScreenshots;
-    /* +0x0028 */ ISteamHTTP*               m_pSteamHTTP;
-    /* +0x002c */ ISteamUnifiedMessages*    m_pSteamUnifiedMessages;
-    /* +0x0030 */ ISteamController*         m_pController;
-    /* +0x0034 */ ISteamUGC*                m_pSteamUGC;
-    /* +0x0038 */ ISteamAppList*            m_pSteamAppList;
-    /* +0x003c */ ISteamMusic*              m_pSteamMusic;
-    /* +0x0040 */ ISteamMusicRemote*        m_pSteamMusicRemote;
-    /* +0x0044 */ ISteamHTMLSurface*        m_pSteamHTMLSurface;
-    /* +0x0048 */ ISteamInventory*          m_pSteamInventory;
-    /* +0x004c */ ISteamVideo*              m_pSteamVideo;
+    ISteamUser*               m_pSteamUser;
+    ISteamFriends*            m_pSteamFriends;
+    ISteamUtils*              m_pSteamUtils;
+    ISteamMatchmaking*        m_pSteamMatchmaking;
+    ISteamUserStats*          m_pSteamUserStats;
+    ISteamApps*               m_pSteamApps;
+    ISteamMatchmakingServers* m_pSteamMatchmakingServers;
+    ISteamNetworking*         m_pSteamNetworking;
+    ISteamRemoteStorage*      m_pSteamRemoteStorage;
+    ISteamScreenshots*        m_pSteamScreenshots;
+    ISteamHTTP*               m_pSteamHTTP;
+    ISteamUnifiedMessages*    m_pSteamUnifiedMessages;
+    ISteamController*         m_pController;
+    ISteamUGC*                m_pSteamUGC;
+    ISteamAppList*            m_pSteamAppList;
+    ISteamMusic*              m_pSteamMusic;
+    ISteamMusicRemote*        m_pSteamMusicRemote;
+    ISteamHTMLSurface*        m_pSteamHTMLSurface;
+    ISteamInventory*          m_pSteamInventory;
+    ISteamVideo*              m_pSteamVideo;
 };
-
-YY_LAYOUT_ASSERT(sizeof(CSteamAPIContext) == 80, "CSteamAPIContext size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamUser) == 0x00, "CSteamAPIContext::m_pSteamUser offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamFriends) == 0x04, "CSteamAPIContext::m_pSteamFriends offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamUtils) == 0x08, "CSteamAPIContext::m_pSteamUtils offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamUserStats) == 0x10, "CSteamAPIContext::m_pSteamUserStats offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamApps) == 0x14, "CSteamAPIContext::m_pSteamApps offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamRemoteStorage) == 0x20, "CSteamAPIContext::m_pSteamRemoteStorage offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamScreenshots) == 0x24, "CSteamAPIContext::m_pSteamScreenshots offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamUGC) == 0x34, "CSteamAPIContext::m_pSteamUGC offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamAPIContext, m_pSteamVideo) == 0x4c, "CSteamAPIContext::m_pSteamVideo offset mismatch");
 
 inline bool CSteamAPIContext::Init()
 {

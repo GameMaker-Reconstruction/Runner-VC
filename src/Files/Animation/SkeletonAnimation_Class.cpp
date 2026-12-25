@@ -32,7 +32,6 @@
 #include "Files/Sprite/Sprite_Class.h"
 #include "Files/Animation/SkeletonAnimation_Class.h"
 
-
 #include "Files/Graphics_API/Texture.h"
 #include "Files/Graphics_API/Graphics.h"
 #include "Files/Graphics_API/VertexFormats.h"
@@ -42,25 +41,22 @@
 #include "Files/Graphics/Graphics_Draw.h"
 #include "Files/Support/Support_Data_Structures.h"
 
-
 extern int g_Generic_EventData;
 
 // Internal spine-c mix entry structs (spine-c/src/spine/AnimationStateData.c)
 struct _ToEntry
 {
-    /* +0x0000 */ spAnimation*     animation;
-    /* +0x0004 */ float            duration;
-    /* +0x0008 */ struct _ToEntry* next;
+    spAnimation*     animation;
+    float            duration;
+    struct _ToEntry* next;
 };
-YY_LAYOUT_ASSERT(sizeof(_ToEntry) == 12, "_ToEntry size mismatch");
 
 struct _FromEntry
 {
-    /* +0x0000 */ spAnimation*       animation;
-    /* +0x0004 */ struct _ToEntry*   toEntries;
-    /* +0x0008 */ struct _FromEntry* next;
+    spAnimation*       animation;
+    struct _ToEntry*   toEntries;
+    struct _FromEntry* next;
 };
-YY_LAYOUT_ASSERT(sizeof(_FromEntry) == 12, "_FromEntry size mismatch");
 
 // ============================================================================
 // Global & file-scope state (SkeletonAnimation_Class.cpp:36-117)

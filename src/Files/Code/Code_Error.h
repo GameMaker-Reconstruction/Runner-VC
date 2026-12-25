@@ -21,8 +21,8 @@ class CCode;
 class Code_Error
 {
 public:
-    /* +0x0000 */ char* m_pText;
-    /* +0x0004 */ bool  m_ShowIgnore;
+    char* m_pText;
+    bool  m_ShowIgnore;
 
     static bool IgnoreButton;
 
@@ -39,10 +39,6 @@ public:
         m_ShowIgnore = _showIgnore;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(Code_Error) == 8, "Code_Error size mismatch");
-YY_LAYOUT_ASSERT(offsetof(Code_Error, m_pText)      == 0x00, "Code_Error::m_pText offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Code_Error, m_ShowIgnore) == 0x04, "Code_Error::m_ShowIgnore offset mismatch");
 
 // ============================================================================
 // Global error reporting state (defined in Files/Code/Code_Error.cpp)

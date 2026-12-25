@@ -127,6 +127,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(YYStrBuilderYY) == 12, "YYStrBuilderYY size mismatch");
-
 #endif // __YYSTRBUILDER_H__

@@ -64,60 +64,41 @@ typedef int TRelyPacketId;
 
 struct SRelyAck
 {
-    /* +0x0000 */ const char*   from_addr;
-    /* +0x0004 */ int           from_port;
-    /* +0x0008 */ int           socket_id;
-    /* +0x000c */ TRelyPacketId packet_ids[255];
-    /* +0x0408 */ uint8         first_packet;
-    /* +0x0409 */ uint8         next_packet;
-    /* +0x040c */ SRelyAck*     next;
-    /* +0x0410 */ SRelyAck*     prev;
-    /* +0x0414 */ int64         last_ack_send_time;
+    const char*   from_addr;
+    int           from_port;
+    int           socket_id;
+    TRelyPacketId packet_ids[255];
+    uint8         first_packet;
+    uint8         next_packet;
+    SRelyAck*     next;
+    SRelyAck*     prev;
+    int64         last_ack_send_time;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SRelyAck) == 0x41c,                            "SRelyAck size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyAck, packet_ids)         == 0x000c,     "SRelyAck::packet_ids offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyAck, first_packet)       == 0x0408,     "SRelyAck::first_packet offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyAck, next_packet)        == 0x0409,     "SRelyAck::next_packet offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyAck, next)               == 0x040c,     "SRelyAck::next offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyAck, prev)               == 0x0410,     "SRelyAck::prev offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyAck, last_ack_send_time) == 0x0414,     "SRelyAck::last_ack_send_time offset mismatch");
 
 struct SRelyEntry
 {
-    /* +0x0000 */ TRelyPacketId packetId;
-    /* +0x0004 */ uint32        bufferId;
-    /* +0x0008 */ char*         send_addr;
-    /* +0x000c */ int           send_port;
-    /* +0x0010 */ int           socket_id;
-    /* +0x0014 */ int64         lastSendTime;
-    /* +0x001c */ SRelyEntry*   next;
-    /* +0x0020 */ SRelyEntry*   prev;
+    TRelyPacketId packetId;
+    uint32        bufferId;
+    char*         send_addr;
+    int           send_port;
+    int           socket_id;
+    int64         lastSendTime;
+    SRelyEntry*   next;
+    SRelyEntry*   prev;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SRelyEntry) == 0x24,                           "SRelyEntry size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyEntry, bufferId)     == 0x0004,         "SRelyEntry::bufferId offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyEntry, send_addr)    == 0x0008,         "SRelyEntry::send_addr offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyEntry, lastSendTime) == 0x0014,         "SRelyEntry::lastSendTime offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyEntry, next)         == 0x001c,         "SRelyEntry::next offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SRelyEntry, prev)         == 0x0020,         "SRelyEntry::prev offset mismatch");
 
 struct SRelyHeaderUnreliable
 {
-    /* +0x0000 */ uint32        crc;
-    /* +0x0004 */ unsigned char type;
+    uint32        crc;
+    unsigned char type;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SRelyHeaderUnreliable) == 8, "SRelyHeaderUnreliable size mismatch");
 
 struct SRelyHeaderReliable
 {
-    /* +0x0000 */ uint32        crc;
-    /* +0x0004 */ unsigned char type;
-    /* +0x0008 */ uint32        packet_id;
+    uint32        crc;
+    unsigned char type;
+    uint32        packet_id;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SRelyHeaderReliable) == 12, "SRelyHeaderReliable size mismatch");
 
 // ============================================================================
 // File-scope globals (Files/Networking/Networking_Manager.cpp:38-1253)

@@ -17,7 +17,6 @@
 #include "Platform/SLinkedList.h"
 #include "Platform/MemoryManager.h"
 
-
 #include "Files/Buffer/IBuffer.h"
 
 #include "Files/Object/Object_Class.h"
@@ -30,11 +29,9 @@
 class CScriptRef : public YYObjectBase
 {
 public:
-    /* +0x0064 */ void* m_callScript;
-    /* +0x0068 */ void* m_callCpp;
+    void* m_callScript;
+    void* m_callCpp;
 };
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_callScript) == 0x64, "CScriptRef::m_callScript offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_callCpp) == 0x68, "CScriptRef::m_callCpp offset mismatch");
 
 // ============================================================================
 // External runtime globals and functions

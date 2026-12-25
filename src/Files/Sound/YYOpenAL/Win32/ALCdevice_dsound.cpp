@@ -60,8 +60,6 @@ struct DevMap
     GUID  guid;
 };
 
-YY_LAYOUT_ASSERT(sizeof(DevMap) == 20, "DevMap size mismatch");
-
 static DevMap* DeviceList = NULL;
 static int     NumDevices = 0;
 

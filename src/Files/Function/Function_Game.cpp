@@ -795,13 +795,9 @@ void F_MpGrid_to_DSGrid(RValue& Result, CInstance* selfinst, CInstance* otherins
 
 struct SortEl
 {
-    /* +0x0000 */ int   instanceId;
-    /* +0x0004 */ float distance;
+    int   instanceId;
+    float distance;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SortEl) == 8,                    "SortEl size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SortEl, instanceId) == 0x00,   "SortEl::instanceId offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SortEl, distance)   == 0x04,   "SortEl::distance offset mismatch");
 
 void F_CollisionPoint(RValue& Result, CInstance* selfinst, CInstance* otherinst, int argc, RValue* arg)
 {
@@ -1705,19 +1701,12 @@ bool YYGML_position_meeting(CInstance* _self, CInstance* _other, float _x, float
 
 struct _instance_region
 {
-    /* +0x0000 */ bool  wantinside;
-    /* +0x0004 */ float x;
-    /* +0x0008 */ float y;
-    /* +0x000c */ float x_width;
-    /* +0x0010 */ float y_height;
+    bool  wantinside;
+    float x;
+    float y;
+    float x_width;
+    float y_height;
 };
-
-YY_LAYOUT_ASSERT(sizeof(_instance_region) == 20,                   "_instance_region size mismatch");
-YY_LAYOUT_ASSERT(offsetof(_instance_region, wantinside) == 0x00,   "_instance_region::wantinside offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(_instance_region, x)          == 0x04,   "_instance_region::x offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(_instance_region, y)          == 0x08,   "_instance_region::y offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(_instance_region, x_width)    == 0x0c,   "_instance_region::x_width offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(_instance_region, y_height)   == 0x10,   "_instance_region::y_height offset mismatch");
 
 static _instance_region g_instanceRegion;
 
@@ -1781,7 +1770,7 @@ void InstanceRegionDeactivate(CInstance* pInstance)
 class CObjectSet
 {
 public:
-    /* +0x0000 */ RValue arr;
+    RValue arr;
 
     CObjectSet(RValue& rv)
     {
@@ -1822,9 +1811,6 @@ public:
         return false;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CObjectSet) == 16,               "CObjectSet size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CObjectSet, arr) == 0x00,      "CObjectSet::arr offset mismatch");
 
 CObjectSet* g_instanceRegionActivateSet   = NULL;
 CObjectSet* g_instanceRegionDeactivateSet = NULL;

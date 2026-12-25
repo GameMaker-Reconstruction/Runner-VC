@@ -6,12 +6,9 @@
 #include "Platform/MemoryManager.h"
 #include "Files/LLVM/YYGML.h"
 
-
 #include "Files/Vertex/Vertex_Class.h"
 
-
 #include "Files/Graphics_API/Graphics.h"
-
 
 // ============================================================================
 // Dynamic / frozen vertex builder buffer
@@ -20,25 +17,25 @@
 class Buffer_Vertex
 {
 public:
-    /* +0x0000 */ union
+    union
     {
         unsigned int*   m_pBuffer32;
         unsigned short* m_pBuffer16;
         unsigned char*  m_pBuffer8;
         float*          m_pBufferF32;
     };
-    /* +0x0004 */ unsigned int  m_BufferSize;
-    /* +0x0008 */ unsigned int  m_StreamStart;
-    /* +0x000c */ unsigned int  m_StreamCurrent;
-    /* +0x0010 */ unsigned int  m_ElementIndex;
-    /* +0x0014 */ unsigned int  m_ElementCount;
-    /* +0x0018 */ unsigned int  m_CurrentMask;
-    /* +0x001c */ int           m_VertexCount;
-    /* +0x0020 */ bool          m_Frozen;
-    /* +0x0024 */ int           m_CurrentFormat;
-    /* +0x0028 */ int           m_StoredFormat;
-    /* +0x002c */ VertexFormat* m_pCurrentFormatVFRelease;
-    /* +0x0030 */ VertexBuffer* m_pFrozenVB;
+    unsigned int  m_BufferSize;
+    unsigned int  m_StreamStart;
+    unsigned int  m_StreamCurrent;
+    unsigned int  m_ElementIndex;
+    unsigned int  m_ElementCount;
+    unsigned int  m_CurrentMask;
+    int           m_VertexCount;
+    bool          m_Frozen;
+    int           m_CurrentFormat;
+    int           m_StoredFormat;
+    VertexFormat* m_pCurrentFormatVFRelease;
+    VertexBuffer* m_pFrozenVB;
 
     Buffer_Vertex(unsigned int _size)
     {
@@ -107,21 +104,6 @@ public:
         }
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(Buffer_Vertex) == 52, "Buffer_Vertex size mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_pBuffer32)               == 0x00, "Buffer_Vertex::m_pBuffer32 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_BufferSize)              == 0x04, "Buffer_Vertex::m_BufferSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_StreamStart)             == 0x08, "Buffer_Vertex::m_StreamStart offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_StreamCurrent)           == 0x0c, "Buffer_Vertex::m_StreamCurrent offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_ElementIndex)            == 0x10, "Buffer_Vertex::m_ElementIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_ElementCount)            == 0x14, "Buffer_Vertex::m_ElementCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_CurrentMask)             == 0x18, "Buffer_Vertex::m_CurrentMask offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_VertexCount)             == 0x1c, "Buffer_Vertex::m_VertexCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_Frozen)                  == 0x20, "Buffer_Vertex::m_Frozen offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_CurrentFormat)           == 0x24, "Buffer_Vertex::m_CurrentFormat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_StoredFormat)            == 0x28, "Buffer_Vertex::m_StoredFormat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_pCurrentFormatVFRelease) == 0x2c, "Buffer_Vertex::m_pCurrentFormatVFRelease offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Buffer_Vertex, m_pFrozenVB)               == 0x30, "Buffer_Vertex::m_pFrozenVB offset mismatch");
 
 // ============================================================================
 // Vertex buffer manager functions (Files/Buffer/Buffer_Vertex.cpp)

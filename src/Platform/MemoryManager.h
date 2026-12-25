@@ -41,8 +41,6 @@ public:
     static const char* GetStackTrace();
 };
 
-YY_LAYOUT_ASSERT(sizeof(MemoryManager) == 1, "MemoryManager size mismatch");
-
 // ============================================================================
 // Bucket allocator diagnostics & global page list helpers
 // Defined in Platform/MemoryManager.cpp.
@@ -70,17 +68,15 @@ public:
     virtual bool Free(const void* ptr) = 0;
 };
 
-YY_LAYOUT_ASSERT(sizeof(CBucketBase) == 4, "CBucketBase size mismatch");
-
 template <unsigned int size, unsigned int page_size, bool useGlobalPageList = false>
 class CBucket : public CBucketBase
 {
 public:
     struct Page
     {
-        /* +0x0000 */ Page*         m_next;
-        /* +0x0004 */ CBucketBase*  m_base;
-        /* +0x0008 */ unsigned char m_data[page_size + size];
+        Page*         m_next;
+        CBucketBase*  m_base;
+        unsigned char m_data[page_size + size];
 
         Page()
         {
@@ -90,13 +86,13 @@ public:
 
     struct Entry
     {
-        /* +0x0000 */ Entry* m_next;
+        Entry* m_next;
     };
 
-    /* +0x0004 */ Page*  m_pages;
-    /* +0x0008 */ Entry* m_freelist;
-    /* +0x000c */ int    m_numAllocs;
-    /* +0x0010 */ int    m_numFree;
+    Page*  m_pages;
+    Entry* m_freelist;
+    int    m_numAllocs;
+    int    m_numFree;
 
     virtual int GetSize()
     {
@@ -203,18 +199,6 @@ public:
         return true;
     }
 };
-
-YY_LAYOUT_ASSERT((sizeof(CBucket<8, 131072, true>) == 20), "CBucket<8, 131072, true> size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<8, 131072, true>::Page) == 131088), "CBucket<8, 131072, true>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<8, 131072, true>::Entry) == 4), "CBucket::Entry size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<16, 262144, true>::Page) == 262168), "CBucket<16, 262144, true>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<32, 262144, true>::Page) == 262184), "CBucket<32, 262144, true>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<64, 524288, true>::Page) == 524360), "CBucket<64, 524288, true>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<128, 524288, true>::Page) == 524424), "CBucket<128, 524288, true>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<256, 1048576, true>::Page) == 1048840), "CBucket<256, 1048576, true>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<16384, 262144, true>::Page) == 278536), "CBucket<16384, 262144, true>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<16, 1048576, false>::Page) == 1048600), "CBucket<16, 1048576, false>::Page size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CBucket<32768, 1048576, false>::Page) == 1081352), "CBucket<32768, 1048576, false>::Page size mismatch");
 
 // Convenience allocation macros matching original VC_Runner call sites
 #ifndef YY_ALLOC

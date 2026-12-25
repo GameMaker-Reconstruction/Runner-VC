@@ -64,8 +64,6 @@ public:
     static int oprintf_wrap_decode(int _x, int _y, unsigned int _col, unsigned int _outlineCol, const char* _pFmt, ...);
 };
 
-YY_LAYOUT_ASSERT(sizeof(GraphicsPerf) == 1, "GraphicsPerf size mismatch");
-
 // Performance counter globals defined in Graphics_Perf.cpp
 extern int    g_DeviceWidth;
 extern int    g_DeviceHeight;

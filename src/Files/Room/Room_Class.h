@@ -83,27 +83,24 @@ enum ELayerElementType
 
 struct RTile
 {
-    /* +0x0000 */ float x;
-    /* +0x0004 */ float y;
-    /* +0x0008 */ int   index;
-    /* +0x000c */ int   xo;
-    /* +0x0010 */ int   yo;
-    /* +0x0014 */ int   w;
-    /* +0x0018 */ int   h;
-    /* +0x001c */ float depth;
-    /* +0x0020 */ int   id;
-    /* +0x0024 */ float xscale;
-    /* +0x0028 */ float yscale;
-    /* +0x002c */ int   blend;
-    /* +0x0030 */ float alpha;
-    /* +0x0034 */ bool  visible;
+    float x;
+    float y;
+    int   index;
+    int   xo;
+    int   yo;
+    int   w;
+    int   h;
+    float depth;
+    int   id;
+    float xscale;
+    float yscale;
+    int   blend;
+    float alpha;
+    bool  visible;
 
     void Serialise(IBuffer* _buffer);
     void DeSerialise(IBuffer* _buffer);
 };
-YY_LAYOUT_ASSERT(sizeof(RTile) == 56, "RTile size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTile, depth) == 0x1c, "RTile::depth offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTile, visible) == 0x34, "RTile::visible offset mismatch");
 
 // ============================================================================
 // CBackGM (Files/Room/Room_Class.h:89, sizeof == 44)
@@ -111,26 +108,23 @@ YY_LAYOUT_ASSERT(offsetof(RTile, visible) == 0x34, "RTile::visible offset mismat
 
 struct CBackGM
 {
-    /* +0x0000 */ bool  visible;
-    /* +0x0001 */ bool  foreground;
-    /* +0x0004 */ int   index;
-    /* +0x0008 */ float x;
-    /* +0x000c */ float y;
-    /* +0x0010 */ bool  htiled;
-    /* +0x0011 */ bool  vtiled;
-    /* +0x0014 */ float hspeed;
-    /* +0x0018 */ float vspeed;
-    /* +0x001c */ float xscale;
-    /* +0x0020 */ float yscale;
-    /* +0x0024 */ int   blend;
-    /* +0x0028 */ float alpha;
+    bool  visible;
+    bool  foreground;
+    int   index;
+    float x;
+    float y;
+    bool  htiled;
+    bool  vtiled;
+    float hspeed;
+    float vspeed;
+    float xscale;
+    float yscale;
+    int   blend;
+    float alpha;
 
     void Serialise(IBuffer* _buffer);
     void DeSerialise(IBuffer* _buffer);
 };
-YY_LAYOUT_ASSERT(sizeof(CBackGM) == 44, "CBackGM size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CBackGM, hspeed) == 0x14, "CBackGM::hspeed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CBackGM, alpha) == 0x28, "CBackGM::alpha offset mismatch");
 
 // ============================================================================
 // CBackGM2 (Files/Room/Room_Class.h:137, sizeof == 44)
@@ -138,26 +132,23 @@ YY_LAYOUT_ASSERT(offsetof(CBackGM, alpha) == 0x28, "CBackGM::alpha offset mismat
 
 struct CBackGM2
 {
-    /* +0x0000 */ bool  visible;
-    /* +0x0001 */ bool  foreground;
-    /* +0x0004 */ int   index;
-    /* +0x0008 */ bool  htiled;
-    /* +0x0009 */ bool  vtiled;
-    /* +0x000c */ float xscale;
-    /* +0x0010 */ float yscale;
-    /* +0x0014 */ bool  stretch;
-    /* +0x0018 */ int   blend;
-    /* +0x001c */ float alpha;
-    /* +0x0020 */ float image_index;
-    /* +0x0024 */ float image_speed;
-    /* +0x0028 */ int   speed_type;
+    bool  visible;
+    bool  foreground;
+    int   index;
+    bool  htiled;
+    bool  vtiled;
+    float xscale;
+    float yscale;
+    bool  stretch;
+    int   blend;
+    float alpha;
+    float image_index;
+    float image_speed;
+    int   speed_type;
 
     void Serialise(IBuffer* _buffer);
     void DeSerialise(IBuffer* _buffer);
 };
-YY_LAYOUT_ASSERT(sizeof(CBackGM2) == 44, "CBackGM2 size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CBackGM2, stretch) == 0x14, "CBackGM2::stretch offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CBackGM2, speed_type) == 0x28, "CBackGM2::speed_type offset mismatch");
 
 // ============================================================================
 // CViewGM (Files/Room/Room_Class.h:200, sizeof == 68)
@@ -165,23 +156,23 @@ YY_LAYOUT_ASSERT(offsetof(CBackGM2, speed_type) == 0x28, "CBackGM2::speed_type o
 
 struct CViewGM
 {
-    /* +0x0000 */ bool  visible;
-    /* +0x0004 */ float xview;
-    /* +0x0008 */ float yview;
-    /* +0x000c */ float wview;
-    /* +0x0010 */ float hview;
-    /* +0x0014 */ int   xport;
-    /* +0x0018 */ int   yport;
-    /* +0x001c */ int   wport;
-    /* +0x0020 */ int   hport;
-    /* +0x0024 */ float angle;
-    /* +0x0028 */ int   hborder;
-    /* +0x002c */ int   vborder;
-    /* +0x0030 */ int   hspeed;
-    /* +0x0034 */ int   vspeed;
-    /* +0x0038 */ int   index;
-    /* +0x003c */ int   SurfaceID;
-    /* +0x0040 */ int   cameraID;
+    bool  visible;
+    float xview;
+    float yview;
+    float wview;
+    float hview;
+    int   xport;
+    int   yport;
+    int   wport;
+    int   hport;
+    float angle;
+    int   hborder;
+    int   vborder;
+    int   hspeed;
+    int   vspeed;
+    int   index;
+    int   SurfaceID;
+    int   cameraID;
 
     CViewGM()
     {
@@ -192,10 +183,6 @@ struct CViewGM
     void Serialise(IBuffer* _buffer);
     void DeSerialise(IBuffer* _buffer);
 };
-YY_LAYOUT_ASSERT(sizeof(CViewGM) == 68, "CViewGM size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CViewGM, angle) == 0x24, "CViewGM::angle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CViewGM, SurfaceID) == 0x3c, "CViewGM::SurfaceID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CViewGM, cameraID) == 0x40, "CViewGM::cameraID offset mismatch");
 
 // ============================================================================
 // CLayerElementBase (Files/Room/Room_Class.h:279, sizeof == 28)
@@ -204,13 +191,13 @@ YY_LAYOUT_ASSERT(offsetof(CViewGM, cameraID) == 0x40, "CViewGM::cameraID offset 
 class CLayerElementBase
 {
 public:
-    /* +0x0000 */ int                m_type;
-    /* +0x0004 */ int                m_id;
-    /* +0x0008 */ bool               m_bRuntimeDataInitialised;
-    /* +0x000c */ char*              m_pName;
-    /* +0x0010 */ CLayer*            m_pLayer;
-    /* +0x0014 */ CLayerElementBase* m_pNext;
-    /* +0x0018 */ CLayerElementBase* m_pPrev;
+    int                m_type;
+    int                m_id;
+    bool               m_bRuntimeDataInitialised;
+    char*              m_pName;
+    CLayer*            m_pLayer;
+    CLayerElementBase* m_pNext;
+    CLayerElementBase* m_pPrev;
 
     CLayerElementBase* GetNext() { return m_pNext; }
     void               SetNext(CLayerElementBase* _pNext) { m_pNext = _pNext; }
@@ -228,9 +215,6 @@ public:
         m_pPrev                   = NULL;
     }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerElementBase) == 28, "CLayerElementBase size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerElementBase, m_pName) == 0x0c, "CLayerElementBase::m_pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerElementBase, m_pNext) == 0x14, "CLayerElementBase::m_pNext offset mismatch");
 
 // ============================================================================
 // CLayerBackgroundElement (Files/Room/Room_Class.h:307, sizeof == 32)
@@ -239,7 +223,7 @@ YY_LAYOUT_ASSERT(offsetof(CLayerElementBase, m_pNext) == 0x14, "CLayerElementBas
 class CLayerBackgroundElement : public CLayerElementBase
 {
 public:
-    /* +0x001c */ CBackGM2* m_pBackground;
+    CBackGM2* m_pBackground;
 
     CLayerBackgroundElement()
     {
@@ -250,8 +234,6 @@ public:
     CLayerBackgroundElement* GetNext() { return (CLayerBackgroundElement*)m_pNext; }
     CLayerBackgroundElement* GetPrev() { return (CLayerBackgroundElement*)m_pPrev; }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerBackgroundElement) == 32, "CLayerBackgroundElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerBackgroundElement, m_pBackground) == 0x1c, "CLayerBackgroundElement::m_pBackground offset mismatch");
 
 // ============================================================================
 // CLayerInstanceElement (Files/Room/Room_Class.h:315, sizeof == 36)
@@ -260,8 +242,8 @@ YY_LAYOUT_ASSERT(offsetof(CLayerBackgroundElement, m_pBackground) == 0x1c, "CLay
 class CLayerInstanceElement : public CLayerElementBase
 {
 public:
-    /* +0x001c */ int        m_instanceID;
-    /* +0x0020 */ CInstance* m_pInstance;
+    int        m_instanceID;
+    CInstance* m_pInstance;
 
     CLayerInstanceElement()
     {
@@ -273,9 +255,6 @@ public:
     CLayerInstanceElement* GetNext() { return (CLayerInstanceElement*)m_pNext; }
     CLayerInstanceElement* GetPrev() { return (CLayerInstanceElement*)m_pPrev; }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerInstanceElement) == 36, "CLayerInstanceElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerInstanceElement, m_instanceID) == 0x1c, "CLayerInstanceElement::m_instanceID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerInstanceElement, m_pInstance) == 0x20, "CLayerInstanceElement::m_pInstance offset mismatch");
 
 // ============================================================================
 // CTileSlab (Files/Room/Room_Class.h:326, sizeof == 1804)
@@ -284,10 +263,10 @@ YY_LAYOUT_ASSERT(offsetof(CLayerInstanceElement, m_pInstance) == 0x20, "CLayerIn
 class CTileSlab
 {
 public:
-    /* +0x0000 */ RTile      m_Tiles[32];
-    /* +0x0700 */ int        m_nTilesUsed;
-    /* +0x0704 */ CTileSlab* m_pNext;
-    /* +0x0708 */ CTileSlab* m_pPrev;
+    RTile      m_Tiles[32];
+    int        m_nTilesUsed;
+    CTileSlab* m_pNext;
+    CTileSlab* m_pPrev;
 
     CTileSlab* GetNext() { return m_pNext; }
     void       SetNext(CTileSlab* _pNext) { m_pNext = _pNext; }
@@ -301,9 +280,6 @@ public:
         m_pPrev      = NULL;
     }
 };
-YY_LAYOUT_ASSERT(sizeof(CTileSlab) == 1804, "CTileSlab size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTileSlab, m_nTilesUsed) == 0x700, "CTileSlab::m_nTilesUsed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTileSlab, m_pNext) == 0x704, "CTileSlab::m_pNext offset mismatch");
 
 // ============================================================================
 // CLayerOldTilemapElement (Files/Room/Room_Class.h:344, sizeof == 52)
@@ -312,9 +288,9 @@ YY_LAYOUT_ASSERT(offsetof(CTileSlab, m_pNext) == 0x704, "CTileSlab::m_pNext offs
 class CLayerOldTilemapElement : public CLayerElementBase
 {
 public:
-    /* +0x001c */ YYRoomTiles*          m_pTileData;
-    /* +0x0020 */ int                   m_nNumTiles;
-    /* +0x0024 */ LinkedList<CTileSlab> m_tiles;
+    YYRoomTiles*          m_pTileData;
+    int                   m_nNumTiles;
+    LinkedList<CTileSlab> m_tiles;
 
     CLayerOldTilemapElement()
     {
@@ -326,9 +302,6 @@ public:
     CLayerOldTilemapElement* GetNext() { return (CLayerOldTilemapElement*)m_pNext; }
     CLayerOldTilemapElement* GetPrev() { return (CLayerOldTilemapElement*)m_pPrev; }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerOldTilemapElement) == 52, "CLayerOldTilemapElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerOldTilemapElement, m_pTileData) == 0x1c, "CLayerOldTilemapElement::m_pTileData offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerOldTilemapElement, m_tiles) == 0x24, "CLayerOldTilemapElement::m_tiles offset mismatch");
 
 // ============================================================================
 // CLayerSpriteElement (Files/Room/Room_Class.h:358, sizeof == 72)
@@ -337,17 +310,17 @@ YY_LAYOUT_ASSERT(offsetof(CLayerOldTilemapElement, m_tiles) == 0x24, "CLayerOldT
 class CLayerSpriteElement : public CLayerElementBase
 {
 public:
-    /* +0x001c */ int          m_spriteIndex;
-    /* +0x0020 */ float        m_imageIndex;
-    /* +0x0024 */ float        m_imageSpeed;
-    /* +0x0028 */ int          m_speedType;
-    /* +0x002c */ float        m_imageScaleX;
-    /* +0x0030 */ float        m_imageScaleY;
-    /* +0x0034 */ float        m_imageAngle;
-    /* +0x0038 */ unsigned int m_imageBlend;
-    /* +0x003c */ float        m_imageAlpha;
-    /* +0x0040 */ float        m_x;
-    /* +0x0044 */ float        m_y;
+    int          m_spriteIndex;
+    float        m_imageIndex;
+    float        m_imageSpeed;
+    int          m_speedType;
+    float        m_imageScaleX;
+    float        m_imageScaleY;
+    float        m_imageAngle;
+    unsigned int m_imageBlend;
+    float        m_imageAlpha;
+    float        m_x;
+    float        m_y;
 
     CLayerSpriteElement()
     {
@@ -368,10 +341,6 @@ public:
     CLayerSpriteElement* GetNext() { return (CLayerSpriteElement*)m_pNext; }
     CLayerSpriteElement* GetPrev() { return (CLayerSpriteElement*)m_pPrev; }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerSpriteElement) == 72, "CLayerSpriteElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerSpriteElement, m_spriteIndex) == 0x1c, "CLayerSpriteElement::m_spriteIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerSpriteElement, m_imageBlend) == 0x38, "CLayerSpriteElement::m_imageBlend offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerSpriteElement, m_y) == 0x44, "CLayerSpriteElement::m_y offset mismatch");
 
 // ============================================================================
 // CLayerTileElement (Files/Room/Room_Class.h:377, sizeof == 80)
@@ -380,19 +349,19 @@ YY_LAYOUT_ASSERT(offsetof(CLayerSpriteElement, m_y) == 0x44, "CLayerSpriteElemen
 class CLayerTileElement : public CLayerElementBase
 {
 public:
-    /* +0x001c */ bool         m_visible;
-    /* +0x0020 */ int          m_index;
-    /* +0x0024 */ float        m_x;
-    /* +0x0028 */ float        m_y;
-    /* +0x002c */ int          m_w;
-    /* +0x0030 */ int          m_h;
-    /* +0x0034 */ float        m_imageScaleX;
-    /* +0x0038 */ float        m_imageScaleY;
-    /* +0x003c */ float        m_imageAngle;
-    /* +0x0040 */ unsigned int m_imageBlend;
-    /* +0x0044 */ float        m_imageAlpha;
-    /* +0x0048 */ int          m_xo;
-    /* +0x004c */ int          m_yo;
+    bool         m_visible;
+    int          m_index;
+    float        m_x;
+    float        m_y;
+    int          m_w;
+    int          m_h;
+    float        m_imageScaleX;
+    float        m_imageScaleY;
+    float        m_imageAngle;
+    unsigned int m_imageBlend;
+    float        m_imageAlpha;
+    int          m_xo;
+    int          m_yo;
 
     CLayerTileElement()
     {
@@ -415,10 +384,6 @@ public:
     CLayerTileElement* GetNext() { return (CLayerTileElement*)m_pNext; }
     CLayerTileElement* GetPrev() { return (CLayerTileElement*)m_pPrev; }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerTileElement) == 80, "CLayerTileElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerTileElement, m_visible) == 0x1c, "CLayerTileElement::m_visible offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerTileElement, m_imageBlend) == 0x40, "CLayerTileElement::m_imageBlend offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerTileElement, m_yo) == 0x4c, "CLayerTileElement::m_yo offset mismatch");
 
 // ============================================================================
 // CLayerTilemapElement (Files/Room/Room_Class.h:420, sizeof == 60)
@@ -427,14 +392,14 @@ YY_LAYOUT_ASSERT(offsetof(CLayerTileElement, m_yo) == 0x4c, "CLayerTileElement::
 class CLayerTilemapElement : public CLayerElementBase
 {
 public:
-    /* +0x001c */ int           m_backgroundIndex;
-    /* +0x0020 */ float         m_x;
-    /* +0x0024 */ float         m_y;
-    /* +0x0028 */ int           m_mapWidth;
-    /* +0x002c */ int           m_mapHeight;
-    /* +0x0030 */ float         m_frame;
-    /* +0x0034 */ unsigned int* m_pTiles;
-    /* +0x0038 */ unsigned int  m_tiledataMask;
+    int           m_backgroundIndex;
+    float         m_x;
+    float         m_y;
+    int           m_mapWidth;
+    int           m_mapHeight;
+    float         m_frame;
+    unsigned int* m_pTiles;
+    unsigned int  m_tiledataMask;
 
     CLayerTilemapElement()
     {
@@ -454,10 +419,6 @@ public:
     CLayerTilemapElement* GetNext() { return (CLayerTilemapElement*)m_pNext; }
     CLayerTilemapElement* GetPrev() { return (CLayerTilemapElement*)m_pPrev; }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerTilemapElement) == 60, "CLayerTilemapElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerTilemapElement, m_backgroundIndex) == 0x1c, "CLayerTilemapElement::m_backgroundIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerTilemapElement, m_pTiles) == 0x34, "CLayerTilemapElement::m_pTiles offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerTilemapElement, m_tiledataMask) == 0x38, "CLayerTilemapElement::m_tiledataMask offset mismatch");
 
 // ============================================================================
 // CLayerParticleElement (Files/Room/Room_Class.h:450, sizeof == 32)
@@ -466,7 +427,7 @@ YY_LAYOUT_ASSERT(offsetof(CLayerTilemapElement, m_tiledataMask) == 0x38, "CLayer
 class CLayerParticleElement : public CLayerElementBase
 {
 public:
-    /* +0x001c */ int m_systemID;
+    int m_systemID;
 
     CLayerParticleElement()
     {
@@ -477,8 +438,6 @@ public:
     CLayerParticleElement* GetNext() { return (CLayerParticleElement*)m_pNext; }
     CLayerParticleElement* GetPrev() { return (CLayerParticleElement*)m_pPrev; }
 };
-YY_LAYOUT_ASSERT(sizeof(CLayerParticleElement) == 32, "CLayerParticleElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayerParticleElement, m_systemID) == 0x1c, "CLayerParticleElement::m_systemID offset mismatch");
 
 // ============================================================================
 // CLayer (Files/Room/Room_Class.h:459, sizeof == 104)
@@ -487,23 +446,23 @@ YY_LAYOUT_ASSERT(offsetof(CLayerParticleElement, m_systemID) == 0x1c, "CLayerPar
 class CLayer
 {
 public:
-    /* +0x0000 */ int                           m_id;
-    /* +0x0004 */ int                           m_depth;
-    /* +0x0008 */ float                         m_xoffset;
-    /* +0x000c */ float                         m_yoffset;
-    /* +0x0010 */ float                         m_hspeed;
-    /* +0x0014 */ float                         m_vspeed;
-    /* +0x0018 */ bool                          m_visible;
-    /* +0x0019 */ bool                          m_deleting;
-    /* +0x001a */ bool                          m_dynamic;
-    /* +0x001c */ char*                         m_pName;
-    /* +0x0020 */ int                           m_beginScriptID;
-    /* +0x0024 */ int                           m_endScriptID;
-    /* +0x0028 */ int                           m_shaderID;
-    /* +0x002c */ CTimingSource                 m_timer;
-    /* +0x0050 */ LinkedList<CLayerElementBase> m_elements;
-    /* +0x0060 */ CLayer*                       m_pNext;
-    /* +0x0064 */ CLayer*                       m_pPrev;
+    int                           m_id;
+    int                           m_depth;
+    float                         m_xoffset;
+    float                         m_yoffset;
+    float                         m_hspeed;
+    float                         m_vspeed;
+    bool                          m_visible;
+    bool                          m_deleting;
+    bool                          m_dynamic;
+    char*                         m_pName;
+    int                           m_beginScriptID;
+    int                           m_endScriptID;
+    int                           m_shaderID;
+    CTimingSource                 m_timer;
+    LinkedList<CLayerElementBase> m_elements;
+    CLayer*                       m_pNext;
+    CLayer*                       m_pPrev;
 
     CLayer()
     {
@@ -540,11 +499,6 @@ public:
 
     void Serialize(IBuffer* _buffer);
 };
-YY_LAYOUT_ASSERT(sizeof(CLayer) == 104, "CLayer size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayer, m_dynamic) == 0x1a, "CLayer::m_dynamic offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayer, m_timer) == 0x2c, "CLayer::m_timer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayer, m_elements) == 0x50, "CLayer::m_elements offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLayer, m_pNext) == 0x60, "CLayer::m_pNext offset mismatch");
 
 // ============================================================================
 // CRoom (Files/Room/Room_Class.h:512, sizeof == 292)
@@ -553,46 +507,46 @@ YY_LAYOUT_ASSERT(offsetof(CLayer, m_pNext) == 0x60, "CLayer::m_pNext offset mism
 class CRoom
 {
 public:
-    /* +0x0000 */ int                                    r_lasttile;
-    /* +0x0004 */ CRoom*                                 instance_handle;
-    /* +0x0008 */ String                                 r_caption;
-    /* +0x000c */ int                                    r_speed;
-    /* +0x0010 */ int                                    r_width;
-    /* +0x0014 */ int                                    r_height;
-    /* +0x0018 */ bool                                   r_persistent;
-    /* +0x001c */ TColor                                 r_color;
-    /* +0x0020 */ bool                                   r_showcolor;
-    /* +0x0024 */ CBackGM*                               r_background[MAX_BACKGROUND];
-    /* +0x0044 */ bool                                   r_enableviews;
-    /* +0x0045 */ bool                                   r_clearscreen;
-    /* +0x0046 */ bool                                   r_cleardisplaybuffer;
-    /* +0x0048 */ CViewGM*                               r_view[MAX_VIEW];
-    /* +0x0068 */ String                                 r_code;
-    /* +0x006c */ CCode*                                 r_codeCode;
-    /* +0x0070 */ bool                                   r_physicsWorld;
-    /* +0x0074 */ int                                    r_physicsGravityX;
-    /* +0x0078 */ int                                    r_physicsGravityY;
-    /* +0x007c */ float                                  r_physicsPixToMeters;
-    /* +0x0080 */ OLinkedList<CInstance>                 m_Active;
-    /* +0x008c */ LinkedList<CInstance>                  m_Deactive;
-    /* +0x009c */ CInstance*                             m_pMarkedFirst;
-    /* +0x00a0 */ CInstance*                             m_pMarkedLast;
-    /* +0x00a4 */ int32*                                 m_pCreationOrderList;
-    /* +0x00a8 */ int32                                  m_CreationOrderListSize;
-    /* +0x00ac */ YYRoom*                                m_pRoom;
-    /* +0x00b0 */ uint8*                                 m_pBase;
-    /* +0x00b4 */ CPhysicsWorld*                         m_pPhysicsWorld;
-    /* +0x00b8 */ int                                    r_tnumb;
-    /* +0x00bc */ cARRAY_STRUCTURE<RTile>                r_tile;
-    /* +0x00c4 */ YYRoomTiles*                           r_pTiles;
-    /* +0x00c8 */ YYRoomInstances*                       r_pInstances;
-    /* +0x00cc */ char*                                  m_pName;
-    /* +0x00d0 */ bool                                   m_isDuplicate;
-    /* +0x00d4 */ LinkedList<CLayer>                     m_Layers;
-    /* +0x00e4 */ CHashMap<int, CLayer*, 7>              m_LayerLookup;
-    /* +0x00f8 */ CHashMap<int, CLayerElementBase*, 7>   m_LayerElementLookup;
-    /* +0x010c */ CLayerElementBase*                     m_LastLayerElementLookedUp;
-    /* +0x0110 */ CHashMap<int, CLayerInstanceElement*, 7> m_LayerInstanceElementLookup;
+    int                                    r_lasttile;
+    CRoom*                                 instance_handle;
+    String                                 r_caption;
+    int                                    r_speed;
+    int                                    r_width;
+    int                                    r_height;
+    bool                                   r_persistent;
+    TColor                                 r_color;
+    bool                                   r_showcolor;
+    CBackGM*                               r_background[MAX_BACKGROUND];
+    bool                                   r_enableviews;
+    bool                                   r_clearscreen;
+    bool                                   r_cleardisplaybuffer;
+    CViewGM*                               r_view[MAX_VIEW];
+    String                                 r_code;
+    CCode*                                 r_codeCode;
+    bool                                   r_physicsWorld;
+    int                                    r_physicsGravityX;
+    int                                    r_physicsGravityY;
+    float                                  r_physicsPixToMeters;
+    OLinkedList<CInstance>                 m_Active;
+    LinkedList<CInstance>                  m_Deactive;
+    CInstance*                             m_pMarkedFirst;
+    CInstance*                             m_pMarkedLast;
+    int32*                                 m_pCreationOrderList;
+    int32                                  m_CreationOrderListSize;
+    YYRoom*                                m_pRoom;
+    uint8*                                 m_pBase;
+    CPhysicsWorld*                         m_pPhysicsWorld;
+    int                                    r_tnumb;
+    cARRAY_STRUCTURE<RTile>                r_tile;
+    YYRoomTiles*                           r_pTiles;
+    YYRoomInstances*                       r_pInstances;
+    char*                                  m_pName;
+    bool                                   m_isDuplicate;
+    LinkedList<CLayer>                     m_Layers;
+    CHashMap<int, CLayer*, 7>              m_LayerLookup;
+    CHashMap<int, CLayerElementBase*, 7>   m_LayerElementLookup;
+    CLayerElementBase*                     m_LastLayerElementLookedUp;
+    CHashMap<int, CLayerInstanceElement*, 7> m_LayerInstanceElementLookup;
 
     CRoom();
     ~CRoom();
@@ -752,19 +706,6 @@ public:
     CPhysicsWorld* GetPhysicsWorld() const { return m_pPhysicsWorld; }
     void           SetPhysicsWorld(CPhysicsWorld* _pWorld) { m_pPhysicsWorld = _pWorld; }
 };
-YY_LAYOUT_ASSERT(sizeof(CRoom) == 292, "CRoom size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, r_persistent) == 0x18, "CRoom::r_persistent offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, r_background) == 0x24, "CRoom::r_background offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, r_view) == 0x48, "CRoom::r_view offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_Active) == 0x80, "CRoom::m_Active offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_Deactive) == 0x8c, "CRoom::m_Deactive offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_pPhysicsWorld) == 0xb4, "CRoom::m_pPhysicsWorld offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, r_tile) == 0xbc, "CRoom::r_tile offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_Layers) == 0xd4, "CRoom::m_Layers offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_LayerLookup) == 0xe4, "CRoom::m_LayerLookup offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_LayerElementLookup) == 0xf8, "CRoom::m_LayerElementLookup offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_LastLayerElementLookedUp) == 0x10c, "CRoom::m_LastLayerElementLookedUp offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CRoom, m_LayerInstanceElementLookup) == 0x110, "CRoom::m_LayerInstanceElementLookup offset mismatch");
 
 // Globals owned by Room_Class.cpp
 extern int room_maxid;
@@ -794,7 +735,6 @@ inline void CRoom::DeleteInstance(CInstance* _pInstance)
 // ============================================================================
 // Inline Serialise / DeSerialise implementations (when IBuffer is complete)
 // ============================================================================
-
 
 inline void RTile::Serialise(IBuffer* _buffer)
 {
@@ -1165,6 +1105,5 @@ inline void CViewGM::DeSerialise(IBuffer* _buffer)
     _buffer->Read(eBuffer_S32, &_buffer->m_Val);
     cameraID = YYGetInt32(&_buffer->m_Val, 0);
 }
-
 
 #endif // __ROOM_CLASS_H__

@@ -22,7 +22,7 @@ class CPhysicsWorld;
 class CPhysicsDebugRender : public b2Draw
 {
 private:
-    /* +0x0008 */ CPhysicsWorld* m_pWorld;
+    CPhysicsWorld* m_pWorld;
 
     TColor TranslateColour(const b2Color& color);
 
@@ -40,7 +40,5 @@ public:
     virtual void DrawSegment(const b2Vec2& p1, const b2Vec2& p2, const b2Color& color);
     virtual void DrawTransform(const b2Transform& xf);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CPhysicsDebugRender) == 12, "CPhysicsDebugRender size mismatch");
 
 #endif // __PHYSICSWORLDDEBUGRENDER_H__

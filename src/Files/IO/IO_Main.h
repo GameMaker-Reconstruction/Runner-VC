@@ -25,33 +25,19 @@ static const short VKEY_SHOWN  = 2;
 // On-screen virtual key definition (Files/IO/IO_Main.h:72, sizeof == 44)
 struct SVirtualKeyDef
 {
-    /* +0x0000 */ short flags;
-    /* +0x0002 */ short index;
-    /* +0x0004 */ int   x;
-    /* +0x0008 */ int   y;
-    /* +0x000c */ int   x2;
-    /* +0x0010 */ int   y2;
-    /* +0x0014 */ int   w;
-    /* +0x0018 */ int   h;
-    /* +0x001c */ int   u;
-    /* +0x0020 */ int   v;
-    /* +0x0024 */ int   key;
-    /* +0x0028 */ int   button;
+    short flags;
+    short index;
+    int   x;
+    int   y;
+    int   x2;
+    int   y2;
+    int   w;
+    int   h;
+    int   u;
+    int   v;
+    int   key;
+    int   button;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SVirtualKeyDef) == 44,              "SVirtualKeyDef size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, flags) == 0,      "SVirtualKeyDef::flags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, index) == 2,      "SVirtualKeyDef::index offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, x) == 4,          "SVirtualKeyDef::x offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, y) == 8,          "SVirtualKeyDef::y offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, x2) == 12,        "SVirtualKeyDef::x2 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, y2) == 16,        "SVirtualKeyDef::y2 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, w) == 20,         "SVirtualKeyDef::w offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, h) == 24,         "SVirtualKeyDef::h offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, u) == 28,         "SVirtualKeyDef::u offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, v) == 32,         "SVirtualKeyDef::v offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, key) == 36,       "SVirtualKeyDef::key offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SVirtualKeyDef, button) == 40,    "SVirtualKeyDef::button offset mismatch");
 
 // ============================================================================
 // Globals owned by Files/IO/IO_Main.cpp

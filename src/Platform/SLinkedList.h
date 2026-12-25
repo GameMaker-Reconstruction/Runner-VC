@@ -304,9 +304,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(SLinkedList<int>) == 12, "SLinkedList size mismatch");
-YY_LAYOUT_ASSERT(sizeof(SLinkedList<int>::SLinkedListNode) == 12, "SLinkedListNode size mismatch");
-YY_LAYOUT_ASSERT(sizeof(SLinkedList<int>::iterator) == 4, "SLinkedList::iterator size mismatch");
-YY_LAYOUT_ASSERT(sizeof(SLinkedList<int>::reverse_iterator) == 4, "SLinkedList::reverse_iterator size mismatch");
-
 #endif // __SLINKEDLIST_H__

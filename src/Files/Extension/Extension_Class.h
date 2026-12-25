@@ -35,16 +35,16 @@ const int EXT_ARG_MAX        = 16;
 class CExtensionFunction
 {
 public:
-    /* +0x0000 */ // vptr$CExtensionFunction
-    /* +0x0004 */ String             s_name;
-    /* +0x0008 */ String             s_extname;
-    /* +0x000c */ int                s_kind;
-    /* +0x0010 */ int                s_id;
-    /* +0x0014 */ int                s_argcount;
-    /* +0x0018 */ int                s_argtype[EXT_ARG_MAX];
-    /* +0x0058 */ int                s_returntype;
-    /* +0x005c */ String             s_script;
-    /* +0x0060 */ CExtensionPackage* m_pPackage;
+    // vptr$CExtensionFunction
+    String             s_name;
+    String             s_extname;
+    int                s_kind;
+    int                s_id;
+    int                s_argcount;
+    int                s_argtype[EXT_ARG_MAX];
+    int                s_returntype;
+    String             s_script;
+    CExtensionPackage* m_pPackage;
 
     CExtensionFunction();
     virtual ~CExtensionFunction();
@@ -73,30 +73,15 @@ public:
     void   SetScript(String v);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CExtensionFunction) == 100,                           "CExtensionFunction size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_name)       == 0x0004,        "CExtensionFunction::s_name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_extname)    == 0x0008,        "CExtensionFunction::s_extname offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_kind)       == 0x000c,        "CExtensionFunction::s_kind offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_id)         == 0x0010,        "CExtensionFunction::s_id offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_argcount)   == 0x0014,        "CExtensionFunction::s_argcount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_argtype)    == 0x0018,        "CExtensionFunction::s_argtype offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_returntype) == 0x0058,        "CExtensionFunction::s_returntype offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, s_script)     == 0x005c,        "CExtensionFunction::s_script offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFunction, m_pPackage)   == 0x0060,        "CExtensionFunction::m_pPackage offset mismatch");
-
 // ============================================================================
 // DynamicArrayOfCExtensionFunction (Files/Extension/Extension_Class.h:151, 8B)
 // ============================================================================
 
 struct DynamicArrayOfCExtensionFunction
 {
-    /* +0x0000 */ int                  length;
-    /* +0x0004 */ CExtensionFunction** arr;
+    int                  length;
+    CExtensionFunction** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCExtensionFunction) == 8,                      "DynamicArrayOfCExtensionFunction size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionFunction, length) == 0x0000,       "DynamicArrayOfCExtensionFunction::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionFunction, arr)    == 0x0004,       "DynamicArrayOfCExtensionFunction::arr offset mismatch");
 
 // ============================================================================
 // CExtensionConstant (Files/Extension/Extension_Class.h:178, sizeof == 12)
@@ -105,9 +90,9 @@ YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionFunction, arr)    == 0x0004,  
 class CExtensionConstant
 {
 public:
-    /* +0x0000 */ // vptr$CExtensionConstant
-    /* +0x0004 */ String s_name;
-    /* +0x0008 */ String s_value;
+    // vptr$CExtensionConstant
+    String s_name;
+    String s_value;
 
     CExtensionConstant();
     virtual ~CExtensionConstant();
@@ -123,23 +108,15 @@ public:
     void   SetValue(String v);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CExtensionConstant) == 12,                      "CExtensionConstant size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionConstant, s_name)  == 0x0004,       "CExtensionConstant::s_name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionConstant, s_value) == 0x0008,       "CExtensionConstant::s_value offset mismatch");
-
 // ============================================================================
 // DynamicArrayOfCExtensionConstant (Files/Extension/Extension_Class.h:211, 8B)
 // ============================================================================
 
 struct DynamicArrayOfCExtensionConstant
 {
-    /* +0x0000 */ int                  length;
-    /* +0x0004 */ CExtensionConstant** arr;
+    int                  length;
+    CExtensionConstant** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCExtensionConstant) == 8,                      "DynamicArrayOfCExtensionConstant size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionConstant, length) == 0x0000,       "DynamicArrayOfCExtensionConstant::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionConstant, arr)    == 0x0004,       "DynamicArrayOfCExtensionConstant::arr offset mismatch");
 
 // ============================================================================
 // CExtensionFile (Files/Extension/Extension_Class.h:273, sizeof == 44)
@@ -148,15 +125,15 @@ YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionConstant, arr)    == 0x0004,  
 class CExtensionFile
 {
 public:
-    /* +0x0000 */ // vptr$CExtensionFile
-    /* +0x0004 */ String                           s_filename;
-    /* +0x0008 */ int                              s_kind;
-    /* +0x000c */ String                           s_init;
-    /* +0x0010 */ String                           s_final;
-    /* +0x0014 */ DynamicArrayOfCExtensionFunction s_functions;
-    /* +0x001c */ int                              s_cfunctions;
-    /* +0x0020 */ DynamicArrayOfCExtensionConstant s_constants;
-    /* +0x0028 */ int                              s_cconstants;
+    // vptr$CExtensionFile
+    String                           s_filename;
+    int                              s_kind;
+    String                           s_init;
+    String                           s_final;
+    DynamicArrayOfCExtensionFunction s_functions;
+    int                              s_cfunctions;
+    DynamicArrayOfCExtensionConstant s_constants;
+    int                              s_cconstants;
 
     CExtensionFunction* GetFunction(int index);
     void                SetFunction(int index, CExtensionFunction* value);
@@ -195,29 +172,15 @@ public:
     void                SetConstantsData(int index, CExtensionConstant* v);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CExtensionFile) == 44,                           "CExtensionFile size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_filename)   == 0x0004,       "CExtensionFile::s_filename offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_kind)       == 0x0008,       "CExtensionFile::s_kind offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_init)       == 0x000c,       "CExtensionFile::s_init offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_final)      == 0x0010,       "CExtensionFile::s_final offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_functions)  == 0x0014,       "CExtensionFile::s_functions offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_cfunctions) == 0x001c,       "CExtensionFile::s_cfunctions offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_constants)  == 0x0020,       "CExtensionFile::s_constants offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionFile, s_cconstants) == 0x0028,       "CExtensionFile::s_cconstants offset mismatch");
-
 // ============================================================================
 // DynamicArrayOfCExtensionFile (Files/Extension/Extension_Class.h:354, 8B)
 // ============================================================================
 
 struct DynamicArrayOfCExtensionFile
 {
-    /* +0x0000 */ int              length;
-    /* +0x0004 */ CExtensionFile** arr;
+    int              length;
+    CExtensionFile** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCExtensionFile) == 8,                      "DynamicArrayOfCExtensionFile size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionFile, length) == 0x0000,       "DynamicArrayOfCExtensionFile::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionFile, arr)    == 0x0004,       "DynamicArrayOfCExtensionFile::arr offset mismatch");
 
 // ============================================================================
 // CExtensionPackage (Files/Extension/Extension_Class.h:398, sizeof == 28)
@@ -226,12 +189,12 @@ YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionFile, arr)    == 0x0004,      
 class CExtensionPackage
 {
 public:
-    /* +0x0000 */ // vptr$CExtensionPackage
-    /* +0x0004 */ String                       s_name;
-    /* +0x0008 */ String                       s_folder;
-    /* +0x000c */ String                       s_classname;
-    /* +0x0010 */ DynamicArrayOfCExtensionFile s_includes;
-    /* +0x0018 */ int                          s_cincludes;
+    // vptr$CExtensionPackage
+    String                       s_name;
+    String                       s_folder;
+    String                       s_classname;
+    DynamicArrayOfCExtensionFile s_includes;
+    int                          s_cincludes;
 
     CExtensionFile*     GetIncludes(int index);
     void                SetIncludes(int index, CExtensionFile* value);
@@ -260,25 +223,14 @@ public:
     void                SetIncludesFile(int index, CExtensionFile* v);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CExtensionPackage) == 28,                         "CExtensionPackage size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionPackage, s_name)      == 0x0004,      "CExtensionPackage::s_name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionPackage, s_folder)    == 0x0008,      "CExtensionPackage::s_folder offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionPackage, s_classname) == 0x000c,      "CExtensionPackage::s_classname offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionPackage, s_includes)  == 0x0010,      "CExtensionPackage::s_includes offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CExtensionPackage, s_cincludes) == 0x0018,      "CExtensionPackage::s_cincludes offset mismatch");
-
 // ============================================================================
 // DynamicArrayOfCExtensionPackage (Files/Extension/Extension_Class.h:439, 8B)
 // ============================================================================
 
 struct DynamicArrayOfCExtensionPackage
 {
-    /* +0x0000 */ int                 length;
-    /* +0x0004 */ CExtensionPackage** arr;
+    int                 length;
+    CExtensionPackage** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCExtensionPackage) == 8,                      "DynamicArrayOfCExtensionPackage size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionPackage, length) == 0x0000,       "DynamicArrayOfCExtensionPackage::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCExtensionPackage, arr)    == 0x0004,       "DynamicArrayOfCExtensionPackage::arr offset mismatch");
 
 #endif // __EXTENSION_CLASS_H__

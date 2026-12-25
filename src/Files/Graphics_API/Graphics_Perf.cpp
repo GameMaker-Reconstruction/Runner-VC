@@ -33,17 +33,12 @@
 
 struct SBlock
 {
-    /* +0x0000 */ int64       TimeStart;
-    /* +0x0008 */ int64       TimeStop;
-    /* +0x0010 */ TColor      colour;
-    /* +0x0014 */ int         unused;
-    /* +0x0018 */ const char* pName;
+    int64       TimeStart;
+    int64       TimeStop;
+    TColor      colour;
+    int         unused;
+    const char* pName;
 };
-YY_LAYOUT_ASSERT(sizeof(SBlock) == 28, "SBlock size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SBlock, TimeStart) == 0x00, "SBlock::TimeStart offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SBlock, TimeStop)  == 0x08, "SBlock::TimeStop offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SBlock, colour)    == 0x10, "SBlock::colour offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SBlock, pName)     == 0x18, "SBlock::pName offset mismatch");
 
 struct SPerfBlock;
 

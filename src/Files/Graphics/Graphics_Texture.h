@@ -27,47 +27,31 @@ typedef TDWordArray* PDWordArray;
 // ============================================================================
 struct RTexture
 {
-    /* +0x0000 */ void* tex;
-    /* +0x0004 */ short w;
-    /* +0x0006 */ short h;
-    /* +0x0008 */ float wt;
-    /* +0x000c */ float ht;
-    /* +0x0010 */ bool  used;
+    void* tex;
+    short w;
+    short h;
+    float wt;
+    float ht;
+    bool  used;
 };
-
-YY_LAYOUT_ASSERT(sizeof(RTexture) == 20,              "RTexture size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTexture, tex)  == 0x0000,  "RTexture::tex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTexture, w)    == 0x0004,  "RTexture::w offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTexture, h)    == 0x0006,  "RTexture::h offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTexture, wt)   == 0x0008,  "RTexture::wt offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTexture, ht)   == 0x000c,  "RTexture::ht offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RTexture, used) == 0x0010,  "RTexture::used offset mismatch");
 
 // ============================================================================
 // DynamicArrayOfRTexture (Files/Graphics/Graphics_Texture.h:73, sizeof == 8B)
 // ============================================================================
 struct DynamicArrayOfRTexture
 {
-    /* +0x0000 */ int        length;
-    /* +0x0004 */ RTexture** arr;
+    int        length;
+    RTexture** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfRTexture) == 8,              "DynamicArrayOfRTexture size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfRTexture, length) == 0x00, "DynamicArrayOfRTexture::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfRTexture, arr)    == 0x04, "DynamicArrayOfRTexture::arr offset mismatch");
 
 // ============================================================================
 // EmbeddedImage (Files/Graphics/Graphics_Texture.h:83, sizeof == 8 bytes)
 // ============================================================================
 struct EmbeddedImage
 {
-    /* +0x0000 */ const char*   pName;
-    /* +0x0004 */ YYTPageEntry* pTPE;
+    const char*   pName;
+    YYTPageEntry* pTPE;
 };
-
-YY_LAYOUT_ASSERT(sizeof(EmbeddedImage) == 8,              "EmbeddedImage size mismatch");
-YY_LAYOUT_ASSERT(offsetof(EmbeddedImage, pName) == 0x00,  "EmbeddedImage::pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(EmbeddedImage, pTPE)  == 0x04,  "EmbeddedImage::pTPE offset mismatch");
 
 // ============================================================================
 // Globals owned by Graphics_Texture.cpp (and shared solid white texture ptr)

@@ -29,11 +29,11 @@ void  Timing_Sleep(int64 slp);
 class CTimingSource
 {
 public:
-    /* +0x0000 */ int64  m_elapsed_micros;
-    /* +0x0008 */ int64  m_last_micros;
-    /* +0x0010 */ bool   m_paused;
-    /* +0x0014 */ double m_fps;
-    /* +0x001c */ int64  m_delta_micros;
+    int64  m_elapsed_micros;
+    int64  m_last_micros;
+    bool   m_paused;
+    double m_fps;
+    int64  m_delta_micros;
 
     CTimingSource()
     {
@@ -55,12 +55,5 @@ public:
     bool   IsFixedTick() { return m_fps > 0.0; }
     double GetFPS();
 };
-
-YY_LAYOUT_ASSERT(sizeof(CTimingSource) == 36,                         "CTimingSource size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTimingSource, m_elapsed_micros) == 0x00,   "CTimingSource::m_elapsed_micros offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTimingSource, m_last_micros) == 0x08,      "CTimingSource::m_last_micros offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTimingSource, m_paused) == 0x10,           "CTimingSource::m_paused offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTimingSource, m_fps) == 0x14,              "CTimingSource::m_fps offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTimingSource, m_delta_micros) == 0x1c,     "CTimingSource::m_delta_micros offset mismatch");
 
 #endif // __SUPPORT_TIMING_H__

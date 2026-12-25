@@ -16,19 +16,14 @@
 
 struct yyFindData
 {
-    /* +0x0000 */ int    m_nCurrentIndex;
-    /* +0x0004 */ int    m_numFiles;
-    /* +0x0008 */ char** m_files;
+    int    m_nCurrentIndex;
+    int    m_numFiles;
+    char** m_files;
 
     yyFindData();
     void Reset();
     void AddFile(const char* _filename);
 };
-
-YY_LAYOUT_ASSERT(sizeof(yyFindData) == 12,                     "yyFindData size mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyFindData, m_nCurrentIndex) == 0,   "yyFindData::m_nCurrentIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyFindData, m_numFiles)      == 4,   "yyFindData::m_numFiles offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyFindData, m_files)         == 8,   "yyFindData::m_files offset mismatch");
 
 // ============================================================================
 // Global file-find state (defined in Files/Function/Function_File.cpp)

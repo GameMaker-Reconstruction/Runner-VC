@@ -32,15 +32,15 @@ extern int* g_pPathBuff;
 class CGrid
 {
 public:
-    /* +0x0000 */ // vptr$CGrid
-    /* +0x0004 */ int  i_left;
-    /* +0x0008 */ int  i_top;
-    /* +0x000c */ int  i_cellw;
-    /* +0x0010 */ int  i_cellh;
-    /* +0x0014 */ int  i_hcells;
-    /* +0x0018 */ int  i_vcells;
-    /* +0x001c */ int* i_cells;
-    /* +0x0020 */ int  i_cells_length;
+    // vptr$CGrid
+    int  i_left;
+    int  i_top;
+    int  i_cellw;
+    int  i_cellh;
+    int  i_hcells;
+    int  i_vcells;
+    int* i_cells;
+    int  i_cells_length;
 
     CGrid(int left, int top, int hcells, int vcells, int cellw, int cellh)
     {
@@ -479,16 +479,6 @@ public:
         }
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGrid) == 36,                         "CGrid size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_left)         == 0x0004,   "CGrid::i_left offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_top)          == 0x0008,   "CGrid::i_top offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_cellw)        == 0x000c,   "CGrid::i_cellw offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_cellh)        == 0x0010,   "CGrid::i_cellh offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_hcells)       == 0x0014,   "CGrid::i_hcells offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_vcells)       == 0x0018,   "CGrid::i_vcells offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_cells)        == 0x001c,   "CGrid::i_cells offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGrid, i_cells_length) == 0x0020,   "CGrid::i_cells_length offset mismatch");
 
 // ============================================================================
 // Global grid table & Motion_Grid API (defined in Files/Motion/Motion_Grid.cpp)

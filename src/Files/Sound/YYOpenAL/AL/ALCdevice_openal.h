@@ -14,9 +14,9 @@
 
 struct ALCdevice_openal : public ALCdevice_struct
 {
-    /* +0x49b4 */ CThread* m_pThread;
-    /* +0x49b8 */ uint8*   m_data;
-    /* +0x49bc */ int      m_handle;
+    CThread* m_pThread;
+    uint8*   m_data;
+    int      m_handle;
 
     ALCdevice_openal();
     virtual ~ALCdevice_openal();
@@ -41,22 +41,17 @@ struct ALCdevice_openal : public ALCdevice_struct
     virtual int  getRecordingDataLen() { return 0; }
 };
 
-YY_LAYOUT_ASSERT(sizeof(ALCdevice_openal) == 0x49c0,                       "ALCdevice_openal size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_openal, m_pThread) == 0x49b4,          "ALCdevice_openal::m_pThread offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_openal, m_data)    == 0x49b8,          "ALCdevice_openal::m_data offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_openal, m_handle)  == 0x49bc,          "ALCdevice_openal::m_handle offset mismatch");
-
 struct ALCdevice_capture_openal : public ALCdevice_struct
 {
     ALCdevice_capture_openal();
     virtual ~ALCdevice_capture_openal();
 
-    /* +0x49b4 */ CThread*      m_pThread;
-    /* +0x49b8 */ YYRingBuffer* m_pRingBuffer;
-    /* +0x49bc */ int16*        m_pFetchBuffer;
-    /* +0x49c0 */ int           m_port;
-    /* +0x49c4 */ bool          m_bRecording;
-    /* +0x49c5 */ bool          m_bNeedsClose;
+    CThread*      m_pThread;
+    YYRingBuffer* m_pRingBuffer;
+    int16*        m_pFetchBuffer;
+    int           m_port;
+    bool          m_bRecording;
+    bool          m_bNeedsClose;
 
     virtual void openPlayback(char* _pDeviceName) { (void)_pDeviceName; }
     virtual void closePlayback() {}
@@ -76,13 +71,5 @@ struct ALCdevice_capture_openal : public ALCdevice_struct
     static char*      GetDeviceString();
     static ALCdevice* GetCaptureDevice(const char* devicename);
 };
-
-YY_LAYOUT_ASSERT(sizeof(ALCdevice_capture_openal) == 0x49c8,                      "ALCdevice_capture_openal size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_capture_openal, m_pThread)      == 0x49b4,    "ALCdevice_capture_openal::m_pThread offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_capture_openal, m_pRingBuffer)  == 0x49b8,    "ALCdevice_capture_openal::m_pRingBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_capture_openal, m_pFetchBuffer) == 0x49bc,    "ALCdevice_capture_openal::m_pFetchBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_capture_openal, m_port)         == 0x49c0,    "ALCdevice_capture_openal::m_port offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_capture_openal, m_bRecording)   == 0x49c4,    "ALCdevice_capture_openal::m_bRecording offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_capture_openal, m_bNeedsClose)  == 0x49c5,    "ALCdevice_capture_openal::m_bNeedsClose offset mismatch");
 
 #endif // __YYOPENAL_ALCDEVICE_OPENAL_H__

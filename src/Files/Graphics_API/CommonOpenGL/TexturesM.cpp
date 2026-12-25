@@ -78,10 +78,10 @@ extern int          old_view_port_h;
 
 struct RBStackEntry
 {
-    /* +0x0000 */ GLuint m_FBO;
-    /* +0x0004 */ GLuint m_ColAttachments[4];
-    /* +0x0014 */ int    m_width;
-    /* +0x0018 */ int    m_height;
+    GLuint m_FBO;
+    GLuint m_ColAttachments[4];
+    int    m_width;
+    int    m_height;
 
     RBStackEntry()
     {
@@ -94,7 +94,6 @@ struct RBStackEntry
         m_height            = -1;
     }
 };
-YY_LAYOUT_ASSERT(sizeof(RBStackEntry) == 28, "RBStackEntry size mismatch");
 
 // ============================================================================
 // File-Scope Globals

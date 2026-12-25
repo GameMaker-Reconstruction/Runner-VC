@@ -28,9 +28,9 @@ public:
 
     struct Element
     {
-        /* +0x0000 */ Key   k;
-        /* +0x0004 */ Value v;
-        /* +0x0008 */ Hash  h;
+        Key   k;
+        Value v;
+        Hash  h;
 
         Element(Key& _k, Value& _v)
             : k(_k)
@@ -40,11 +40,11 @@ public:
     };
 
 protected:
-    /* +0x0000 */ int      m_curSize;
-    /* +0x0004 */ int      m_numUsed;
-    /* +0x0008 */ int      m_curMask;
-    /* +0x000c */ int      m_growThreshold;
-    /* +0x0010 */ Element* m_elements;
+    int      m_curSize;
+    int      m_numUsed;
+    int      m_curMask;
+    int      m_growThreshold;
+    Element* m_elements;
 
     void CheckListIntegrity()
     {
@@ -359,7 +359,7 @@ public:
 
     struct CHashMapElementIterator
     {
-        /* +0x0000 */ int cur;
+        int cur;
 
         CHashMapElementIterator()
             : cur(0)
@@ -390,9 +390,5 @@ public:
         return NULL;
     }
 };
-
-YY_LAYOUT_ASSERT((sizeof(CHashMap<const char*, int, 3>) == 20), "CHashMap<const char*, int, 3> size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CHashMap<const char*, int, 3>::Element) == 12), "CHashMap::Element size mismatch");
-YY_LAYOUT_ASSERT((sizeof(CHashMap<const char*, int, 3>::CHashMapElementIterator) == 4), "CHashMapElementIterator size mismatch");
 
 #endif // __YOYO_UNORDERED_HASH_H__

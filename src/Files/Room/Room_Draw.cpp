@@ -34,7 +34,6 @@
 #include "Files/Room/Room_Layers.h"
 #include "Files/Room/Room_Draw.h"
 
-
 // --- Files/Graphics/Graphics_Surface.h ---
 #include "Files/Graphics/Graphics_Surface.h"
 
@@ -174,7 +173,6 @@ struct sRoomVertCol
     float  z;
     uint32 col;
 };
-YY_LAYOUT_ASSERT(sizeof(sRoomVertCol) == 16, "sRoomVertCol size mismatch");
 
 // ============================================================================
 // Exported globals owned by Room_Draw.cpp

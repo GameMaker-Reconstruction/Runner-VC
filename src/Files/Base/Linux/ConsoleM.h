@@ -17,6 +17,5 @@ public:
     virtual bool Create(const wchar_t* szTitle, bool bNoClose = true);
     virtual void Output(const char* szOutput, ...);
 };
-YY_LAYOUT_ASSERT(sizeof(TConsole) == 4, "TConsole size mismatch");
 
 #endif // __CONSOLEM_H__

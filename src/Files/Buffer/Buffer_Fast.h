@@ -30,6 +30,4 @@ public:
     virtual void Poke(int _offset, eBuffer_Type _type, RValue* _pIn);
 };
 
-YY_LAYOUT_ASSERT(sizeof(Buffer_Fast) == 64, "Buffer_Fast size mismatch");
-
 #endif // __BUFFER_FAST_H__

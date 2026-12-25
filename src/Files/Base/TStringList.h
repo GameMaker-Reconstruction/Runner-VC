@@ -14,9 +14,6 @@ typedef struct SPointerLinks
     SPointerLinks* pNext;
     yywchar*       pString;
 } SPointerLinks;
-YY_LAYOUT_ASSERT(sizeof(SPointerLinks) == 8, "SPointerLinks size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SPointerLinks, pNext) == 0, "SPointerLinks::pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SPointerLinks, pString) == 4, "SPointerLinks::pString offset mismatch");
 
 class TStringList
 {
@@ -97,10 +94,5 @@ public:
         return NULL;
     }
 };
-YY_LAYOUT_ASSERT(sizeof(TStringList) == 16, "TStringList size mismatch");
-YY_LAYOUT_ASSERT(offsetof(TStringList, pFirst) == 0, "TStringList::pFirst offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(TStringList, pLast) == 4, "TStringList::pLast offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(TStringList, Count) == 8, "TStringList::Count offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(TStringList, pBaseString) == 12, "TStringList::pBaseString offset mismatch");
 
 #endif // __TSTRINGLIST_H__

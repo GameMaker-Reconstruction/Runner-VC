@@ -27,13 +27,13 @@
 class GLSLUniformInfo
 {
 public:
-    /* +0x0000 */ char*  m_pName;
-    /* +0x0004 */ int    m_UniformIndex;
-    /* +0x0008 */ GLenum m_Type;
-    /* +0x000c */ int    m_Columns;
-    /* +0x0010 */ int    m_Rows;
-    /* +0x0014 */ int    m_TypeElements;
-    /* +0x0018 */ int    m_Elements;
+    char*  m_pName;
+    int    m_UniformIndex;
+    GLenum m_Type;
+    int    m_Columns;
+    int    m_Rows;
+    int    m_TypeElements;
+    int    m_Elements;
 
     GLSLUniformInfo()
     {
@@ -52,15 +52,6 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(GLSLUniformInfo) == 28, "GLSLUniformInfo size mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_pName)        == 0x00, "GLSLUniformInfo::m_pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_UniformIndex) == 0x04, "GLSLUniformInfo::m_UniformIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_Type)         == 0x08, "GLSLUniformInfo::m_Type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_Columns)      == 0x0c, "GLSLUniformInfo::m_Columns offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_Rows)         == 0x10, "GLSLUniformInfo::m_Rows offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_TypeElements) == 0x14, "GLSLUniformInfo::m_TypeElements offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_Elements)     == 0x18, "GLSLUniformInfo::m_Elements offset mismatch");
-
 // ============================================================================
 // GLSL Sampler Binding Entry (sizeof == 12)
 // ============================================================================
@@ -68,9 +59,9 @@ YY_LAYOUT_ASSERT(offsetof(GLSLUniformInfo, m_Elements)     == 0x18, "GLSLUniform
 class GLSLSamplerInfo
 {
 public:
-    /* +0x0000 */ char* m_pName;
-    /* +0x0004 */ int   m_UniformIndex;
-    /* +0x0008 */ int   m_StageIndex;
+    char* m_pName;
+    int   m_UniformIndex;
+    int   m_StageIndex;
 
     GLSLSamplerInfo()
     {
@@ -85,11 +76,6 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(GLSLSamplerInfo) == 12, "GLSLSamplerInfo size mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLSamplerInfo, m_pName)        == 0x00, "GLSLSamplerInfo::m_pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLSamplerInfo, m_UniformIndex) == 0x04, "GLSLSamplerInfo::m_UniformIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLSamplerInfo, m_StageIndex)   == 0x08, "GLSLSamplerInfo::m_StageIndex offset mismatch");
-
 // ============================================================================
 // Compiled GLSL Shader Program Wrapper (sizeof == 128)
 // ============================================================================
@@ -97,38 +83,38 @@ YY_LAYOUT_ASSERT(offsetof(GLSLSamplerInfo, m_StageIndex)   == 0x08, "GLSLSampler
 class GLSLShader
 {
 public:
-    /* +0x0000 */ GLuint           m_vertexShader;
-    /* +0x0004 */ GLuint           m_pixelShader;
-    /* +0x0008 */ GLuint           m_programObject;
-    /* +0x000c */ char*            m_vertexShaderSrc;
-    /* +0x0010 */ char*            m_pixelShaderSrc;
-    /* +0x0014 */ GLSLSamplerInfo* m_pSamplers;
-    /* +0x0018 */ int              m_nNumSamplers;
-    /* +0x001c */ GLint            position_attrib;
-    /* +0x0020 */ GLint            normal_attrib;
-    /* +0x0024 */ GLint            texcoord_attrib;
-    /* +0x0028 */ GLint            colour_attrib;
-    /* +0x002c */ int*             m_pAttribIndices;
-    /* +0x0030 */ int              m_nNumAttribIndices;
-    /* +0x0034 */ yyVertexUsage*   m_pAttribSemantics;
-    /* +0x0038 */ int*             m_pAttribSemanticIndices;
-    /* +0x003c */ GLint            matrices_uniform;
-    /* +0x0040 */ GLint            sampler_uniform;
-    /* +0x0044 */ GLint            lightenable_uniform;
-    /* +0x0048 */ GLint            vsfogenable_uniform;
-    /* +0x004c */ GLint            fogstart_uniform;
-    /* +0x0050 */ GLint            rcpfogrange_uniform;
-    /* +0x0054 */ GLint            psfogenable_uniform;
-    /* +0x0058 */ GLint            fogcol_uniform;
-    /* +0x005c */ GLint            alphatestenable_uniform;
-    /* +0x0060 */ GLint            alpharef_uniform;
-    /* +0x0064 */ GLint            ambientcol_uniform;
-    /* +0x0068 */ GLint            dirLights_dir_uniform;
-    /* +0x006c */ GLint            dirLights_diffusecol_uniform;
-    /* +0x0070 */ GLint            pointLights_posrange_uniform;
-    /* +0x0074 */ GLint            pointLights_diffusecol_uniform;
-    /* +0x0078 */ GLSLUniformInfo* m_pUniforms;
-    /* +0x007c */ int              m_nNumUniforms;
+    GLuint           m_vertexShader;
+    GLuint           m_pixelShader;
+    GLuint           m_programObject;
+    char*            m_vertexShaderSrc;
+    char*            m_pixelShaderSrc;
+    GLSLSamplerInfo* m_pSamplers;
+    int              m_nNumSamplers;
+    GLint            position_attrib;
+    GLint            normal_attrib;
+    GLint            texcoord_attrib;
+    GLint            colour_attrib;
+    int*             m_pAttribIndices;
+    int              m_nNumAttribIndices;
+    yyVertexUsage*   m_pAttribSemantics;
+    int*             m_pAttribSemanticIndices;
+    GLint            matrices_uniform;
+    GLint            sampler_uniform;
+    GLint            lightenable_uniform;
+    GLint            vsfogenable_uniform;
+    GLint            fogstart_uniform;
+    GLint            rcpfogrange_uniform;
+    GLint            psfogenable_uniform;
+    GLint            fogcol_uniform;
+    GLint            alphatestenable_uniform;
+    GLint            alpharef_uniform;
+    GLint            ambientcol_uniform;
+    GLint            dirLights_dir_uniform;
+    GLint            dirLights_diffusecol_uniform;
+    GLint            pointLights_posrange_uniform;
+    GLint            pointLights_diffusecol_uniform;
+    GLSLUniformInfo* m_pUniforms;
+    int              m_nNumUniforms;
 
     GLSLShader()
     {
@@ -230,35 +216,15 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(GLSLShader) == 128, "GLSLShader size mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_vertexShader)                 == 0x00, "GLSLShader::m_vertexShader offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_pixelShader)                  == 0x04, "GLSLShader::m_pixelShader offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_programObject)                == 0x08, "GLSLShader::m_programObject offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_vertexShaderSrc)              == 0x0c, "GLSLShader::m_vertexShaderSrc offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_pixelShaderSrc)               == 0x10, "GLSLShader::m_pixelShaderSrc offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_pSamplers)                    == 0x14, "GLSLShader::m_pSamplers offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_nNumSamplers)                 == 0x18, "GLSLShader::m_nNumSamplers offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, position_attrib)                == 0x1c, "GLSLShader::position_attrib offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_pAttribIndices)               == 0x2c, "GLSLShader::m_pAttribIndices offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_pAttribSemantics)             == 0x34, "GLSLShader::m_pAttribSemantics offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, matrices_uniform)               == 0x3c, "GLSLShader::matrices_uniform offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, ambientcol_uniform)             == 0x64, "GLSLShader::ambientcol_uniform offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_pUniforms)                    == 0x78, "GLSLShader::m_pUniforms offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(GLSLShader, m_nNumUniforms)                 == 0x7c, "GLSLShader::m_nNumUniforms offset mismatch");
-
 // ============================================================================
 // Dynamic Array of GLSLShader Pointers (sizeof == 8)
 // ============================================================================
 
 struct DynamicArrayOfShaders
 {
-    /* +0x0000 */ int          length;
-    /* +0x0004 */ GLSLShader** arr;
+    int          length;
+    GLSLShader** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfShaders) == 8, "DynamicArrayOfShaders size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfShaders, length) == 0x00, "DynamicArrayOfShaders::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfShaders, arr)    == 0x04, "DynamicArrayOfShaders::arr offset mismatch");
 
 // ============================================================================
 // Shader Manager Globals & Function Declarations

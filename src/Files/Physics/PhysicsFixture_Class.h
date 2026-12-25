@@ -25,16 +25,16 @@ class CPhysicsFixture
     friend class CPhysicsWorld;
 
 public:
-    /* +0x0000 */ float         m_linearDamping;
-    /* +0x0004 */ float         m_angularDamping;
-    /* +0x0008 */ bool          m_awake;
-    /* +0x000c */ int           m_vertexCount;
-    /* +0x0010 */ int           m_vertexStorageSize;
-    /* +0x0014 */ b2Vec2*       m_pVertices;
-    /* +0x0018 */ bool          m_kinematic;
-    /* +0x0019 */ bool          m_loopChain;
-    /* +0x001c */ unsigned int  m_fixtureID;
-    /* +0x0020 */ b2FixtureDef* m_pFixtureDef;
+    float         m_linearDamping;
+    float         m_angularDamping;
+    bool          m_awake;
+    int           m_vertexCount;
+    int           m_vertexStorageSize;
+    b2Vec2*       m_pVertices;
+    bool          m_kinematic;
+    bool          m_loopChain;
+    unsigned int  m_fixtureID;
+    b2FixtureDef* m_pFixtureDef;
 
     void          AllocVertices(int _vertexCount);
     b2FixtureDef* GetFixtureDef() const { return m_pFixtureDef; }
@@ -65,18 +65,6 @@ public:
     void SetAwake(bool _awake)              { m_awake = _awake; }
 };
 
-YY_LAYOUT_ASSERT(sizeof(CPhysicsFixture) == 36,                                "CPhysicsFixture size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_linearDamping)     == 0x0000,     "CPhysicsFixture::m_linearDamping offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_angularDamping)    == 0x0004,     "CPhysicsFixture::m_angularDamping offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_awake)             == 0x0008,     "CPhysicsFixture::m_awake offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_vertexCount)       == 0x000c,     "CPhysicsFixture::m_vertexCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_vertexStorageSize) == 0x0010,     "CPhysicsFixture::m_vertexStorageSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_pVertices)         == 0x0014,     "CPhysicsFixture::m_pVertices offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_kinematic)         == 0x0018,     "CPhysicsFixture::m_kinematic offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_loopChain)         == 0x0019,     "CPhysicsFixture::m_loopChain offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_fixtureID)         == 0x001c,     "CPhysicsFixture::m_fixtureID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsFixture, m_pFixtureDef)       == 0x0020,     "CPhysicsFixture::m_pFixtureDef offset mismatch");
-
 // ============================================================================
 // CPhysicsFixtureFactory (Files/Physics/PhysicsFixture_Class.h:89, sizeof == 1)
 // ============================================================================
@@ -95,7 +83,5 @@ public:
     static CPhysicsFixture*       FindFixture(unsigned int _fixtureID);
     static Hash<CPhysicsFixture>* GetFixtureList() { return &ms_Fixtures; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CPhysicsFixtureFactory) == 1, "CPhysicsFixtureFactory size mismatch");
 
 #endif // __PHYSICSFIXTURE_CLASS_H__

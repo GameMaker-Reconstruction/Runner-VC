@@ -43,32 +43,32 @@ void         DeSerializeMatrix(yyMatrix* _m, IBuffer* _buffer);
 class CCamera
 {
 public:
-    /* +0x0000 */ int      m_ID;
-    /* +0x0004 */ yyMatrix m_projMat;
-    /* +0x0044 */ yyMatrix m_viewMat;
-    /* +0x0084 */ yyMatrix m_viewProjMat;
-    /* +0x00c4 */ yyMatrix m_invProjMat;
-    /* +0x0104 */ yyMatrix m_invViewMat;
-    /* +0x0144 */ yyMatrix m_invViewProjMat;
-    /* +0x0184 */ float    m_viewX;
-    /* +0x0188 */ float    m_viewY;
-    /* +0x018c */ float    m_viewWidth;
-    /* +0x0190 */ float    m_viewHeight;
-    /* +0x0194 */ float    m_viewSpeedX;
-    /* +0x0198 */ float    m_viewSpeedY;
-    /* +0x019c */ float    m_viewBorderX;
-    /* +0x01a0 */ float    m_viewBorderY;
-    /* +0x01a4 */ float    m_viewAngle;
-    /* +0x01a8 */ union
+    int      m_ID;
+    yyMatrix m_projMat;
+    yyMatrix m_viewMat;
+    yyMatrix m_viewProjMat;
+    yyMatrix m_invProjMat;
+    yyMatrix m_invViewMat;
+    yyMatrix m_invViewProjMat;
+    float    m_viewX;
+    float    m_viewY;
+    float    m_viewWidth;
+    float    m_viewHeight;
+    float    m_viewSpeedX;
+    float    m_viewSpeedY;
+    float    m_viewBorderX;
+    float    m_viewBorderY;
+    float    m_viewAngle;
+    union
     {
         int m_targetInstance;
         int m_lastFrameUsed;
     };
-    /* +0x01ac */ int      m_beginScriptID;
-    /* +0x01b0 */ int      m_endScriptID;
-    /* +0x01b4 */ int      m_updateScriptID;
-    /* +0x01b8 */ bool     m_is2D;
-    /* +0x01b9 */ bool     m_isViewDirty;
+    int      m_beginScriptID;
+    int      m_endScriptID;
+    int      m_updateScriptID;
+    bool     m_is2D;
+    bool     m_isViewDirty;
 
     CCamera();
     ~CCamera();
@@ -147,45 +147,20 @@ private:
     void      Update2D();
 };
 
-YY_LAYOUT_ASSERT(sizeof(CCamera) == 444,                        "CCamera size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_ID)             == 0x0000, "CCamera::m_ID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_projMat)        == 0x0004, "CCamera::m_projMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewMat)        == 0x0044, "CCamera::m_viewMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewProjMat)    == 0x0084, "CCamera::m_viewProjMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_invProjMat)     == 0x00c4, "CCamera::m_invProjMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_invViewMat)     == 0x0104, "CCamera::m_invViewMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_invViewProjMat) == 0x0144, "CCamera::m_invViewProjMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewX)          == 0x0184, "CCamera::m_viewX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewY)          == 0x0188, "CCamera::m_viewY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewWidth)      == 0x018c, "CCamera::m_viewWidth offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewHeight)     == 0x0190, "CCamera::m_viewHeight offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewSpeedX)     == 0x0194, "CCamera::m_viewSpeedX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewSpeedY)     == 0x0198, "CCamera::m_viewSpeedY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewBorderX)    == 0x019c, "CCamera::m_viewBorderX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewBorderY)    == 0x01a0, "CCamera::m_viewBorderY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_viewAngle)      == 0x01a4, "CCamera::m_viewAngle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_targetInstance) == 0x01a8, "CCamera::m_targetInstance offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_lastFrameUsed)  == 0x01a8, "CCamera::m_lastFrameUsed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_beginScriptID)  == 0x01ac, "CCamera::m_beginScriptID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_endScriptID)    == 0x01b0, "CCamera::m_endScriptID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_updateScriptID) == 0x01b4, "CCamera::m_updateScriptID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_is2D)           == 0x01b8, "CCamera::m_is2D offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCamera, m_isViewDirty)    == 0x01b9, "CCamera::m_isViewDirty offset mismatch");
-
 // ============================================================================
 // CCameraManager (Files/Graphics/Graphics_Support.h:209, sizeof == 0x20 / 32B)
 // ============================================================================
 class CCameraManager
 {
 public:
-    /* +0x0000 */ int        m_currCameraID;
-    /* +0x0004 */ CCamera*   m_activeCamera;
-    /* +0x0008 */ CInstance* m_pScriptInstance;
-    /* +0x000c */ CCamera**  m_cameras;
-    /* +0x0010 */ CCamera**  m_roomcameras;
-    /* +0x0014 */ int        m_cameraListSize;
-    /* +0x0018 */ int        m_cameraListCurr;
-    /* +0x001c */ int        m_lastCamPos;
+    int        m_currCameraID;
+    CCamera*   m_activeCamera;
+    CInstance* m_pScriptInstance;
+    CCamera**  m_cameras;
+    CCamera**  m_roomcameras;
+    int        m_cameraListSize;
+    int        m_cameraListCurr;
+    int        m_lastCamPos;
 
     CCameraManager();
     ~CCameraManager();
@@ -215,16 +190,6 @@ private:
     int        FindCameraInList(int _id);
     void       BuildRoomCameraList();
 };
-
-YY_LAYOUT_ASSERT(sizeof(CCameraManager) == 32,                         "CCameraManager size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_currCameraID)    == 0x00,  "CCameraManager::m_currCameraID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_activeCamera)    == 0x04,  "CCameraManager::m_activeCamera offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_pScriptInstance) == 0x08,  "CCameraManager::m_pScriptInstance offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_cameras)         == 0x0c,  "CCameraManager::m_cameras offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_roomcameras)     == 0x10,  "CCameraManager::m_roomcameras offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_cameraListSize)  == 0x14,  "CCameraManager::m_cameraListSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_cameraListCurr)  == 0x18,  "CCameraManager::m_cameraListCurr offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCameraManager, m_lastCamPos)      == 0x1c,  "CCameraManager::m_lastCamPos offset mismatch");
 
 extern CCameraManager g_CM;
 

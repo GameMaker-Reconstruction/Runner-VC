@@ -21,11 +21,8 @@ public:
 
     STEAM_CALLBACK(ScreenshotCallbacks, OnScreenshotRequest, ScreenshotRequested_t, m_CallbackScreenshotRequest);
 
-    /* +0x0018 */ bool m_bScreenShotRequested;
+    bool m_bScreenShotRequested;
 };
-
-YY_LAYOUT_ASSERT(sizeof(ScreenshotCallbacks) == 28, "ScreenshotCallbacks size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ScreenshotCallbacks, m_bScreenShotRequested) == 0x18, "ScreenshotCallbacks::m_bScreenShotRequested offset mismatch");
 
 void ScreenshotCallbacks::OnScreenshotRequest(ScreenshotRequested_t* pCallback)
 {

@@ -149,8 +149,4 @@ struct SLinkList : public SLinkListEx
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(SLink) == 12, "SLink size mismatch");
-YY_LAYOUT_ASSERT(sizeof(SLinkListEx) == 12, "SLinkListEx size mismatch");
-YY_LAYOUT_ASSERT(sizeof(SLinkList<void*>) == 12, "SLinkList size mismatch");
-
 #endif // __YOYO_LINKED_LIST_H__

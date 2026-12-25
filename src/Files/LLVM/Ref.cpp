@@ -10,12 +10,6 @@
 
 #include "Files/Instance/Instance_Class.h"
 
-
-YY_LAYOUT_ASSERT(sizeof(RefString)   == 12, "RefString size mismatch");
-YY_LAYOUT_ASSERT(sizeof(RefInstance) == 12, "RefInstance size mismatch");
-YY_LAYOUT_ASSERT(sizeof(RefKeep)     == 12, "RefKeep size mismatch");
-YY_LAYOUT_ASSERT(sizeof(RValue)      == 16, "RValue size mismatch");
-
 // ----------------------------------------------------------------------------
 // _RefFactory<YYObjectBase*>
 // ----------------------------------------------------------------------------

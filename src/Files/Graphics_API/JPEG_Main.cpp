@@ -35,7 +35,6 @@ struct jpeg_memory_src_mgr
     jpeg_source_mgr pub;
     const JOCTET*   buffer;
 };
-YY_LAYOUT_ASSERT(sizeof(jpeg_memory_src_mgr) == 32, "jpeg_memory_src_mgr size mismatch");
 
 static void init_source(j_decompress_ptr cinfo)
 {

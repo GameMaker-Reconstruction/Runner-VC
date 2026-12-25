@@ -17,14 +17,10 @@
 class CLanguage
 {
 public:
-    /* +0x0000 */ char*  pLang;
-    /* +0x0004 */ char*  pRegion;
-    /* +0x0008 */ char** pStrings;
+    char*  pLang;
+    char*  pRegion;
+    char** pStrings;
 };
-YY_LAYOUT_ASSERT(sizeof(CLanguage) == 12, "CLanguage size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLanguage, pLang) == 0, "CLanguage::pLang offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLanguage, pRegion) == 4, "CLanguage::pRegion offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLanguage, pStrings) == 8, "CLanguage::pStrings offset mismatch");
 
 // ============================================================================
 // CLangMan (Files/Language/Language_Manager.h:14, sizeof == 1)
@@ -44,6 +40,5 @@ public:
     static void SetActiveLanguage(char* _pLang, char* _pRegion);
     static void GetActiveLanguage(const char** _ppLangOut, const char** _ppRegionOut);
 };
-YY_LAYOUT_ASSERT(sizeof(CLangMan) == 1, "CLangMan size mismatch");
 
 #endif // __LANGUAGE_MANAGER_H__

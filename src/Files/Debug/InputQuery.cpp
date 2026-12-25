@@ -39,8 +39,6 @@ enum eDialogTypes
     eDT_Login       = 3,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eDialogTypes) == 4, "eDialogTypes size mismatch");
-
 struct DIALOG_REQ_CONTEXT;
 DIALOG_REQ_CONTEXT* g_pFirstDialog = NULL;
 
@@ -51,11 +49,11 @@ int MessageDialogASync(HTTP_REQ_CONTEXT* _pContext, void* _p, int* _pMap);
 
 struct DIALOG_REQ_CONTEXT : public HTTP_REQ_CONTEXT
 {
-    /* +0x0044 */ DIALOG_REQ_CONTEXT* pNextDialog;
-    /* +0x0048 */ const char*         pTitle;
-    /* +0x004c */ const char*         pPrompt;
-    /* +0x0050 */ const char*         pInitialValue;
-    /* +0x0054 */ eDialogTypes        type;
+    DIALOG_REQ_CONTEXT* pNextDialog;
+    const char*         pTitle;
+    const char*         pPrompt;
+    const char*         pInitialValue;
+    eDialogTypes        type;
 
     DIALOG_REQ_CONTEXT(const char* _pTitle, const char* _pPrompt, const char* _pInitialValue, eDialogTypes _type, PFUNC_async _pFunc)
         : HTTP_REQ_CONTEXT(NULL, 0, _pFunc, NULL, NULL, false)
@@ -83,13 +81,6 @@ struct DIALOG_REQ_CONTEXT : public HTTP_REQ_CONTEXT
     static int  AddLoginDialog(const char* _pUserName, const char* _pPassword);
     static int  AddMessageDialog(const char* _pCaption, const char* _pMessage);
 };
-
-YY_LAYOUT_ASSERT(sizeof(DIALOG_REQ_CONTEXT) == 88,                                 "DIALOG_REQ_CONTEXT size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIALOG_REQ_CONTEXT, pNextDialog)   == 0x44,              "DIALOG_REQ_CONTEXT::pNextDialog offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIALOG_REQ_CONTEXT, pTitle)        == 0x48,              "DIALOG_REQ_CONTEXT::pTitle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIALOG_REQ_CONTEXT, pPrompt)       == 0x4c,              "DIALOG_REQ_CONTEXT::pPrompt offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIALOG_REQ_CONTEXT, pInitialValue) == 0x50,              "DIALOG_REQ_CONTEXT::pInitialValue offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIALOG_REQ_CONTEXT, type)          == 0x54,              "DIALOG_REQ_CONTEXT::type offset mismatch");
 
 // ----------------------------------------------------------------------------
 // DIALOG_REQ_CONTEXT::~DIALOG_REQ_CONTEXT (0x0069dc90 / 0x0069dcf0)

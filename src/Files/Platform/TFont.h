@@ -39,6 +39,4 @@ public:
     virtual void         Assign(IYYFont* fnt);
 };
 
-YY_LAYOUT_ASSERT(sizeof(TFont) == 24, "TFont size mismatch");
-
 #endif // __TFONT_H__

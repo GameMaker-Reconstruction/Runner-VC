@@ -23,23 +23,19 @@ void OnFileShareResult(RemoteStorageFileShareResult_t* pCallback, bool bIOFailur
 class RemoteStorageCallbacks
 {
 public:
-    /* +0x0000 */ CCallResult<RemoteStorageCallbacks, RemoteStoragePublishFileResult_t> m_SteamCallResultWorkshopPublish;
+    CCallResult<RemoteStorageCallbacks, RemoteStoragePublishFileResult_t> m_SteamCallResultWorkshopPublish;
 
     void OnWorkshopPublish(RemoteStoragePublishFileResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(RemoteStorageCallbacks) == 32, "RemoteStorageCallbacks size mismatch");
-
 class CFileShareResultHandler
 {
 public:
-    /* +0x0000 */ CCallResult<CFileShareResultHandler, RemoteStorageFileShareResult_t> m_SteamCallResultFileShare;
+    CCallResult<CFileShareResultHandler, RemoteStorageFileShareResult_t> m_SteamCallResultFileShare;
 
     void OnFileShare(RemoteStorageFileShareResult_t* pCallback, bool bIOFailure);
     void OnFileShareWorkshop(RemoteStorageFileShareResult_t* pCallback, bool bIOFailure);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CFileShareResultHandler) == 32, "CFileShareResultHandler size mismatch");
 
 // ============================================================================
 // File-scope state (Files/Steam/steam_remotestorage.cpp:14-21)

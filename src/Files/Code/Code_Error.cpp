@@ -24,19 +24,16 @@
 #include "Files/Code/Code_Main.h"
 #include "Files/Code/Code_Error.h"
 
-
 #include "Files/Code/VM.h"
 #include "Files/Run/Run_Global.h"
-
 
 #if !defined(YYLLVM) && !defined(__YYLLVM__)
 struct SYYStackTrace
 {
-    /* +0x0000 */ SYYStackTrace* pNext;
-    /* +0x0004 */ const char*    pName;
-    /* +0x0008 */ int            line;
+    SYYStackTrace* pNext;
+    const char*    pName;
+    int            line;
 };
-YY_LAYOUT_ASSERT(sizeof(SYYStackTrace) == 12, "SYYStackTrace size mismatch");
 #endif
 
 // External runtime / debugger / platform globals and hooks

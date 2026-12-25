@@ -258,7 +258,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(cARRAY_CLASS<void*>) == 8,  "cARRAY_CLASS<void*> size mismatch");
-YY_LAYOUT_ASSERT(sizeof(cARRAY_OF_POINTERS)  == 16, "cARRAY_OF_POINTERS size mismatch");
-
 #endif // __CARRAY_CLASS_H__

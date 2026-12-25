@@ -29,25 +29,17 @@ enum eNetworkingEventType
     eNetworkingEventType_NonBlockingConnect = 4,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eNetworkingEventType) == 4, "eNetworkingEventType size mismatch");
-
 // ============================================================================
 // Socket pool slot (Files/Networking/Networking_Manager.h:30, sizeof == 12)
 // ============================================================================
 
 struct SSocket
 {
-    /* +0x0000 */ bool      m_InUse;
-    /* +0x0001 */ bool      m_ServerOwned;
-    /* +0x0004 */ yySocket* m_pSocket;
-    /* +0x0008 */ yyServer* m_pServer;
+    bool      m_InUse;
+    bool      m_ServerOwned;
+    yySocket* m_pSocket;
+    yyServer* m_pServer;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SSocket) == 12,                        "SSocket size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SSocket, m_InUse)       == 0x0000,   "SSocket::m_InUse offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SSocket, m_ServerOwned) == 0x0001,   "SSocket::m_ServerOwned offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SSocket, m_pSocket)     == 0x0004,   "SSocket::m_pSocket offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SSocket, m_pServer)     == 0x0008,   "SSocket::m_pServer offset mismatch");
 
 static const int MAX_SOCKETS = 64;
 

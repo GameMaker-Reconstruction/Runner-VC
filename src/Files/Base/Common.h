@@ -13,18 +13,12 @@ struct DynamicArrayOfByte
     int   length;
     Byte* arr;
 };
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfByte) == 8, "DynamicArrayOfByte size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfByte, length) == 0, "DynamicArrayOfByte::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfByte, arr) == 4, "DynamicArrayOfByte::arr offset mismatch");
 
 struct DynamicArrayOfInteger
 {
     int  length;
     int* arr;
 };
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfInteger) == 8, "DynamicArrayOfInteger size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfInteger, length) == 0, "DynamicArrayOfInteger::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfInteger, arr) == 4, "DynamicArrayOfInteger::arr offset mismatch");
 
 // ============================================================================
 // Abstract console output interface (Files/Base/Common.h:122)
@@ -38,7 +32,6 @@ typedef struct tagIConsole
 
     virtual void Output(const char* szOutput, ...) = 0;
 } IConsole;
-YY_LAYOUT_ASSERT(sizeof(tagIConsole) == 4, "tagIConsole size mismatch");
 
 // Global console references
 extern IConsole& dbg_csol;

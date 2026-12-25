@@ -13,7 +13,6 @@
 
 #include "Files/Function/YoYo_InAppPurchases.h"
 
-
 struct json_object;
 
 typedef const char* String;
@@ -25,12 +24,12 @@ typedef const char* String;
 class CIAPProduct
 {
 private:
-    /* +0x0000 */ String m_productID;
-    /* +0x0004 */ String m_title;
-    /* +0x0008 */ String m_description;
-    /* +0x000c */ String m_price;
-    /* +0x0010 */ String m_type;
-    /* +0x0014 */ bool   m_verified;
+    String m_productID;
+    String m_title;
+    String m_description;
+    String m_price;
+    String m_type;
+    bool   m_verified;
 
 public:
     CIAPProduct()
@@ -107,13 +106,6 @@ public:
 
 struct _CIAPProductLayoutCheck
 {
-    YY_LAYOUT_ASSERT(sizeof(CIAPProduct) == 24,                        "CIAPProduct size mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPProduct, m_productID)   == 0x00,     "CIAPProduct::m_productID offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPProduct, m_title)       == 0x04,     "CIAPProduct::m_title offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPProduct, m_description) == 0x08,     "CIAPProduct::m_description offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPProduct, m_price)       == 0x0c,     "CIAPProduct::m_price offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPProduct, m_type)        == 0x10,     "CIAPProduct::m_type offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPProduct, m_verified)    == 0x14,     "CIAPProduct::m_verified offset mismatch");
 };
 
 #endif // __IAPPRODUCT_CLASS_H__

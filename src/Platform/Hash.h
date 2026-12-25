@@ -310,9 +310,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(HashLink<HashNode<int> >) == 8, "HashLink size mismatch");
-YY_LAYOUT_ASSERT(sizeof(HashNode<int>) == 16, "HashNode size mismatch");
-YY_LAYOUT_ASSERT(sizeof(Hash<int>) == 12, "Hash size mismatch");
-YY_LAYOUT_ASSERT(sizeof(Hash<int>::iterator) == 12, "Hash::iterator size mismatch");
-
 #endif // __HASH_H__

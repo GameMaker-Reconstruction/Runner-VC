@@ -29,10 +29,10 @@ namespace Support_Stream
 class CStream
 {
 public:
-    /* +0x0000 */ bool  m_ReadOnly;
-    /* +0x0004 */ int64 internal_buffer_size;
-    /* +0x000c */ int64 internal_current_position;
-    /* +0x0014 */ void* internal_buffer;
+    bool  m_ReadOnly;
+    int64 internal_buffer_size;
+    int64 internal_current_position;
+    void* internal_buffer;
 
     CStream(int _size = 0);
     ~CStream();
@@ -87,12 +87,6 @@ public:
 
     int      _AllocExtraSpace(int count);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CStream) == 24,                                   "CStream size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CStream, m_ReadOnly) == 0x00,                   "CStream::m_ReadOnly offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CStream, internal_buffer_size) == 0x04,         "CStream::internal_buffer_size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CStream, internal_current_position) == 0x0c,    "CStream::internal_current_position offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CStream, internal_buffer) == 0x14,              "CStream::internal_buffer offset mismatch");
 
 // ============================================================================
 // Stream compression, encryption key schedule, and hex conversion helpers

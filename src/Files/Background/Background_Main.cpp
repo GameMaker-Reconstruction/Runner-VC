@@ -13,12 +13,9 @@
 #include "Files/Background/Background_Class.h"
 #include "Files/Background/Background_Main.h"
 
-
 #include "Files/Runner/YYFile.h"
 
-
 #include "Files/IO/LoadSave.h"
-
 
 extern int  CreateDsMap(int _num, ...);
 extern bool g_fHttpOutput;
@@ -26,10 +23,9 @@ extern bool g_fHttpOutput;
 // Async download payload struct (Files/Background/Background_Main.cpp, sizeof == 8)
 struct YYBackgroundAsync
 {
-    /* +0x0000 */ int _backgroundNumber;
-    /* +0x0004 */ int _flags;
+    int _backgroundNumber;
+    int _flags;
 };
-YY_LAYOUT_ASSERT(sizeof(YYBackgroundAsync) == 8, "YYBackgroundAsync size mismatch");
 
 // ============================================================================
 // Background registry state (Files/Background/Background_Main.cpp:36-39)

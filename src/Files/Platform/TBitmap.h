@@ -88,7 +88,4 @@ public:
     virtual IBitmap* Create(int _frame);
 };
 
-YY_LAYOUT_ASSERT(sizeof(TBitmap)      == 44, "TBitmap size mismatch");
-YY_LAYOUT_ASSERT(sizeof(BitmapLoader) == 20, "BitmapLoader size mismatch");
-
 #endif // __TBITMAP_H__

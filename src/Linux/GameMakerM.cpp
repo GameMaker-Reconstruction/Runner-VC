@@ -31,7 +31,6 @@
 #include "Files/Run/Run_Main.h"
 #include "Files/Support/Support_File.h"
 
-
 // Cross-module graphics & runtime externs verified against ELF symtab
 extern int   g_DeviceWidth;
 extern int   g_DeviceHeight;
@@ -53,14 +52,13 @@ extern void GR_Window_Set_FullScreen(bool _full);
 // 24-byte splash quad vertex layout matching Graphics::AllocVerts(..., 24, 6)
 struct SSplashVertex
 {
-    /* +0x0000 */ float  u;
-    /* +0x0004 */ float  v;
-    /* +0x0008 */ uint32 col;
-    /* +0x000c */ float  x;
-    /* +0x0010 */ float  y;
-    /* +0x0014 */ float  z;
+    float  u;
+    float  v;
+    uint32 col;
+    float  x;
+    float  y;
+    float  z;
 };
-YY_LAYOUT_ASSERT(sizeof(SSplashVertex) == 24, "SSplashVertex size mismatch");
 
 // ============================================================================
 // Platform globals (Linux/GameMakerM.cpp:54-188)

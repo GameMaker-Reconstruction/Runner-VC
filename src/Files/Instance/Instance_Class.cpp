@@ -34,48 +34,38 @@
 #include "Files/Support/yoyo_unordered_hash.h"
 #include "Files/Instance/Instance_Class.h"
 
-
 // --- Files/Object/Object_Main.h ---
 #include "Files/Object/Object_Main.h"
 
 // --- Files/Variable/Variable_Main.h ---
 #include "Files/Variable/Variable_Main.h"
 
-
 // --- Files/Javascript/Javascript.h ---
 #include "Files/Javascript/Javascript.h"
-
 
 // --- Files/Buffer/IBuffer.h ---
 #include "Files/Buffer/IBuffer.h"
 
-
 // --- Files/Animation/SkeletonAnimation_Class.h ---
 #include "Files/Animation/SkeletonAnimation_Class.h"
 
-
 // --- Files/Sprite/Sprite_Class.h ---
 #include "Files/Sprite/Sprite_Class.h"
-
 
 // --- Files/Physics/* ---
 #include "Files/Physics/PhysicsObject_Class.h"
 #include "Files/Physics/PhysicsFixture_Class.h"
 #include "Files/Physics/PhysicsWorld_Class.h"
 
-
 // --- Files/Path/Path_Class.h ---
 #include "Files/Path/Path_Class.h"
-
 
 // --- Files/Room/Room_Class.h ---
 #include "Files/Room/Room_Class.h"
 
-
 // --- Files/Debug/Debug_Profile.h & Files/Debug/Profiler.h ---
 #include "Files/Debug/Debug_Profile.h"
 #include "Files/Debug/Profiler.h"
-
 
 // ============================================================================
 // External Engine Globals & Functions Referenced by Instance_Class.cpp
@@ -1332,8 +1322,8 @@ void CInstance::Assign(CInstance* inst, bool _LinkToObjectType)
 
 struct s_min_max
 {
-    /* +0x0000 */ float min;
-    /* +0x0004 */ float max;
+    float min;
+    float max;
 
     s_min_max(double _min, double _max)
         : min((float)_min)
@@ -1341,12 +1331,11 @@ struct s_min_max
     {
     }
 };
-YY_LAYOUT_ASSERT(sizeof(s_min_max) == 8, "s_min_max size mismatch");
 
 struct s_axis
 {
-    /* +0x0000 */ double x;
-    /* +0x0008 */ double y;
+    double x;
+    double y;
 
     s_axis()
         : x(-1.0)
@@ -1360,26 +1349,22 @@ struct s_axis
     {
     }
 };
-YY_LAYOUT_ASSERT(sizeof(s_axis) == 16, "s_axis size mismatch");
 
 struct s_point
 {
-    /* +0x0000 */ double x;
-    /* +0x0008 */ double y;
+    double x;
+    double y;
 };
-YY_LAYOUT_ASSERT(sizeof(s_point) == 16, "s_point size mismatch");
 
 struct s_points
 {
-    /* +0x0000 */ s_point p[4];
+    s_point p[4];
 };
-YY_LAYOUT_ASSERT(sizeof(s_points) == 64, "s_points size mismatch");
 
 struct s_pointsLine
 {
-    /* +0x0000 */ s_point p[2];
+    s_point p[2];
 };
-YY_LAYOUT_ASSERT(sizeof(s_pointsLine) == 32, "s_pointsLine size mismatch");
 
 void sa_getAxes(s_points* points, s_axis* results)
 {

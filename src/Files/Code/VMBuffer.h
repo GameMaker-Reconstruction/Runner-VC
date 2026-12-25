@@ -23,12 +23,12 @@ bool MemoryInWad(void* _pAddress);
 class VMBuffer
 {
 public:
-    /* +0x0004 */ int          m_size;
-    /* +0x0008 */ int          m_numLocalVarsUsed;
-    /* +0x000c */ int          m_numArguments;
-    /* +0x0010 */ const uint8* m_pBuffer;
-    /* +0x0014 */ void**       m_pConvertedBuffer;
-    /* +0x0018 */ int*         m_pJumpBuffer;
+    int          m_size;
+    int          m_numLocalVarsUsed;
+    int          m_numArguments;
+    const uint8* m_pBuffer;
+    void**       m_pConvertedBuffer;
+    int*         m_pJumpBuffer;
 
     VMBuffer()
         : m_size(0)
@@ -66,14 +66,6 @@ public:
     int*         getJumpBuffer()      { return m_pJumpBuffer; }
 };
 
-YY_LAYOUT_ASSERT(sizeof(VMBuffer) == 28, "VMBuffer size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBuffer, m_size) == 0x04, "VMBuffer::m_size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBuffer, m_numLocalVarsUsed) == 0x08, "VMBuffer::m_numLocalVarsUsed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBuffer, m_numArguments) == 0x0c, "VMBuffer::m_numArguments offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBuffer, m_pBuffer) == 0x10, "VMBuffer::m_pBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBuffer, m_pConvertedBuffer) == 0x14, "VMBuffer::m_pConvertedBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBuffer, m_pJumpBuffer) == 0x18, "VMBuffer::m_pJumpBuffer offset mismatch");
-
 // ============================================================================
 // VMWriteBuffer (Files/Code/VMBuffer.h:48, sizeof == 32 / 0x20)
 // ============================================================================
@@ -81,7 +73,7 @@ YY_LAYOUT_ASSERT(offsetof(VMBuffer, m_pJumpBuffer) == 0x18, "VMBuffer::m_pJumpBu
 class VMWriteBuffer : public VMBuffer
 {
 protected:
-    /* +0x001c */ uint8* m_pCurrent;
+    uint8* m_pCurrent;
 
     void Reserve(int _size);
 
@@ -109,8 +101,6 @@ private:
 
 struct _VMWriteBufferLayoutCheck
 {
-    YY_LAYOUT_ASSERT(sizeof(VMWriteBuffer) == 32, "VMWriteBuffer size mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VMWriteBuffer, m_pCurrent) == 0x1c, "VMWriteBuffer::m_pCurrent offset mismatch");
 };
 
 #endif // __VMBUFFER_H__

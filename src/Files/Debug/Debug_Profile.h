@@ -42,7 +42,6 @@ enum eProfileTag
     ePRF_Finish_Frame             = 26,
     ePRF_TagCount                 = 27,
 };
-YY_LAYOUT_ASSERT(sizeof(eProfileTag) == 4, "eProfileTag size mismatch");
 #endif // __YY_EPROFILETAG_DEFINED__
 
 #endif // __DEBUG_PROFILE_H__

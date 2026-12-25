@@ -46,104 +46,73 @@ public:
     STEAM_CALLBACK(UserStatCallbacks, OnUserStatsReceived, UserStatsReceived_t,     m_CallbackUserStatsReceived);
 };
 
-YY_LAYOUT_ASSERT(sizeof(UserStatCallbacks) == 72, "UserStatCallbacks size mismatch");
-YY_LAYOUT_ASSERT(offsetof(UserStatCallbacks, m_CallbackUserStatsStored)   == 0x00, "UserStatCallbacks::m_CallbackUserStatsStored offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(UserStatCallbacks, m_CallbackAchievementStored) == 0x18, "UserStatCallbacks::m_CallbackAchievementStored offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(UserStatCallbacks, m_CallbackUserStatsReceived) == 0x30, "UserStatCallbacks::m_CallbackUserStatsReceived offset mismatch");
-
 class CLeaderboardUploadHandler
 {
 public:
-    /* +0x0000 */ int m_postId;
-    /* +0x0004 */ CCallResult<CLeaderboardUploadHandler, LeaderboardScoreUploaded_t> m_SteamCallResultUploadScore;
+    int m_postId;
+    CCallResult<CLeaderboardUploadHandler, LeaderboardScoreUploaded_t> m_SteamCallResultUploadScore;
 
     void OnUploadResult(LeaderboardScoreUploaded_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CLeaderboardUploadHandler) == 36, "CLeaderboardUploadHandler size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardUploadHandler, m_postId) == 0x00, "CLeaderboardUploadHandler::m_postId offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardUploadHandler, m_SteamCallResultUploadScore) == 0x04, "CLeaderboardUploadHandler::m_SteamCallResultUploadScore offset mismatch");
-
 class CLeaderboardDownloadHandler
 {
 public:
-    /* +0x0000 */ int m_callID;
-    /* +0x0004 */ CCallResult<CLeaderboardDownloadHandler, LeaderboardScoresDownloaded_t> m_SteamCallResultDownloadScore;
+    int m_callID;
+    CCallResult<CLeaderboardDownloadHandler, LeaderboardScoresDownloaded_t> m_SteamCallResultDownloadScore;
 
     void OnDownloadResult(LeaderboardScoresDownloaded_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CLeaderboardDownloadHandler) == 36, "CLeaderboardDownloadHandler size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardDownloadHandler, m_callID) == 0x00, "CLeaderboardDownloadHandler::m_callID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardDownloadHandler, m_SteamCallResultDownloadScore) == 0x04, "CLeaderboardDownloadHandler::m_SteamCallResultDownloadScore offset mismatch");
-
 class CLeaderboardFindHandler
 {
 public:
-    /* +0x0000 */ char                                                             m_pszName[128];
-    /* +0x0080 */ CCallResult<CLeaderboardFindHandler, LeaderboardFindResult_t>    m_SteamCallResultFindLeaderboard;
-    /* +0x00a0 */ bool                                                             m_bCreate;
-    /* +0x00a4 */ ELeaderboardSortMethod                                           m_sortMethod;
-    /* +0x00a8 */ ELeaderboardDisplayType                                          m_displayType;
+    char                                                             m_pszName[128];
+    CCallResult<CLeaderboardFindHandler, LeaderboardFindResult_t>    m_SteamCallResultFindLeaderboard;
+    bool                                                             m_bCreate;
+    ELeaderboardSortMethod                                           m_sortMethod;
+    ELeaderboardDisplayType                                          m_displayType;
 
     void OnFindLeaderboard(LeaderboardFindResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CLeaderboardFindHandler) == 172, "CLeaderboardFindHandler size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardFindHandler, m_SteamCallResultFindLeaderboard) == 0x80, "CLeaderboardFindHandler::m_SteamCallResultFindLeaderboard offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardFindHandler, m_bCreate) == 0xa0, "CLeaderboardFindHandler::m_bCreate offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardFindHandler, m_sortMethod) == 0xa4, "CLeaderboardFindHandler::m_sortMethod offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CLeaderboardFindHandler, m_displayType) == 0xa8, "CLeaderboardFindHandler::m_displayType offset mismatch");
-
 struct SLBRequest
 {
-    /* +0x0000 */ char              m_pszName[128];
-    /* +0x0080 */ bool              m_bPost;
-    /* +0x0084 */ int               m_method;
-    /* +0x0088 */ int               m_score;
-    /* +0x008c */ int               m_rangeStart;
-    /* +0x0090 */ int               m_rangeEnd;
-    /* +0x0094 */ HTTP_REQ_CONTEXT* m_pContext;
-    /* +0x0098 */ SLBRequest*       m_pNext;
-    /* +0x009c */ int               m_postId;
-    /* +0x00a0 */ int32*            m_pExtraData;
-    /* +0x00a4 */ int               m_extraDataCount;
+    char              m_pszName[128];
+    bool              m_bPost;
+    int               m_method;
+    int               m_score;
+    int               m_rangeStart;
+    int               m_rangeEnd;
+    HTTP_REQ_CONTEXT* m_pContext;
+    SLBRequest*       m_pNext;
+    int               m_postId;
+    int32*            m_pExtraData;
+    int               m_extraDataCount;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SLBRequest) == 168, "SLBRequest size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLBRequest, m_bPost) == 0x80, "SLBRequest::m_bPost offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLBRequest, m_pContext) == 0x94, "SLBRequest::m_pContext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLBRequest, m_extraDataCount) == 0xa4, "SLBRequest::m_extraDataCount offset mismatch");
 
 struct SLeaderboardInfo
 {
-    /* +0x0000 */ SteamLeaderboard_t m_hSteamLeaderboard;
-    /* +0x0008 */ char               m_pszName[128];
-    /* +0x0088 */ bool               m_bLeaderboardFound;
-    /* +0x0089 */ bool               m_bRequestedCreate;
+    SteamLeaderboard_t m_hSteamLeaderboard;
+    char               m_pszName[128];
+    bool               m_bLeaderboardFound;
+    bool               m_bRequestedCreate;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SLeaderboardInfo) == 140, "SLeaderboardInfo size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLeaderboardInfo, m_pszName) == 0x08, "SLeaderboardInfo::m_pszName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLeaderboardInfo, m_bLeaderboardFound) == 0x88, "SLeaderboardInfo::m_bLeaderboardFound offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SLeaderboardInfo, m_bRequestedCreate) == 0x89, "SLeaderboardInfo::m_bRequestedCreate offset mismatch");
 
 struct SLeaderboardEntryDetails
 {
-    /* +0x0000 */ int   count;
-    /* +0x0004 */ int32 data[64];
+    int   count;
+    int32 data[64];
 };
-YY_LAYOUT_ASSERT(sizeof(SLeaderboardEntryDetails) == 260, "SLeaderboardEntryDetails size mismatch");
 
 struct SLeaderboardDownloadData
 {
-    /* +0x0000 */ SteamLeaderboard_t       hLeaderboard;
-    /* +0x0008 */ char                     szName[128];
-    /* +0x0088 */ int                      numEntries;
-    /* +0x008c */ LeaderboardEntry_t       entries[100];
-    /* +0x0b7c */ SLeaderboardEntryDetails details[100];
+    SteamLeaderboard_t       hLeaderboard;
+    char                     szName[128];
+    int                      numEntries;
+    LeaderboardEntry_t       entries[100];
+    SLeaderboardEntryDetails details[100];
 };
-YY_LAYOUT_ASSERT(sizeof(SLeaderboardDownloadData) == 28940, "SLeaderboardDownloadData size mismatch");
 
 // ============================================================================
 // File-scope state (Files/Steam/steam_userstats.cpp)

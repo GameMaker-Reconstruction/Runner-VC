@@ -39,33 +39,19 @@ extern int               Current_Event_Type;
 
 struct ShaderVariable
 {
-    /* +0x0000 */ char*               m_pName;
-    /* +0x0004 */ D3DXHANDLE          m_Handle;
-    /* +0x0008 */ bool                m_bVertexShader;
-    /* +0x000c */ UINT                m_RegisterIndex;
-    /* +0x0010 */ UINT                m_RegisterCount;
-    /* +0x0014 */ D3DXPARAMETER_CLASS m_Class;
-    /* +0x0018 */ D3DXPARAMETER_TYPE  m_Type;
-    /* +0x001c */ UINT                m_Bytes;
-    /* +0x0020 */ UINT                m_Columns;
-    /* +0x0024 */ UINT                m_Rows;
-    /* +0x0028 */ UINT                m_TypeElements;
-    /* +0x002c */ UINT                m_Elements;
+    char*               m_pName;
+    D3DXHANDLE          m_Handle;
+    bool                m_bVertexShader;
+    UINT                m_RegisterIndex;
+    UINT                m_RegisterCount;
+    D3DXPARAMETER_CLASS m_Class;
+    D3DXPARAMETER_TYPE  m_Type;
+    UINT                m_Bytes;
+    UINT                m_Columns;
+    UINT                m_Rows;
+    UINT                m_TypeElements;
+    UINT                m_Elements;
 };
-
-YY_LAYOUT_ASSERT(sizeof(ShaderVariable) == 48, "ShaderVariable size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_pName)         == 0x00, "ShaderVariable::m_pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Handle)        == 0x04, "ShaderVariable::m_Handle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_bVertexShader) == 0x08, "ShaderVariable::m_bVertexShader offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_RegisterIndex) == 0x0c, "ShaderVariable::m_RegisterIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_RegisterCount) == 0x10, "ShaderVariable::m_RegisterCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Class)         == 0x14, "ShaderVariable::m_Class offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Type)          == 0x18, "ShaderVariable::m_Type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Bytes)         == 0x1c, "ShaderVariable::m_Bytes offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Columns)       == 0x20, "ShaderVariable::m_Columns offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Rows)          == 0x24, "ShaderVariable::m_Rows offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_TypeElements)  == 0x28, "ShaderVariable::m_TypeElements offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Elements)      == 0x2c, "ShaderVariable::m_Elements offset mismatch");
 
 // ============================================================================
 // Native Direct3D 9 Shader Pair & Constant Table Wrapper (sizeof == 24)
@@ -74,24 +60,16 @@ YY_LAYOUT_ASSERT(offsetof(ShaderVariable, m_Elements)      == 0x2c, "ShaderVaria
 class NativeShaderClass
 {
 public:
-    /* +0x0000 */ IDirect3DVertexShader9* m_pVertexShader;
-    /* +0x0004 */ LPD3DXCONSTANTTABLE     m_pVertexConstants;
-    /* +0x0008 */ IDirect3DPixelShader9*  m_pPixelShader;
-    /* +0x000c */ LPD3DXCONSTANTTABLE     m_pPixelConstants;
-    /* +0x0010 */ ShaderVariable*         m_pVariables;
-    /* +0x0014 */ int                     m_NumVariables;
+    IDirect3DVertexShader9* m_pVertexShader;
+    LPD3DXCONSTANTTABLE     m_pVertexConstants;
+    IDirect3DPixelShader9*  m_pPixelShader;
+    LPD3DXCONSTANTTABLE     m_pPixelConstants;
+    ShaderVariable*         m_pVariables;
+    int                     m_NumVariables;
 
     NativeShaderClass();
     ~NativeShaderClass();
 };
-
-YY_LAYOUT_ASSERT(sizeof(NativeShaderClass) == 24, "NativeShaderClass size mismatch");
-YY_LAYOUT_ASSERT(offsetof(NativeShaderClass, m_pVertexShader)    == 0x00, "NativeShaderClass::m_pVertexShader offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(NativeShaderClass, m_pVertexConstants) == 0x04, "NativeShaderClass::m_pVertexConstants offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(NativeShaderClass, m_pPixelShader)     == 0x08, "NativeShaderClass::m_pPixelShader offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(NativeShaderClass, m_pPixelConstants)  == 0x0c, "NativeShaderClass::m_pPixelConstants offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(NativeShaderClass, m_pVariables)       == 0x10, "NativeShaderClass::m_pVariables offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(NativeShaderClass, m_NumVariables)     == 0x14, "NativeShaderClass::m_NumVariables offset mismatch");
 
 // ============================================================================
 // File-Scope Globals

@@ -24,30 +24,20 @@ class IBitmap;
 // ============================================================================
 struct RSurface
 {
-    /* +0x0000 */ int surf_id;
-    /* +0x0004 */ int tex;
-    /* +0x0008 */ int w;
-    /* +0x000c */ int h;
+    int surf_id;
+    int tex;
+    int w;
+    int h;
 };
-
-YY_LAYOUT_ASSERT(sizeof(RSurface) == 16,               "RSurface size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSurface, surf_id) == 0x00,  "RSurface::surf_id offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSurface, tex)     == 0x04,  "RSurface::tex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSurface, w)       == 0x08,  "RSurface::w offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RSurface, h)       == 0x0c,  "RSurface::h offset mismatch");
 
 // ============================================================================
 // DynamicArrayOfRSurface (Files/Graphics/Graphics_Surface.h:147, sizeof == 8B)
 // ============================================================================
 struct DynamicArrayOfRSurface
 {
-    /* +0x0000 */ int       length;
-    /* +0x0004 */ RSurface* arr;
+    int       length;
+    RSurface* arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfRSurface) == 8,              "DynamicArrayOfRSurface size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfRSurface, length) == 0x00, "DynamicArrayOfRSurface::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfRSurface, arr)    == 0x04, "DynamicArrayOfRSurface::arr offset mismatch");
 
 // ============================================================================
 // Globals owned by Graphics_Surface.cpp

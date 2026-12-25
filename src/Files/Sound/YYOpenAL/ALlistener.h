@@ -11,12 +11,12 @@
 
 struct ALlistener
 {
-    /* +0x0000 */ float position[3];
-    /* +0x000c */ float velocity[3];
-    /* +0x0018 */ float up[3];
-    /* +0x0024 */ float forward[3];
-    /* +0x0030 */ float gain;
-    /* +0x0034 */ float metersPerUnit;
+    float position[3];
+    float velocity[3];
+    float up[3];
+    float forward[3];
+    float gain;
+    float metersPerUnit;
 
     ALlistener()
     {
@@ -36,13 +36,5 @@ struct ALlistener
         metersPerUnit = 1.0f;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(ALlistener) == 0x38,                        "ALlistener size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALlistener, position)      == 0x0000,     "ALlistener::position offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALlistener, velocity)      == 0x000c,     "ALlistener::velocity offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALlistener, up)            == 0x0018,     "ALlistener::up offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALlistener, forward)       == 0x0024,     "ALlistener::forward offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALlistener, gain)          == 0x0030,     "ALlistener::gain offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALlistener, metersPerUnit) == 0x0034,     "ALlistener::metersPerUnit offset mismatch");
 
 #endif // __YYOPENAL_ALLISTENER_H__

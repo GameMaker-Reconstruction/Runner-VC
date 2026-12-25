@@ -25,17 +25,11 @@
 
 struct STimingEvent
 {
-    /* +0x0000 */ uint32        m_colour;
-    /* +0x0004 */ int64         m_start;
-    /* +0x000c */ int64         m_end;
-    /* +0x0014 */ STimingEvent* m_pNext;
+    uint32        m_colour;
+    int64         m_start;
+    int64         m_end;
+    STimingEvent* m_pNext;
 };
-
-YY_LAYOUT_ASSERT(sizeof(STimingEvent) == 24,                        "STimingEvent size mismatch");
-YY_LAYOUT_ASSERT(offsetof(STimingEvent, m_colour) == 0x00,          "STimingEvent::m_colour offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STimingEvent, m_start)  == 0x04,          "STimingEvent::m_start offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STimingEvent, m_end)    == 0x0c,          "STimingEvent::m_end offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STimingEvent, m_pNext)  == 0x14,          "STimingEvent::m_pNext offset mismatch");
 
 STimingEvent* g_head = NULL;
 

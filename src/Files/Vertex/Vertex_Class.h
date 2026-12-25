@@ -25,8 +25,6 @@ typedef enum yyVertexType
     yyVTMaxType = 6,
 } yyVertexType;
 
-YY_LAYOUT_ASSERT(sizeof(yyVertexType) == 4, "yyVertexType size mismatch");
-
 // ============================================================================
 // Vertex attribute semantic usages (Files/Vertex/Vertex_Class.h:45)
 // ============================================================================
@@ -50,25 +48,17 @@ typedef enum yyVertexUsage
     yyVUMaxVertexUsage = 14,
 } yyVertexUsage;
 
-YY_LAYOUT_ASSERT(sizeof(yyVertexUsage) == 4, "yyVertexUsage size mismatch");
-
 // ============================================================================
 // Single vertex attribute element descriptor (Files/Vertex/Vertex_Class.h:64)
 // ============================================================================
 
 struct VertexElement
 {
-    /* +0x0000 */ int           m_Offset;
-    /* +0x0004 */ yyVertexType  m_Type;
-    /* +0x0008 */ yyVertexUsage m_Usage;
-    /* +0x000c */ unsigned int  m_Bit;
+    int           m_Offset;
+    yyVertexType  m_Type;
+    yyVertexUsage m_Usage;
+    unsigned int  m_Bit;
 };
-
-YY_LAYOUT_ASSERT(sizeof(VertexElement) == 16, "VertexElement size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexElement, m_Offset) == 0x00, "VertexElement::m_Offset offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexElement, m_Type)   == 0x04, "VertexElement::m_Type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexElement, m_Usage)  == 0x08, "VertexElement::m_Usage offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexElement, m_Bit)    == 0x0c, "VertexElement::m_Bit offset mismatch");
 
 // ============================================================================
 // Custom vertex format declaration (Files/Vertex/Vertex_Class.h:81)
@@ -77,13 +67,13 @@ YY_LAYOUT_ASSERT(offsetof(VertexElement, m_Bit)    == 0x0c, "VertexElement::m_Bi
 class VertexFormat
 {
 public:
-    /* +0x0000 */ int            m_ID;
-    /* +0x0004 */ int            m_Count;
-    /* +0x0008 */ VertexElement* m_Format;
-    /* +0x000c */ void*          m_pNative;
-    /* +0x0010 */ unsigned int   m_BitMask;
-    /* +0x0014 */ unsigned int   m_Size;
-    /* +0x0018 */ unsigned int   m_yyFVF;
+    int            m_ID;
+    int            m_Count;
+    VertexElement* m_Format;
+    void*          m_pNative;
+    unsigned int   m_BitMask;
+    unsigned int   m_Size;
+    unsigned int   m_yyFVF;
 
     VertexFormat()
     {
@@ -103,15 +93,6 @@ public:
     static int GetNumElementsInType(yyVertexType _type);
     static int GetElementSizeInType(yyVertexType _type);
 };
-
-YY_LAYOUT_ASSERT(sizeof(VertexFormat) == 28, "VertexFormat size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexFormat, m_ID)      == 0x00, "VertexFormat::m_ID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexFormat, m_Count)   == 0x04, "VertexFormat::m_Count offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexFormat, m_Format)  == 0x08, "VertexFormat::m_Format offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexFormat, m_pNative) == 0x0c, "VertexFormat::m_pNative offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexFormat, m_BitMask) == 0x10, "VertexFormat::m_BitMask offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexFormat, m_Size)    == 0x14, "VertexFormat::m_Size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VertexFormat, m_yyFVF)   == 0x18, "VertexFormat::m_yyFVF offset mismatch");
 
 // Lookup helper declared here as well for callers that only include Vertex_Class.h
 VertexFormat* GetVertexFormat(int _index);

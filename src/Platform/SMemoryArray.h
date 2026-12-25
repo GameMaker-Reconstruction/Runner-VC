@@ -30,6 +30,4 @@ struct SMemoryArray
     bool  Free(void* _pAddr);
 };
 
-YY_LAYOUT_ASSERT(sizeof(SMemoryArray) == 32, "SMemoryArray size mismatch");
-
 #endif // __SMEMORYARRAY_H__

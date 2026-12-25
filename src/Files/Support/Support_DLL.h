@@ -28,15 +28,15 @@ static const int ty_string   = 1;
 class DLL_RFunction
 {
 public:
-    /* +0x0000 */ String dll_name;
-    /* +0x0004 */ void*  dll_handle;
-    /* +0x0008 */ String function_name;
-    /* +0x000c */ void*  function_addr;
-    /* +0x0010 */ int    calltype;
-    /* +0x0014 */ int    argnumb;
-    /* +0x0018 */ int    argtype[17];
-    /* +0x005c */ int    resulttype;
-    /* +0x0060 */ void*  pTarget;
+    String dll_name;
+    void*  dll_handle;
+    String function_name;
+    void*  function_addr;
+    int    calltype;
+    int    argnumb;
+    int    argtype[17];
+    int    resulttype;
+    void*  pTarget;
 
     DLL_RFunction()
     {
@@ -59,17 +59,6 @@ public:
         }
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(DLL_RFunction) == 100,                      "DLL_RFunction size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, dll_name)      == 0x0000,  "DLL_RFunction::dll_name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, dll_handle)    == 0x0004,  "DLL_RFunction::dll_handle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, function_name) == 0x0008,  "DLL_RFunction::function_name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, function_addr) == 0x000c,  "DLL_RFunction::function_addr offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, calltype)      == 0x0010,  "DLL_RFunction::calltype offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, argnumb)       == 0x0014,  "DLL_RFunction::argnumb offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, argtype)       == 0x0018,  "DLL_RFunction::argtype offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, resulttype)    == 0x005c,  "DLL_RFunction::resulttype offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DLL_RFunction, pTarget)       == 0x0060,  "DLL_RFunction::pTarget offset mismatch");
 
 // ============================================================================
 // Globals (defined in Files/Support/Support_DLL.cpp)

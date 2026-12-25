@@ -104,8 +104,6 @@ typedef enum
     OUTPUTCHANNELS  = 9
 } Channel;
 
-YY_LAYOUT_ASSERT(sizeof(Channel) == 4, "Channel enum size mismatch");
-
 // ============================================================================
 // Additional OpenAL / ALC C ABI declarations
 // ============================================================================

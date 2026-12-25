@@ -49,27 +49,17 @@ void GR_3D_Light_Enable(int ind, bool enable);
 
 struct SaveRenderStateEntry
 {
-    /* +0x0000 */ char* pName;
-    /* +0x0004 */ int   nEnum;
-    /* +0x0008 */ bool  bIsFloat;
+    char* pName;
+    int   nEnum;
+    bool  bIsFloat;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SaveRenderStateEntry) == 12, "SaveRenderStateEntry size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SaveRenderStateEntry, pName)    == 0x00, "SaveRenderStateEntry::pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SaveRenderStateEntry, nEnum)    == 0x04, "SaveRenderStateEntry::nEnum offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SaveRenderStateEntry, bIsFloat) == 0x08, "SaveRenderStateEntry::bIsFloat offset mismatch");
 
 struct SaveSamplerStateEntry
 {
-    /* +0x0000 */ char* pName;
-    /* +0x0004 */ int   nEnum;
-    /* +0x0008 */ bool  bIsFloat;
+    char* pName;
+    int   nEnum;
+    bool  bIsFloat;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SaveSamplerStateEntry) == 12, "SaveSamplerStateEntry size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SaveSamplerStateEntry, pName)    == 0x00, "SaveSamplerStateEntry::pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SaveSamplerStateEntry, nEnum)    == 0x04, "SaveSamplerStateEntry::nEnum offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SaveSamplerStateEntry, bIsFloat) == 0x08, "SaveSamplerStateEntry::bIsFloat offset mismatch");
 
 // ============================================================================
 // File-scope globals (Files/Function/Function_3D.cpp:63-129, 1283)

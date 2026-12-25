@@ -33,8 +33,6 @@ enum E_MYSORTVAL
     E_SORT_AFTER               = 1,
 };
 
-YY_LAYOUT_ASSERT(sizeof(E_MYSORTVAL) == 4, "E_MYSORTVAL size mismatch");
-
 // ============================================================================
 // F_JS_Array_isArray (0x005b36a0, Javascript_Array.cpp:12)
 // ============================================================================

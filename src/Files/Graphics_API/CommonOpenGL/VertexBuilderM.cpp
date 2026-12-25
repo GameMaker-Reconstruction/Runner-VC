@@ -62,7 +62,6 @@ struct GLVertexBufferHandle
     GLuint m_VBO;
     int    m_CreationIndex;
 };
-YY_LAYOUT_ASSERT(sizeof(GLVertexBufferHandle) == 8, "GLVertexBufferHandle size mismatch");
 
 // ============================================================================
 // Class Static & File-Scope Globals

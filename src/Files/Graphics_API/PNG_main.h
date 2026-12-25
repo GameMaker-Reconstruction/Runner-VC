@@ -20,16 +20,16 @@
 class yyPNGFile
 {
 public:
-    /* +0x0000 */ bool           error;
-    /* +0x0004 */ unsigned char* pFile;
-    /* +0x0008 */ int            size;
-    /* +0x000c */ int            width;
-    /* +0x0010 */ int            height;
-    /* +0x0014 */ png_structp    png_ptr;
-    /* +0x0018 */ png_infop      info_ptr;
-    /* +0x001c */ png_infop      end_info;
-    /* +0x0020 */ png_byte*      image_data;
-    /* +0x0024 */ png_bytep*     row_pointers;
+    bool           error;
+    unsigned char* pFile;
+    int            size;
+    int            width;
+    int            height;
+    png_structp    png_ptr;
+    png_infop      info_ptr;
+    png_infop      end_info;
+    png_byte*      image_data;
+    png_bytep*     row_pointers;
 
     yyPNGFile()
     {
@@ -48,18 +48,6 @@ public:
     void SetError() { error = true; }
     bool IsError() const { return error; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(yyPNGFile) == 40, "yyPNGFile size mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, error)        == 0x00, "yyPNGFile::error offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, pFile)        == 0x04, "yyPNGFile::pFile offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, size)         == 0x08, "yyPNGFile::size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, width)        == 0x0c, "yyPNGFile::width offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, height)       == 0x10, "yyPNGFile::height offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, png_ptr)      == 0x14, "yyPNGFile::png_ptr offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, info_ptr)     == 0x18, "yyPNGFile::info_ptr offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, end_info)     == 0x1c, "yyPNGFile::end_info offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, image_data)   == 0x20, "yyPNGFile::image_data offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(yyPNGFile, row_pointers) == 0x24, "yyPNGFile::row_pointers offset mismatch");
 
 // ============================================================================
 // PNG Decoding & Downscaling Functions

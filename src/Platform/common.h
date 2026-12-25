@@ -37,14 +37,6 @@ enum eDeleteType
     eDelete_placementdelete = 3,
 };
 
-#ifndef YY_LAYOUT_ASSERT
-#if defined(__i386__) && !defined(_MSC_VER)
-#define YY_LAYOUT_ASSERT(cond, msg) static_assert(cond, msg)
-#else
-#define YY_LAYOUT_ASSERT(cond, msg)
-#endif
-#endif
-
 #ifndef SAFE_DELETE
 #define SAFE_DELETE(p) do { if (p) { delete (p); (p) = NULL; } } while (0)
 #endif

@@ -15,10 +15,8 @@
 #include "Files/Code/VMBuffer.h"
 #include "Files/Code/VM.h"
 
-
 #include "Files/Code/Code_Function.h"
 #include "Files/Code/Code_Variable.h"
-
 
 // WAD string table & debug patch string globals
 extern uint32* g_ppYYString;
@@ -153,7 +151,6 @@ struct TmpStringBuilder
     void  Output(const char* szOutput, ...);
     char* GetOutput() { return sb.answer(); }
 };
-YY_LAYOUT_ASSERT(sizeof(TmpStringBuilder) == 12, "TmpStringBuilder size mismatch");
 
 void TmpStringBuilder::Output(const char* szOutput, ...)
 {

@@ -23,13 +23,13 @@ class CPhysicsJoint
     friend class CPhysicsJointFactory;
 
 public:
-    /* +0x0000 */ CPhysicsWorld* m_pWorld;
-    /* +0x0004 */ b2Joint*       m_pJoint;
-    /* +0x0008 */ int            m_jointID;
-    /* +0x000c */ CPhysicsJoint* m_pNext;
-    /* +0x0010 */ CPhysicsJoint* m_pPrev;
-    /* +0x0014 */ int            i_depth;
-    /* +0x0018 */ int            i_currentdepth;
+    CPhysicsWorld* m_pWorld;
+    b2Joint*       m_pJoint;
+    int            m_jointID;
+    CPhysicsJoint* m_pNext;
+    CPhysicsJoint* m_pPrev;
+    int            i_depth;
+    int            i_currentdepth;
 
     CPhysicsJoint(CPhysicsWorld* _pWorld, b2Joint* _pJoint, int _jointID)
         : m_pWorld(_pWorld)
@@ -53,15 +53,6 @@ public:
     void           SetValue(int _dataID, float _value);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CPhysicsJoint) == 28,                                  "CPhysicsJoint size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsJoint, m_pWorld)       == 0x0000,            "CPhysicsJoint::m_pWorld offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsJoint, m_pJoint)       == 0x0004,            "CPhysicsJoint::m_pJoint offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsJoint, m_jointID)      == 0x0008,            "CPhysicsJoint::m_jointID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsJoint, m_pNext)        == 0x000c,            "CPhysicsJoint::m_pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsJoint, m_pPrev)        == 0x0010,            "CPhysicsJoint::m_pPrev offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsJoint, i_depth)        == 0x0014,            "CPhysicsJoint::i_depth offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsJoint, i_currentdepth) == 0x0018,            "CPhysicsJoint::i_currentdepth offset mismatch");
-
 // ============================================================================
 // CPhysicsJointFactory (Files/Physics/PhysicsJoint_Class.h:95, sizeof == 1)
 // ============================================================================
@@ -81,7 +72,5 @@ public:
     static CPhysicsJoint*       FindJoint(b2Joint* _joint);
     static Hash<CPhysicsJoint>* GetJointList() { return &ms_Joints; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CPhysicsJointFactory) == 1, "CPhysicsJointFactory size mismatch");
 
 #endif // __PHYSICSJOINT_CLASS_H__

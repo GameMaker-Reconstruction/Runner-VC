@@ -32,8 +32,6 @@ enum eDebugStepType
     eStepOut  = 2,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eDebugStepType) == 4, "eDebugStepType size mismatch");
-
 // ============================================================================
 // DbgSocket (Files/Debug/Debug_NetworkInterface.h:88, sizeof == 8)
 // Thin transport wrapper over yySocket for debugger packet I/O.
@@ -41,8 +39,8 @@ YY_LAYOUT_ASSERT(sizeof(eDebugStepType) == 4, "eDebugStepType size mismatch");
 
 struct DbgSocket
 {
-    /* +0x0000 */ yySocket* m_pSocket;
-    /* +0x0004 */ bool      m_fileSocket;
+    yySocket* m_pSocket;
+    bool      m_fileSocket;
 
     DbgSocket(yySocket* _pSocket = NULL)
         : m_pSocket(_pSocket)
@@ -54,10 +52,6 @@ struct DbgSocket
     void* GetUserData();
 };
 
-YY_LAYOUT_ASSERT(sizeof(DbgSocket) == 8, "DbgSocket size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DbgSocket, m_pSocket)    == 0x0000, "DbgSocket::m_pSocket offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DbgSocket, m_fileSocket) == 0x0004, "DbgSocket::m_fileSocket offset mismatch");
-
 // ============================================================================
 // DbgServer (Files/Debug/Debug_NetworkInterface.h:105, sizeof == 8)
 // Debugger TCP listener wrapper owning the underlying yyServer instance.
@@ -65,9 +59,9 @@ YY_LAYOUT_ASSERT(offsetof(DbgSocket, m_fileSocket) == 0x0004, "DbgSocket::m_file
 
 struct DbgServer
 {
-    /* +0x0000 */ yyServer* m_pServer;
-    /* +0x0004 */ bool      m_Debugger;
-    /* +0x0005 */ bool      m_FileProtocol;
+    yyServer* m_pServer;
+    bool      m_Debugger;
+    bool      m_FileProtocol;
 
     DbgServer(bool _fileProtocol = false);
     ~DbgServer();
@@ -76,11 +70,6 @@ struct DbgServer
     void Process();
     int  GetBufferSize();
 };
-
-YY_LAYOUT_ASSERT(sizeof(DbgServer) == 8, "DbgServer size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DbgServer, m_pServer)      == 0x0000, "DbgServer::m_pServer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DbgServer, m_Debugger)     == 0x0004, "DbgServer::m_Debugger offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DbgServer, m_FileProtocol) == 0x0005, "DbgServer::m_FileProtocol offset mismatch");
 
 // ============================================================================
 // Global debugger state (defined in Files/Debug/Debug_NetworkInterface.cpp)

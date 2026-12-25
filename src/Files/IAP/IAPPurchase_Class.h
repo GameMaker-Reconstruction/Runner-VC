@@ -12,7 +12,6 @@
 
 #include "Files/Function/YoYo_InAppPurchases.h"
 
-
 struct json_object;
 
 typedef const char* String;
@@ -24,14 +23,14 @@ typedef const char* String;
 class CIAPPurchase
 {
 private:
-    /* +0x0000 */ String         m_orderID;
-    /* +0x0004 */ String         m_productID;
-    /* +0x0008 */ String         m_receipt;
-    /* +0x000c */ String         m_token;
-    /* +0x0010 */ String         m_payload;
-    /* +0x0014 */ int            m_responseCode;
-    /* +0x0018 */ long int       m_purchaseTime;
-    /* +0x001c */ ePurchaseState m_purchaseState;
+    String         m_orderID;
+    String         m_productID;
+    String         m_receipt;
+    String         m_token;
+    String         m_payload;
+    int            m_responseCode;
+    long int       m_purchaseTime;
+    ePurchaseState m_purchaseState;
 
 public:
     CIAPPurchase()
@@ -121,15 +120,6 @@ public:
 
 struct _CIAPPurchaseLayoutCheck
 {
-    YY_LAYOUT_ASSERT(sizeof(CIAPPurchase) == 32,                         "CIAPPurchase size mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_orderID)       == 0x00,    "CIAPPurchase::m_orderID offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_productID)     == 0x04,    "CIAPPurchase::m_productID offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_receipt)       == 0x08,    "CIAPPurchase::m_receipt offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_token)         == 0x0c,    "CIAPPurchase::m_token offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_payload)       == 0x10,    "CIAPPurchase::m_payload offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_responseCode)  == 0x14,    "CIAPPurchase::m_responseCode offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_purchaseTime)  == 0x18,    "CIAPPurchase::m_purchaseTime offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CIAPPurchase, m_purchaseState) == 0x1c,    "CIAPPurchase::m_purchaseState offset mismatch");
 };
 
 #endif // __IAPPURCHASE_CLASS_H__

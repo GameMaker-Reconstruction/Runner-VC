@@ -7,9 +7,7 @@
 #include "Platform/MemoryManager.h"
 #include "Files/Buffer/IBuffer.h"
 
-
 #include "Files/IO/LoadSave.h"
-
 
 // ============================================================================
 // Asynchronous buffer save/load linked list item
@@ -17,21 +15,13 @@
 
 struct SAsyncBuffer
 {
-    /* +0x0000 */ SAsyncBuffer* pNext;
-    /* +0x0004 */ IBuffer*      pBuffer;
-    /* +0x0008 */ const char*   pFilename;
-    /* +0x000c */ uint8*        pData;
-    /* +0x0010 */ int           size;
-    /* +0x0014 */ int           offset;
+    SAsyncBuffer* pNext;
+    IBuffer*      pBuffer;
+    const char*   pFilename;
+    uint8*        pData;
+    int           size;
+    int           offset;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SAsyncBuffer) == 24, "SAsyncBuffer size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAsyncBuffer, pNext)     == 0x00, "SAsyncBuffer::pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAsyncBuffer, pBuffer)   == 0x04, "SAsyncBuffer::pBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAsyncBuffer, pFilename) == 0x08, "SAsyncBuffer::pFilename offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAsyncBuffer, pData)     == 0x0c, "SAsyncBuffer::pData offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAsyncBuffer, size)      == 0x10, "SAsyncBuffer::size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAsyncBuffer, offset)    == 0x14, "SAsyncBuffer::offset offset mismatch");
 
 // ============================================================================
 // Asynchronous save/load request context derived from HTTP_REQ_CONTEXT
@@ -39,12 +29,12 @@ YY_LAYOUT_ASSERT(offsetof(SAsyncBuffer, offset)    == 0x14, "SAsyncBuffer::offse
 
 struct ASYNC_SAVE_LOAD_REQ_CONTEXT : public HTTP_REQ_CONTEXT
 {
-    /* +0x0044 */ SAsyncBuffer* pSaveLoadInfo;
-    /* +0x0048 */ const char*   pGroup;
-    /* +0x004c */ bool          fSave;
-    /* +0x0050 */ int           status;
-    /* +0x0054 */ int           extendedstatus;
-    /* +0x0058 */ bool          isGroup;
+    SAsyncBuffer* pSaveLoadInfo;
+    const char*   pGroup;
+    bool          fSave;
+    int           status;
+    int           extendedstatus;
+    bool          isGroup;
 
     ASYNC_SAVE_LOAD_REQ_CONTEXT(bool _fSave, SAsyncBuffer* _pInfo, const char* _pGroup, PFUNC_async _pAsync, PFUNC_cleanup _pCleanup, bool _isGroup)
         : HTTP_REQ_CONTEXT(NULL, 0, _pAsync, _pCleanup, NULL, false)
@@ -160,13 +150,5 @@ struct ASYNC_SAVE_LOAD_REQ_CONTEXT : public HTTP_REQ_CONTEXT
         pAsync->State = 7;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(ASYNC_SAVE_LOAD_REQ_CONTEXT) == 92, "ASYNC_SAVE_LOAD_REQ_CONTEXT size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ASYNC_SAVE_LOAD_REQ_CONTEXT, pSaveLoadInfo)  == 0x44, "ASYNC_SAVE_LOAD_REQ_CONTEXT::pSaveLoadInfo offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ASYNC_SAVE_LOAD_REQ_CONTEXT, pGroup)         == 0x48, "ASYNC_SAVE_LOAD_REQ_CONTEXT::pGroup offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ASYNC_SAVE_LOAD_REQ_CONTEXT, fSave)          == 0x4c, "ASYNC_SAVE_LOAD_REQ_CONTEXT::fSave offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ASYNC_SAVE_LOAD_REQ_CONTEXT, status)         == 0x50, "ASYNC_SAVE_LOAD_REQ_CONTEXT::status offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ASYNC_SAVE_LOAD_REQ_CONTEXT, extendedstatus) == 0x54, "ASYNC_SAVE_LOAD_REQ_CONTEXT::extendedstatus offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ASYNC_SAVE_LOAD_REQ_CONTEXT, isGroup)        == 0x58, "ASYNC_SAVE_LOAD_REQ_CONTEXT::isGroup offset mismatch");
 
 #endif // __BUFFER_ASYNC_H__

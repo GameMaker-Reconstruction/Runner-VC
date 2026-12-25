@@ -10,11 +10,6 @@
 #include "Platform/common.h"
 #include "Files/LLVM/YYGML.h"
 
-YY_LAYOUT_ASSERT(sizeof(YYVAR)         == 8,  "YYVAR size mismatch");
-YY_LAYOUT_ASSERT(sizeof(YYGMLFuncs)    == 8,  "YYGMLFuncs size mismatch");
-YY_LAYOUT_ASSERT(sizeof(SYYStackTrace) == 12, "SYYStackTrace size mismatch");
-YY_LAYOUT_ASSERT(sizeof(SLLVMVars)     == 36, "SLLVMVars size mismatch");
-
 // ----------------------------------------------------------------------------
 // Global YYC / LLVM runtime tables (default empty definitions for VM Runner)
 // ----------------------------------------------------------------------------

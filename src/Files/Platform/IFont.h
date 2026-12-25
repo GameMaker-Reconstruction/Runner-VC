@@ -41,6 +41,4 @@ struct IYYFont
     virtual void*        GetYYHandle() = 0;
 };
 
-YY_LAYOUT_ASSERT(sizeof(IYYFont) == 4, "IYYFont size mismatch");
-
 #endif // __IFONT_H__

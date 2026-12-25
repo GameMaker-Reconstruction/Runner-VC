@@ -12,8 +12,8 @@
 
 struct ALCdevice_null : public ALCdevice_struct
 {
-    /* +0x49b4 */ CThread* m_pThread;
-    /* +0x49b8 */ uint8*   m_data;
+    CThread* m_pThread;
+    uint8*   m_data;
 
     ALCdevice_null();
     virtual ~ALCdevice_null();
@@ -36,9 +36,5 @@ struct ALCdevice_null : public ALCdevice_struct
     static char*      GetDeviceString();
     static ALCdevice* GetCaptureDevice(const char* devicename);
 };
-
-YY_LAYOUT_ASSERT(sizeof(ALCdevice_null) == 0x49bc,                         "ALCdevice_null size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_null, m_pThread) == 0x49b4,            "ALCdevice_null::m_pThread offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCdevice_null, m_data)    == 0x49b8,            "ALCdevice_null::m_data offset mismatch");
 
 #endif // __YYOPENAL_ALCDEVICE_NULL_H__

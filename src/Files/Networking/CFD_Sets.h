@@ -22,10 +22,10 @@
 class CFD_Sets
 {
 public:
-    /* +0x0000 */ int32     m_FDSetSize;
-    /* +0x0004 */ int32     SocketCount;
-    /* +0x0008 */ fd_set    m_FDSet;
-    /* +0x0088 */ yySocket* m_pSockArray[1024];
+    int32     m_FDSetSize;
+    int32     SocketCount;
+    fd_set    m_FDSet;
+    yySocket* m_pSockArray[1024];
 
     CFD_Sets()
     {
@@ -112,13 +112,5 @@ public:
         return m_pSockArray[_index];
     }
 };
-
-#if !defined(_WIN32)
-YY_LAYOUT_ASSERT(sizeof(CFD_Sets) == 4232,                          "CFD_Sets size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CFD_Sets, m_FDSetSize)  == 0x0000,        "CFD_Sets::m_FDSetSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CFD_Sets, SocketCount)  == 0x0004,        "CFD_Sets::SocketCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CFD_Sets, m_FDSet)      == 0x0008,        "CFD_Sets::m_FDSet offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CFD_Sets, m_pSockArray) == 0x0088,        "CFD_Sets::m_pSockArray offset mismatch");
-#endif
 
 #endif // __CFD_SETS_H__

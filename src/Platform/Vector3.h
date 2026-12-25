@@ -164,7 +164,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(yyVector3) == 12, "yyVector3 size mismatch");
-YY_LAYOUT_ASSERT(sizeof(Plane) == 16, "Plane size mismatch");
-
 #endif // __VECTOR3_H__

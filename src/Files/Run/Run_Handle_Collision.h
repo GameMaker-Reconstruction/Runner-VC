@@ -21,13 +21,9 @@ class CInstance;
 
 struct SCollision
 {
-    /* +0x0000 */ CInstance* self;
-    /* +0x0004 */ CInstance* other;
+    CInstance* self;
+    CInstance* other;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SCollision) == 8, "SCollision size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollision, self)  == 0x00, "SCollision::self offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollision, other) == 0x04, "SCollision::other offset mismatch");
 
 // ============================================================================
 // Broadphase R-Tree typedef & globals

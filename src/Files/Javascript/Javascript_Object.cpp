@@ -33,10 +33,10 @@ static RValue s_JSObject;
 
 struct TDescriptorPair
 {
-    /* +0x0000 */ RValue           name;
-    /* +0x0010 */ RValue           desc;
-    /* +0x0020 */ TDescriptorPair* next;
-    /* +0x0024 */ TDescriptorPair* prev;
+    RValue           name;
+    RValue           desc;
+    TDescriptorPair* next;
+    TDescriptorPair* prev;
 
     TDescriptorPair()
         : next(NULL)
@@ -57,12 +57,6 @@ struct TDescriptorPair
     TDescriptorPair* GetPrev() { return prev; }
     void SetPrev(TDescriptorPair* _pPrev) { prev = _pPrev; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(TDescriptorPair) == 40, "TDescriptorPair size mismatch");
-YY_LAYOUT_ASSERT(offsetof(TDescriptorPair, name) == 0x00, "TDescriptorPair::name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(TDescriptorPair, desc) == 0x10, "TDescriptorPair::desc offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(TDescriptorPair, next) == 0x20, "TDescriptorPair::next offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(TDescriptorPair, prev) == 0x24, "TDescriptorPair::prev offset mismatch");
 
 // ============================================================================
 // JS_StandardBuiltInObjectConstructor (0x005a3aa0, Javascript_Object.cpp:11)

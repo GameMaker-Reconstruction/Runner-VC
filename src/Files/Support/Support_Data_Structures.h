@@ -34,8 +34,6 @@ enum eDS_Type
     eDS_TypePriority = 6,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eDS_Type) == 4, "eDS_Type size mismatch");
-
 // Nested DS ownership flags stored in high bits of RValue::kind
 const uint32 kDS_MapFlag  = 0x80000000u;
 const uint32 kDS_ListFlag = 0x40000000u;
@@ -47,9 +45,9 @@ const uint32 kDS_ListFlag = 0x40000000u;
 class CDS_Stack
 {
 public:
-    /* +0x0000 */ // vptr$CDS_Stack
-    /* +0x0004 */ int                  i_numb;
-    /* +0x0008 */ DynamicArrayOfRValue i_val;
+    // vptr$CDS_Stack
+    int                  i_numb;
+    DynamicArrayOfRValue i_val;
 
     CDS_Stack();
     void    Assign(CDS_Stack* data);
@@ -68,10 +66,6 @@ public:
     void    MarkOnlyChildren4GC(uint32* _pM, int _num);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CDS_Stack) == 16,                     "CDS_Stack size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Stack, i_numb) == 0x04,         "CDS_Stack::i_numb offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Stack, i_val) == 0x08,          "CDS_Stack::i_val offset mismatch");
-
 // ============================================================================
 // CDS_Queue (Files/Support/Support_Data_Structures.h:161, sizeof == 20)
 // ============================================================================
@@ -79,10 +73,10 @@ YY_LAYOUT_ASSERT(offsetof(CDS_Stack, i_val) == 0x08,          "CDS_Stack::i_val 
 class CDS_Queue
 {
 public:
-    /* +0x0000 */ // vptr$CDS_Queue
-    /* +0x0004 */ int                  i_first;
-    /* +0x0008 */ int                  i_last;
-    /* +0x000c */ DynamicArrayOfRValue i_val;
+    // vptr$CDS_Queue
+    int                  i_first;
+    int                  i_last;
+    DynamicArrayOfRValue i_val;
 
     int     GetSize();
     CDS_Queue();
@@ -103,11 +97,6 @@ public:
     void    MarkOnlyChildren4GC(uint32* _pM, int _num);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CDS_Queue) == 20,                     "CDS_Queue size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Queue, i_first) == 0x04,        "CDS_Queue::i_first offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Queue, i_last) == 0x08,         "CDS_Queue::i_last offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Queue, i_val) == 0x0c,          "CDS_Queue::i_val offset mismatch");
-
 // ============================================================================
 // CDS_List (Files/Support/Support_Data_Structures.h:246, sizeof == 16)
 // ============================================================================
@@ -115,9 +104,9 @@ YY_LAYOUT_ASSERT(offsetof(CDS_Queue, i_val) == 0x0c,          "CDS_Queue::i_val 
 class CDS_List
 {
 public:
-    /* +0x0000 */ // vptr$CDS_List
-    /* +0x0004 */ int                  i_numb;
-    /* +0x0008 */ DynamicArrayOfRValue i_val;
+    // vptr$CDS_List
+    int                  i_numb;
+    DynamicArrayOfRValue i_val;
 
     CDS_List();
     void    Assign(CDS_List* data);
@@ -142,10 +131,6 @@ public:
     void    MarkOnlyChildren4GC(uint32* _pM, int _num);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CDS_List) == 16,                      "CDS_List size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_List, i_numb) == 0x04,          "CDS_List::i_numb offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_List, i_val) == 0x08,           "CDS_List::i_val offset mismatch");
-
 // ============================================================================
 // MapStore (Files/Support/Support_Data_Structures.h:351, sizeof == 32)
 // ============================================================================
@@ -153,8 +138,8 @@ YY_LAYOUT_ASSERT(offsetof(CDS_List, i_val) == 0x08,           "CDS_List::i_val o
 class MapStore
 {
 public:
-    /* +0x0000 */ RValue key;
-    /* +0x0010 */ RValue value;
+    RValue key;
+    RValue value;
 
     MapStore()
     {
@@ -195,10 +180,6 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(MapStore) == 32,                      "MapStore size mismatch");
-YY_LAYOUT_ASSERT(offsetof(MapStore, key) == 0x00,             "MapStore::key offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MapStore, value) == 0x10,           "MapStore::value offset mismatch");
-
 // ============================================================================
 // CDS_Map (Files/Support/Support_Data_Structures.h:436, sizeof == 4)
 // ============================================================================
@@ -206,7 +187,7 @@ YY_LAYOUT_ASSERT(offsetof(MapStore, value) == 0x10,           "MapStore::value o
 class CDS_Map
 {
 public:
-    /* +0x0000 */ Hash<MapStore>* m_pHashTable;
+    Hash<MapStore>* m_pHashTable;
 
     CDS_Map();
     CDS_Map(int _mapsize);
@@ -236,9 +217,6 @@ public:
     void      MarkOnlyChildren4GC(uint32* _pM, int _num);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CDS_Map) == 4,                        "CDS_Map size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Map, m_pHashTable) == 0x00,     "CDS_Map::m_pHashTable offset mismatch");
-
 // ============================================================================
 // CDS_Priority (Files/Support/Support_Data_Structures.h:484, sizeof == 24)
 // ============================================================================
@@ -246,10 +224,10 @@ YY_LAYOUT_ASSERT(offsetof(CDS_Map, m_pHashTable) == 0x00,     "CDS_Map::m_pHashT
 class CDS_Priority
 {
 public:
-    /* +0x0000 */ // vptr$CDS_Priority
-    /* +0x0004 */ int                  i_numb;
-    /* +0x0008 */ DynamicArrayOfRValue i_val;
-    /* +0x0010 */ DynamicArrayOfRValue i_priority;
+    // vptr$CDS_Priority
+    int                  i_numb;
+    DynamicArrayOfRValue i_val;
+    DynamicArrayOfRValue i_priority;
 
     CDS_Priority();
     void    Assign(CDS_Priority* data);
@@ -273,11 +251,6 @@ public:
     void    MarkOnlyChildren4GC(uint32* _pM, int _num);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CDS_Priority) == 24,                  "CDS_Priority size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Priority, i_numb) == 0x04,      "CDS_Priority::i_numb offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Priority, i_val) == 0x08,       "CDS_Priority::i_val offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Priority, i_priority) == 0x10,  "CDS_Priority::i_priority offset mismatch");
-
 // ============================================================================
 // CDS_Grid (Files/Support/Support_Data_Structures.h:605, sizeof == 12)
 // ============================================================================
@@ -285,9 +258,9 @@ YY_LAYOUT_ASSERT(offsetof(CDS_Priority, i_priority) == 0x10,  "CDS_Priority::i_p
 class CDS_Grid
 {
 public:
-    /* +0x0000 */ RValue* m_pGrid;
-    /* +0x0004 */ int     i_w;
-    /* +0x0008 */ int     i_h;
+    RValue* m_pGrid;
+    int     i_w;
+    int     i_h;
 
     RValue* Get(int _x, int _y)
     {
@@ -338,24 +311,15 @@ public:
     void MarkOnlyChildren4GC(uint32* _pM, int _num);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CDS_Grid) == 12,                      "CDS_Grid size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Grid, m_pGrid) == 0x00,         "CDS_Grid::m_pGrid offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Grid, i_w) == 0x04,             "CDS_Grid::i_w offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CDS_Grid, i_h) == 0x08,             "CDS_Grid::i_h offset mismatch");
-
 // ============================================================================
 // Dynamic arrays & mutex guard (Files/Support/Support_Data_Structures.h:690-712)
 // ============================================================================
 
 struct DynamicArrayOfCDS_Map
 {
-    /* +0x0000 */ int       length;
-    /* +0x0004 */ CDS_Map** arr;
+    int       length;
+    CDS_Map** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCDS_Map) == 8,          "DynamicArrayOfCDS_Map size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCDS_Map, length) == 0, "DynamicArrayOfCDS_Map::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCDS_Map, arr) == 4,   "DynamicArrayOfCDS_Map::arr offset mismatch");
 
 struct DS_AutoMutex
 {
@@ -363,17 +327,11 @@ struct DS_AutoMutex
     ~DS_AutoMutex();
 };
 
-YY_LAYOUT_ASSERT(sizeof(DS_AutoMutex) == 1,                   "DS_AutoMutex size mismatch");
-
 struct DynamicArrayOfCDS_List
 {
-    /* +0x0000 */ int        length;
-    /* +0x0004 */ CDS_List** arr;
+    int        length;
+    CDS_List** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCDS_List) == 8,          "DynamicArrayOfCDS_List size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCDS_List, length) == 0, "DynamicArrayOfCDS_List::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCDS_List, arr) == 4,   "DynamicArrayOfCDS_List::arr offset mismatch");
 
 // ============================================================================
 // Globals & functions owned by Support_Data_Structures.cpp

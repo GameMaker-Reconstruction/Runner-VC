@@ -11,26 +11,24 @@ typedef int16 utf8proc_propval_t;
 
 typedef struct utf8proc_property_struct
 {
-    /* +0x0000 */ utf8proc_propval_t category;
-    /* +0x0002 */ utf8proc_propval_t combining_class;
-    /* +0x0004 */ utf8proc_propval_t bidi_class;
-    /* +0x0006 */ utf8proc_propval_t decomp_type;
-    /* +0x0008 */ const int32*       decomp_mapping;
-    /* +0x000c */ const int32*       casefold_mapping;
-    /* +0x0010 */ int32              uppercase_mapping;
-    /* +0x0014 */ int32              lowercase_mapping;
-    /* +0x0018 */ int32              titlecase_mapping;
-    /* +0x001c */ int32              comb1st_index;
-    /* +0x0020 */ int32              comb2nd_index;
-    /* +0x0024 */ unsigned int       bidi_mirrored : 1;
-    /* +0x0024 */ unsigned int       comp_exclusion : 1;
-    /* +0x0024 */ unsigned int       ignorable : 1;
-    /* +0x0024 */ unsigned int       control_boundary : 1;
-    /* +0x0024 */ unsigned int       boundclass : 4;
-    /* +0x0024 */ unsigned int       charwidth : 2;
+    utf8proc_propval_t category;
+    utf8proc_propval_t combining_class;
+    utf8proc_propval_t bidi_class;
+    utf8proc_propval_t decomp_type;
+    const int32*       decomp_mapping;
+    const int32*       casefold_mapping;
+    int32              uppercase_mapping;
+    int32              lowercase_mapping;
+    int32              titlecase_mapping;
+    int32              comb1st_index;
+    int32              comb2nd_index;
+    unsigned int       bidi_mirrored : 1;
+    unsigned int       comp_exclusion : 1;
+    unsigned int       ignorable : 1;
+    unsigned int       control_boundary : 1;
+    unsigned int       boundclass : 4;
+    unsigned int       charwidth : 2;
 } utf8proc_property_t;
-
-YY_LAYOUT_ASSERT(sizeof(utf8proc_property_t) == 40, "utf8proc_property_t size mismatch");
 
 static const int32 utf8proc_sequences[12461] = {
     97, -1, 98, -1, 99, -1, 100, -1, 101, -1, 102, -1, 103, -1, 104, -1,

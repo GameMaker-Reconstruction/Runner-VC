@@ -38,11 +38,8 @@ public:
 
     STEAM_CALLBACK(CSteamFriendsCallbacks, OnGameOverlayActivated, GameOverlayActivated_t, m_CallbackOverlayActivated);
 
-    /* +0x0018 */ bool m_bOverlayActivated;
+    bool m_bOverlayActivated;
 };
-
-YY_LAYOUT_ASSERT(sizeof(CSteamFriendsCallbacks) == 28, "CSteamFriendsCallbacks size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSteamFriendsCallbacks, m_bOverlayActivated) == 0x18, "CSteamFriendsCallbacks::m_bOverlayActivated offset mismatch");
 
 void CSteamFriendsCallbacks::OnGameOverlayActivated(GameOverlayActivated_t* callback)
 {

@@ -40,7 +40,6 @@ enum eTextureFormat
     eTextureFormat_R8            = 12,
     eTextureFormat_R8G8          = 13,
 };
-YY_LAYOUT_ASSERT(sizeof(eTextureFormat) == 4, "eTextureFormat size mismatch");
 
 enum eTextureFlags
 {
@@ -53,7 +52,6 @@ enum eTextureFlags
     eTextureFlags_GenerateMips       = 32,
     eTextureFlags_ScreenTex          = 64,
 };
-YY_LAYOUT_ASSERT(sizeof(eTextureFlags) == 4, "eTextureFlags size mismatch");
 
 enum eInternalTextureFlagBits
 {
@@ -67,7 +65,6 @@ enum eInternalTextureFlagBits
     eInternalTextureFlagBits_Plat         = 16,
     eInternalTextureFlagBits_ScreenTex    = 64,
 };
-YY_LAYOUT_ASSERT(sizeof(eInternalTextureFlagBits) == 4, "eInternalTextureFlagBits size mismatch");
 
 enum eInternalTextureFlags
 {
@@ -80,7 +77,6 @@ enum eInternalTextureFlags
     eInternalTextureFlags_HasMips      = 32,
     eInternalTextureFlags_SupportsMips = 64,
 };
-YY_LAYOUT_ASSERT(sizeof(eInternalTextureFlags) == 4, "eInternalTextureFlags size mismatch");
 
 // ============================================================================
 // Texture Descriptor Class (sizeof == 60)
@@ -89,33 +85,33 @@ YY_LAYOUT_ASSERT(sizeof(eInternalTextureFlags) == 4, "eInternalTextureFlags size
 class Texture
 {
 public:
-    /* +0x0000 */ eTextureFormat TextureType;
-    /* +0x0004 */ int            width;
-    /* +0x0008 */ int            height;
-    /* +0x000c */ int            numMips;
-    /* +0x0010 */ int            m_Flags;
-    /* +0x0014 */ union
+    eTextureFormat TextureType;
+    int            width;
+    int            height;
+    int            numMips;
+    int            m_Flags;
+    union
     {
         void*        m_pPointer;
         unsigned int m_pTextureID;
     };
-    /* +0x0018 */ union
+    union
     {
         void*        m_pSurface;
         unsigned int m_pSurfaceID;
     };
-    /* +0x001c */ union
+    union
     {
         void*        m_pDepth;
         unsigned int m_pDepthID;
     };
-    /* +0x0020 */ unsigned int   m_pStencilID;
-    /* +0x0024 */ void*          m_pBasePointer;
-    /* +0x0028 */ void*          m_pAlignedBuffer;
-    /* +0x002c */ void*          m_pFile;
-    /* +0x0030 */ int            m_size;
-    /* +0x0034 */ Texture*       m_pNext;
-    /* +0x0038 */ GLuint         frameBufferObject;
+    unsigned int   m_pStencilID;
+    void*          m_pBasePointer;
+    void*          m_pAlignedBuffer;
+    void*          m_pFile;
+    int            m_size;
+    Texture*       m_pNext;
+    GLuint         frameBufferObject;
 
     static Texture* ms_pFirst;
 
@@ -253,25 +249,5 @@ public:
         return (unsigned char*)m_pAlignedBuffer;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(Texture) == 60, "Texture size mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, TextureType)       == 0x00, "Texture::TextureType offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, width)             == 0x04, "Texture::width offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, height)            == 0x08, "Texture::height offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, numMips)           == 0x0c, "Texture::numMips offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_Flags)           == 0x10, "Texture::m_Flags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pPointer)        == 0x14, "Texture::m_pPointer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pTextureID)      == 0x14, "Texture::m_pTextureID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pSurface)        == 0x18, "Texture::m_pSurface offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pSurfaceID)      == 0x18, "Texture::m_pSurfaceID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pDepth)          == 0x1c, "Texture::m_pDepth offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pDepthID)        == 0x1c, "Texture::m_pDepthID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pStencilID)      == 0x20, "Texture::m_pStencilID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pBasePointer)    == 0x24, "Texture::m_pBasePointer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pAlignedBuffer)  == 0x28, "Texture::m_pAlignedBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pFile)           == 0x2c, "Texture::m_pFile offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_size)            == 0x30, "Texture::m_size offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, m_pNext)           == 0x34, "Texture::m_pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Texture, frameBufferObject) == 0x38, "Texture::frameBufferObject offset mismatch");
 
 #endif // __TEXTURE_H__

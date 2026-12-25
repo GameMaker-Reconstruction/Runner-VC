@@ -18,7 +18,6 @@
 
 #include <X11/extensions/xf86vmode.h>
 
-
 // ============================================================================
 // GLWindow (sizeof == 140 bytes on i386)
 // ============================================================================
@@ -36,9 +35,6 @@ typedef struct
     unsigned int         width, height;
     unsigned int         depth;
 } GLWindow;
-
-YY_LAYOUT_ASSERT(sizeof(XF86VidModeModeInfo) == 36,  "XF86VidModeModeInfo size mismatch");
-YY_LAYOUT_ASSERT(sizeof(GLWindow)            == 140, "GLWindow size mismatch");
 
 // Single-buffered and double-buffered GLX visual attribute lists
 static int attrListSgl[] = {

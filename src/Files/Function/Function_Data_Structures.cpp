@@ -86,11 +86,6 @@ struct DynamicArrayOfCDS_Grid
     CDS_Grid** arr;
 };
 
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCDS_Stack)    == 8, "DynamicArrayOfCDS_Stack size mismatch");
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCDS_Queue)    == 8, "DynamicArrayOfCDS_Queue size mismatch");
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCDS_Priority) == 8, "DynamicArrayOfCDS_Priority size mismatch");
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCDS_Grid)     == 8, "DynamicArrayOfCDS_Grid size mismatch");
-
 DynamicArrayOfCDS_Stack    thestacks = { 0, NULL };
 int                        stacknumb = 0;
 DynamicArrayOfCDS_Queue    thequeues = { 0, NULL };

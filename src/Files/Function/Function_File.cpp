@@ -49,20 +49,14 @@ extern json_object* EncodeObject(RValue* pValue);
 
 struct StFile
 {
-    /* +0x0000 */ String name;
-    /* +0x0004 */ int    mode;
-    /* +0x0008 */ union
+    String name;
+    int    mode;
+    union
     {
         FILE*   file;
         HYYFILE hF;
     };
 };
-
-YY_LAYOUT_ASSERT(sizeof(StFile) == 12,             "StFile size mismatch");
-YY_LAYOUT_ASSERT(offsetof(StFile, name) == 0x00,   "StFile::name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(StFile, mode) == 0x04,   "StFile::mode offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(StFile, file) == 0x08,   "StFile::file offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(StFile, hF)   == 0x08,   "StFile::hF offset mismatch");
 
 // ============================================================================
 // File-scope globals

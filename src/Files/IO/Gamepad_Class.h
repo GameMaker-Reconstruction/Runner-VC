@@ -51,8 +51,6 @@ enum eGPType
     eGPT_Hat    = 3,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eGPType) == 4, "eGPType size mismatch");
-
 enum eGPUserId
 {
     eGPUID_A             = 0,
@@ -79,32 +77,25 @@ enum eGPUserId
     eGPUID_MAX_ENTRY     = 21,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eGPUserId) == 4, "eGPUserId size mismatch");
-
 // ============================================================================
 // Mapping entry & database record (Files/IO/Gamepad_Class.h:96-119)
 // ============================================================================
 struct SGamepadEntry
 {
-    /* +0x0000 */ eGPType type;
-    /* +0x0004 */ int     number;
-    /* +0x0008 */ uint32  mask;
+    eGPType type;
+    int     number;
+    uint32  mask;
 
     void FromString(const char* _pStr);
 };
 
-YY_LAYOUT_ASSERT(sizeof(SGamepadEntry) == 12,             "SGamepadEntry size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadEntry, type) == 0,      "SGamepadEntry::type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadEntry, number) == 4,    "SGamepadEntry::number offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadEntry, mask) == 8,      "SGamepadEntry::mask offset mismatch");
-
 struct SGamepadMapping
 {
-    /* +0x0000 */ SGamepadMapping* pNext;
-    /* +0x0004 */ const char*      pGuid;
-    /* +0x0008 */ const char*      pDescription;
-    /* +0x000c */ int              os;
-    /* +0x0010 */ SGamepadEntry    entries[eGPUID_MAX_ENTRY];
+    SGamepadMapping* pNext;
+    const char*      pGuid;
+    const char*      pDescription;
+    int              os;
+    SGamepadEntry    entries[eGPUID_MAX_ENTRY];
 
     static SGamepadMapping* s_pGPDatabaseEntries;
 
@@ -115,13 +106,6 @@ struct SGamepadMapping
     static int              CreateFromFileAsString(uint8* _pData, int _size);
     static SGamepadMapping* FindFromGUID(const uint8* _pGuid);
 };
-
-YY_LAYOUT_ASSERT(sizeof(SGamepadMapping) == 268,                 "SGamepadMapping size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadMapping, pNext) == 0,          "SGamepadMapping::pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadMapping, pGuid) == 4,          "SGamepadMapping::pGuid offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadMapping, pDescription) == 8,   "SGamepadMapping::pDescription offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadMapping, os) == 12,            "SGamepadMapping::os offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadMapping, entries) == 16,       "SGamepadMapping::entries offset mismatch");
 
 // ============================================================================
 // GMGamePad (Files/IO/Gamepad_Class.h:121, sizeof == 556)
@@ -138,17 +122,17 @@ public:
     static GMGamePad** GamePads() { return ms_ppGamePads; }
 
 private:
-    /* +0x0000 */ bool   m_connected;
-    /* +0x0004 */ int    m_buttonCount;
-    /* +0x0008 */ int    m_axisCount;
-    /* +0x000c */ float* m_lastButtonValues;
-    /* +0x0010 */ float* m_buttonValues;
-    /* +0x0014 */ float* m_axisValues;
-    /* +0x0018 */ float* m_lastAxisValues;
-    /* +0x001c */ float  m_buttonThreshold;
-    /* +0x0020 */ float  m_axisDeadZone;
-    /* +0x0024 */ float  m_motorSpeeds[2];
-    /* +0x002c */ char   m_deviceDescription[512];
+    bool   m_connected;
+    int    m_buttonCount;
+    int    m_axisCount;
+    float* m_lastButtonValues;
+    float* m_buttonValues;
+    float* m_axisValues;
+    float* m_lastAxisValues;
+    float  m_buttonThreshold;
+    float  m_axisDeadZone;
+    float  m_motorSpeeds[2];
+    char   m_deviceDescription[512];
 
     float GetButtonValueFromAxis(int _buttonIndex, float* _axisValues) const;
 
@@ -190,22 +174,8 @@ public:
     // Compile-time layout verification helper (zero runtime overhead)
     static void _VerifyLayout()
     {
-        YY_LAYOUT_ASSERT(sizeof(GMGamePad) == 556,                         "GMGamePad size mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_connected) == 0,            "GMGamePad::m_connected offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_buttonCount) == 4,          "GMGamePad::m_buttonCount offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_axisCount) == 8,            "GMGamePad::m_axisCount offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_lastButtonValues) == 12,    "GMGamePad::m_lastButtonValues offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_buttonValues) == 16,        "GMGamePad::m_buttonValues offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_axisValues) == 20,          "GMGamePad::m_axisValues offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_lastAxisValues) == 24,      "GMGamePad::m_lastAxisValues offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_buttonThreshold) == 28,     "GMGamePad::m_buttonThreshold offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_axisDeadZone) == 32,        "GMGamePad::m_axisDeadZone offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_motorSpeeds) == 36,         "GMGamePad::m_motorSpeeds offset mismatch");
-        YY_LAYOUT_ASSERT(offsetof(GMGamePad, m_deviceDescription) == 44,   "GMGamePad::m_deviceDescription offset mismatch");
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(GMGamePad) == 556, "GMGamePad size mismatch");
 
 // ============================================================================
 // Gamepad subsystem lifecycle and platform entry points

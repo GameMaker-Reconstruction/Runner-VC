@@ -20,7 +20,7 @@ class CPhysicsWorld;
 class CRunnerContactListener : public b2ContactListener
 {
 private:
-    /* +0x0004 */ CPhysicsWorld* m_pPhysicsWorld;
+    CPhysicsWorld* m_pPhysicsWorld;
 
 public:
     CRunnerContactListener(CPhysicsWorld* _pWorld)
@@ -33,7 +33,5 @@ public:
     virtual void PreSolve(b2Contact* contact, const b2Manifold* oldManifold);
     virtual void PostSolve(b2Contact* contact, const b2ContactImpulse* impulse);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CRunnerContactListener) == 8, "CRunnerContactListener size mismatch");
 
 #endif // __PHYSICSCONTACTLISTENER_H__

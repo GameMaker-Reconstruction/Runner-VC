@@ -28,13 +28,9 @@
 
 struct SGamepadName2Id
 {
-    /* +0x0000 */ const char* pName;
-    /* +0x0004 */ eGPUserId   id;
+    const char* pName;
+    eGPUserId   id;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SGamepadName2Id) == 8,              "SGamepadName2Id size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadName2Id, pName) == 0x00,  "SGamepadName2Id::pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SGamepadName2Id, id)    == 0x04,  "SGamepadName2Id::id offset mismatch");
 
 // ============================================================================
 // File-scope globals

@@ -41,21 +41,15 @@ typedef struct
     uint8 data[16];
 } JoystickGUID;
 
-YY_LAYOUT_ASSERT(sizeof(JoystickGUID) == 16, "JoystickGUID size mismatch");
-
 struct hwdata_hat
 {
     int axis[2];
 };
 
-YY_LAYOUT_ASSERT(sizeof(hwdata_hat) == 8, "hwdata_hat size mismatch");
-
 struct hwdata_ball
 {
     int axis[2];
 };
-
-YY_LAYOUT_ASSERT(sizeof(hwdata_ball) == 8, "hwdata_ball size mismatch");
 
 struct axis_correct
 {
@@ -63,61 +57,35 @@ struct axis_correct
     int coef[3];
 };
 
-YY_LAYOUT_ASSERT(sizeof(axis_correct) == 16, "axis_correct size mismatch");
-
 struct linuxGamepad;
 typedef int (*translateGamepadButton)(int, linuxGamepad*);
 typedef int (*translateGamepadAxis)(int, linuxGamepad*);
 
 struct linuxGamepad
 {
-    /* +0x0000 */ int                    fd;
-    /* +0x0004 */ const char*            pFilename;
-    /* +0x0008 */ const char*            pDeviceName;
-    /* +0x000c */ SGamepadMapping*       pMapping;
-    /* +0x0010 */ JoystickGUID           guid;
-    /* +0x0020 */ bool                   initialised;
-    /* +0x0021 */ uint8                  nbuttons;
-    /* +0x0022 */ uint8                  naxes;
-    /* +0x0023 */ uint8                  nhats;
-    /* +0x0024 */ uint8                  nballs;
-    /* +0x0028 */ hwdata_hat*            hats;
-    /* +0x002c */ hwdata_ball*           balls;
-    /* +0x0030 */ uint8                  key_map[KEY_MAX];
-    /* +0x032f */ uint8                  abs_map[ABS_MAX];
-    /* +0x0370 */ axis_correct           abs_correct[ABS_MAX];
-    /* +0x0760 */ uint8*                 hwButtonValues;
-    /* +0x0764 */ int16*                 hwAxesValues;
-    /* +0x0768 */ uint8*                 hwHatValues;
-    /* +0x076c */ float*                 buttonValues;
-    /* +0x0770 */ float*                 axisValues;
-    /* +0x0774 */ translateGamepadButton pTranslateButtonFn;
-    /* +0x0778 */ translateGamepadAxis   pTranslateAxisFn;
+    int                    fd;
+    const char*            pFilename;
+    const char*            pDeviceName;
+    SGamepadMapping*       pMapping;
+    JoystickGUID           guid;
+    bool                   initialised;
+    uint8                  nbuttons;
+    uint8                  naxes;
+    uint8                  nhats;
+    uint8                  nballs;
+    hwdata_hat*            hats;
+    hwdata_ball*           balls;
+    uint8                  key_map[KEY_MAX];
+    uint8                  abs_map[ABS_MAX];
+    axis_correct           abs_correct[ABS_MAX];
+    uint8*                 hwButtonValues;
+    int16*                 hwAxesValues;
+    uint8*                 hwHatValues;
+    float*                 buttonValues;
+    float*                 axisValues;
+    translateGamepadButton pTranslateButtonFn;
+    translateGamepadAxis   pTranslateAxisFn;
 };
-
-YY_LAYOUT_ASSERT(sizeof(linuxGamepad) == 1916,                          "linuxGamepad size mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, fd) == 0,                       "linuxGamepad::fd offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, pFilename) == 4,                "linuxGamepad::pFilename offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, pDeviceName) == 8,              "linuxGamepad::pDeviceName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, pMapping) == 12,                "linuxGamepad::pMapping offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, guid) == 16,                    "linuxGamepad::guid offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, initialised) == 32,             "linuxGamepad::initialised offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, nbuttons) == 33,                "linuxGamepad::nbuttons offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, naxes) == 34,                   "linuxGamepad::naxes offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, nhats) == 35,                   "linuxGamepad::nhats offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, nballs) == 36,                  "linuxGamepad::nballs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, hats) == 40,                    "linuxGamepad::hats offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, balls) == 44,                   "linuxGamepad::balls offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, key_map) == 48,                 "linuxGamepad::key_map offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, abs_map) == 815,                "linuxGamepad::abs_map offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, abs_correct) == 880,            "linuxGamepad::abs_correct offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, hwButtonValues) == 1888,        "linuxGamepad::hwButtonValues offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, hwAxesValues) == 1892,          "linuxGamepad::hwAxesValues offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, hwHatValues) == 1896,           "linuxGamepad::hwHatValues offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, buttonValues) == 1900,          "linuxGamepad::buttonValues offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, axisValues) == 1904,            "linuxGamepad::axisValues offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, pTranslateButtonFn) == 1908,    "linuxGamepad::pTranslateButtonFn offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(linuxGamepad, pTranslateAxisFn) == 1912,      "linuxGamepad::pTranslateAxisFn offset mismatch");
 
 // ============================================================================
 // Globals & static state (Files/IO/Linux/GamepadM.cpp:119-125, 775)

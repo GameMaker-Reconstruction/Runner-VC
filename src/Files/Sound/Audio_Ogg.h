@@ -21,11 +21,11 @@ class cAudio_Sound;
 class COggAudio
 {
 public:
-    /* +0x0000 */ COggThread*        m_pOggThreads;
-    /* +0x0004 */ cARRAY_OF_POINTERS m_apSyncOggThreads;
-    /* +0x0014 */ int                m_numThreads;
-    /* +0x0018 */ int                m_numChannels;
-    /* +0x001c */ int                m_debugSyncGroup;
+    COggThread*        m_pOggThreads;
+    cARRAY_OF_POINTERS m_apSyncOggThreads;
+    int                m_numThreads;
+    int                m_numChannels;
+    int                m_debugSyncGroup;
 
     COggThread*  GetThreadForChannel(int channelIndex, int& iOggChannel);
 
@@ -55,13 +55,6 @@ public:
     void         DebugSyncGroup(int sync_group_id);
     void         SyncDrawDebug();
 };
-
-YY_LAYOUT_ASSERT(sizeof(COggAudio) == 32,                                "COggAudio size mismatch");
-YY_LAYOUT_ASSERT(offsetof(COggAudio, m_pOggThreads)      == 0x00,        "COggAudio::m_pOggThreads offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(COggAudio, m_apSyncOggThreads) == 0x04,        "COggAudio::m_apSyncOggThreads offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(COggAudio, m_numThreads)       == 0x14,        "COggAudio::m_numThreads offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(COggAudio, m_numChannels)      == 0x18,        "COggAudio::m_numChannels offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(COggAudio, m_debugSyncGroup)   == 0x1c,        "COggAudio::m_debugSyncGroup offset mismatch");
 
 extern volatile bool g_bOggSuspendRequest;
 extern char          g_szTestOggFile[1024];

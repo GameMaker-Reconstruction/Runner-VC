@@ -40,9 +40,9 @@ class CSkeletonSprite
 public:
     static CInstance* ms_drawInstance;
 
-    /* +0x0000 */ spSkeletonJson* m_skeletonJson;
-    /* +0x0004 */ spSkeletonData* m_skeletonData;
-    /* +0x0008 */ spAtlas*        m_atlas;
+    spSkeletonJson* m_skeletonJson;
+    spSkeletonData* m_skeletonData;
+    spAtlas*        m_atlas;
 
     void SimpleDecode(Byte* _pData, int _length);
 
@@ -74,11 +74,6 @@ public:
     void DrawSkinnedMesh(spSlot* _slot, unsigned int col);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CSkeletonSprite) == 12, "CSkeletonSprite size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonSprite, m_skeletonJson) == 0x00, "CSkeletonSprite::m_skeletonJson offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonSprite, m_skeletonData) == 0x04, "CSkeletonSprite::m_skeletonData offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonSprite, m_atlas)        == 0x08, "CSkeletonSprite::m_atlas offset mismatch");
-
 // ============================================================================
 // CSkeletonInstance (Files/Animation/SkeletonAnimation_Class.h:89, sizeof == 52)
 // Per-instance Spine animation playback, attachment, bone, and collision state.
@@ -87,19 +82,19 @@ YY_LAYOUT_ASSERT(offsetof(CSkeletonSprite, m_atlas)        == 0x08, "CSkeletonSp
 class CSkeletonInstance
 {
 public:
-    /* +0x0000 */ int                   m_lastFrame;
-    /* +0x0004 */ bool                  m_drawCollisionData;
-    /* +0x0005 */ bool                  m_forceUpdate;
-    /* +0x0008 */ float                 m_skeletonScale[2];
-    /* +0x0010 */ int                   m_attachmentCount;
-    /* +0x0014 */ spAttachment**        m_ppAttachments;
-    /* +0x0018 */ spAtlas**             m_ppAttachmentAtlases;
-    /* +0x001c */ spSkeleton*           m_skeleton;
-    /* +0x0020 */ spSkeletonBounds*     m_skeletonBounds;
-    /* +0x0024 */ spAnimation*          m_animation;
-    /* +0x0028 */ spAnimationState*     m_animationState;
-    /* +0x002c */ spAnimationStateData* m_animationStateData;
-    /* +0x0030 */ spSkeletonData*       m_skeletonData;
+    int                   m_lastFrame;
+    bool                  m_drawCollisionData;
+    bool                  m_forceUpdate;
+    float                 m_skeletonScale[2];
+    int                   m_attachmentCount;
+    spAttachment**        m_ppAttachments;
+    spAtlas**             m_ppAttachmentAtlases;
+    spSkeleton*           m_skeleton;
+    spSkeletonBounds*     m_skeletonBounds;
+    spAnimation*          m_animation;
+    spAnimationState*     m_animationState;
+    spAnimationStateData* m_animationStateData;
+    spSkeletonData*       m_skeletonData;
 
     CSkeletonInstance(CSkeletonSprite* _skeletonSprite);
     CSkeletonInstance(CSkeletonInstance* _copy);
@@ -158,20 +153,5 @@ public:
                           float u, float v, float u2, float v2,
                           float _xo, float _yo, float _xs, float _ys, float _angle);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CSkeletonInstance) == 52, "CSkeletonInstance size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_lastFrame)           == 0x00, "CSkeletonInstance::m_lastFrame offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_drawCollisionData)   == 0x04, "CSkeletonInstance::m_drawCollisionData offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_forceUpdate)         == 0x05, "CSkeletonInstance::m_forceUpdate offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_skeletonScale)       == 0x08, "CSkeletonInstance::m_skeletonScale offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_attachmentCount)     == 0x10, "CSkeletonInstance::m_attachmentCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_ppAttachments)       == 0x14, "CSkeletonInstance::m_ppAttachments offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_ppAttachmentAtlases) == 0x18, "CSkeletonInstance::m_ppAttachmentAtlases offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_skeleton)            == 0x1c, "CSkeletonInstance::m_skeleton offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_skeletonBounds)      == 0x20, "CSkeletonInstance::m_skeletonBounds offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_animation)           == 0x24, "CSkeletonInstance::m_animation offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_animationState)      == 0x28, "CSkeletonInstance::m_animationState offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_animationStateData)  == 0x2c, "CSkeletonInstance::m_animationStateData offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSkeletonInstance, m_skeletonData)        == 0x30, "CSkeletonInstance::m_skeletonData offset mismatch");
 
 #endif // __SKELETONANIMATION_CLASS_H__

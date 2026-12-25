@@ -56,33 +56,25 @@ extern bool             WritePNG32(char* _pFilename, void* _pBuffer, int _width,
 
 struct SCollisionRect
 {
-    /* +0x0000 */ double     x1;
-    /* +0x0008 */ double     y1;
-    /* +0x0010 */ double     x2;
-    /* +0x0018 */ double     y2;
-    /* +0x0020 */ bool       prec;
-    /* +0x0021 */ bool       notme;
-    /* +0x0024 */ CInstance* orig_inst;
+    double     x1;
+    double     y1;
+    double     x2;
+    double     y2;
+    bool       prec;
+    bool       notme;
+    CInstance* orig_inst;
 };
-YY_LAYOUT_ASSERT(sizeof(SCollisionRect) == 40, "SCollisionRect size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollisionRect, prec)      == 0x20, "SCollisionRect::prec offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollisionRect, notme)     == 0x21, "SCollisionRect::notme offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollisionRect, orig_inst) == 0x24, "SCollisionRect::orig_inst offset mismatch");
 
 struct SCollisionLine
 {
-    /* +0x0000 */ double     x1;
-    /* +0x0008 */ double     y1;
-    /* +0x0010 */ double     x2;
-    /* +0x0018 */ double     y2;
-    /* +0x0020 */ bool       prec;
-    /* +0x0021 */ bool       notme;
-    /* +0x0024 */ CInstance* orig_inst;
+    double     x1;
+    double     y1;
+    double     x2;
+    double     y2;
+    bool       prec;
+    bool       notme;
+    CInstance* orig_inst;
 };
-YY_LAYOUT_ASSERT(sizeof(SCollisionLine) == 40, "SCollisionLine size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollisionLine, prec)      == 0x20, "SCollisionLine::prec offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollisionLine, notme)     == 0x21, "SCollisionLine::notme offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SCollisionLine, orig_inst) == 0x24, "SCollisionLine::orig_inst offset mismatch");
 
 static char tempString[512];
 

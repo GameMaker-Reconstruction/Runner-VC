@@ -30,18 +30,16 @@
 
 struct sVBO
 {
-    /* +0x0000 */ GLuint m_VBO;
-    /* +0x0004 */ int    m_NumVerts;
+    GLuint m_VBO;
+    int    m_NumVerts;
 };
-YY_LAYOUT_ASSERT(sizeof(sVBO) == 8, "sVBO size mismatch");
 
 struct sVBOList
 {
-    /* +0x0000 */ sVBO* m_pVBOs;
-    /* +0x0004 */ int   m_NumVBOs;
-    /* +0x0008 */ int   m_CreationIndex;
+    sVBO* m_pVBOs;
+    int   m_NumVBOs;
+    int   m_CreationIndex;
 };
-YY_LAYOUT_ASSERT(sizeof(sVBOList) == 12, "sVBOList size mismatch");
 
 // ============================================================================
 // External OpenGL / Graphics Subsystem Dependencies

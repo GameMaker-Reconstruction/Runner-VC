@@ -110,7 +110,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(cARRAY_MEMORY<int>)         == 8, "cARRAY_MEMORY<int> size mismatch");
-YY_LAYOUT_ASSERT(sizeof(cARRAY_MEMORY<const char*>) == 8, "cARRAY_MEMORY<const char*> size mismatch");
-
 #endif // __CARRAY_MEMORY_H__

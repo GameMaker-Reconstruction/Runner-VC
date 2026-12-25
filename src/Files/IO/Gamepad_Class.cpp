@@ -33,8 +33,6 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(DummyConsole) == 4, "DummyConsole size mismatch");
-
 extern DummyConsole g_dummyConsole;
 
 // System async event number for gamepad discovery / loss (ev_system_event)

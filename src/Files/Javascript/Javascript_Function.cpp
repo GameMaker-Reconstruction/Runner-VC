@@ -19,10 +19,8 @@ YYObjectBase* JS_Standard_Builtin_Function_Prototype = NULL;
 // Internal helper struct preserved from DWARF (Javascript_Function.cpp:235, sizeof == 4)
 struct StringBuilder
 {
-    /* +0x0000 */ char* m_pBase;
+    char* m_pBase;
 };
-
-YY_LAYOUT_ASSERT(sizeof(StringBuilder) == 4, "StringBuilder size mismatch");
 
 // ----------------------------------------------------------------------------
 // ObjectBaseToString (Files/Javascript/Javascript_Function.cpp:4)

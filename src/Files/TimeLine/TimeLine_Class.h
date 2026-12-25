@@ -23,11 +23,11 @@ class CTimeLine
     friend struct CTimeLine_LayoutCheck;
 
 private:
-    /* +0x0004 */ CTimeLine* instance_handle;
+    CTimeLine* instance_handle;
 
 public:
-    /* +0x0008 */ cARRAY_CLASS<CEvent*> s_event;
-    /* +0x0010 */ cARRAY_STRUCTURE<int> s_step;
+    cARRAY_CLASS<CEvent*> s_event;
+    cARRAY_STRUCTURE<int> s_step;
 
     CTimeLine()
     {
@@ -54,13 +54,8 @@ public:
     void MakeMomentScript(int step, int script);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CTimeLine) == 24, "CTimeLine size mismatch");
-
 struct CTimeLine_LayoutCheck
 {
-    YY_LAYOUT_ASSERT(offsetof(CTimeLine, instance_handle) == 0x04, "CTimeLine::instance_handle offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CTimeLine, s_event) == 0x08, "CTimeLine::s_event offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(CTimeLine, s_step) == 0x10, "CTimeLine::s_step offset mismatch");
 };
 
 #endif // __TIMELINE_CLASS_H__

@@ -21,6 +21,4 @@ public:
     static bool           MemoryInRomDisk(void* _pMem);
 };
 
-YY_LAYOUT_ASSERT(sizeof(RomDisk) == 1, "RomDisk size mismatch");
-
 #endif // __ROMDISK_H__

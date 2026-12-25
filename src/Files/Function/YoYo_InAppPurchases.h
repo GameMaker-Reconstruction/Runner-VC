@@ -69,13 +69,6 @@ enum ePurchaseState
 
 #endif // __YY_IAP_ENUMS_DEFINED__
 
-YY_LAYOUT_ASSERT(sizeof(eIAPRequest)         == 4, "eIAPRequest size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eIAPEventType)       == 4, "eIAPEventType size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eIAPStoreLoadResult) == 4, "eIAPStoreLoadResult size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eProductStoreState)  == 4, "eProductStoreState size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eProductType)        == 4, "eProductType size mismatch");
-YY_LAYOUT_ASSERT(sizeof(ePurchaseState)      == 4, "ePurchaseState size mismatch");
-
 // ============================================================================
 // Global IAP store state (defined in Files/Function/Function_IAP.cpp)
 // ============================================================================

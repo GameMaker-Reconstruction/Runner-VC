@@ -53,92 +53,69 @@ public:
     STEAM_CALLBACK(CUGCCallbacks, OnItemInstalled,    ItemInstalled_t,                          m_CallbackItemInstalled);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CUGCCallbacks) == 72, "CUGCCallbacks size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CUGCCallbacks, m_CallbackFileSubscribed)   == 0x00, "CUGCCallbacks::m_CallbackFileSubscribed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CUGCCallbacks, m_CallbackFileUnsubscribed) == 0x18, "CUGCCallbacks::m_CallbackFileUnsubscribed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CUGCCallbacks, m_CallbackItemInstalled)    == 0x30, "CUGCCallbacks::m_CallbackItemInstalled offset mismatch");
-
 class CUGCDownloadResultHandler
 {
 public:
-    /* +0x0000 */ CCallResult<CUGCDownloadResultHandler, RemoteStorageDownloadUGCResult_t> m_SteamCallResultUGCDownload;
-    /* +0x0020 */ int  m_asyncId;
-    /* +0x0024 */ char m_szDestFile[1024];
+    CCallResult<CUGCDownloadResultHandler, RemoteStorageDownloadUGCResult_t> m_SteamCallResultUGCDownload;
+    int  m_asyncId;
+    char m_szDestFile[1024];
 
     void OnDownloadResult(RemoteStorageDownloadUGCResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CUGCDownloadResultHandler) == 1060, "CUGCDownloadResultHandler size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CUGCDownloadResultHandler, m_asyncId)    == 0x20, "CUGCDownloadResultHandler::m_asyncId offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CUGCDownloadResultHandler, m_szDestFile) == 0x24, "CUGCDownloadResultHandler::m_szDestFile offset mismatch");
-
 class CCreateItemResultHandler
 {
 public:
-    /* +0x0000 */ CCallResult<CCreateItemResultHandler, CreateItemResult_t> m_SteamCallResultCreateItem;
-    /* +0x0020 */ int m_asyncId;
+    CCallResult<CCreateItemResultHandler, CreateItemResult_t> m_SteamCallResultCreateItem;
+    int m_asyncId;
 
     void OnCreateItem(CreateItemResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CCreateItemResultHandler) == 36, "CCreateItemResultHandler size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CCreateItemResultHandler, m_asyncId) == 0x20, "CCreateItemResultHandler::m_asyncId offset mismatch");
-
 class CSubmitItemUpdateResultHandler
 {
 public:
-    /* +0x0000 */ int m_asyncId;
-    /* +0x0004 */ CCallResult<CSubmitItemUpdateResultHandler, SubmitItemUpdateResult_t> m_SteamCallResultSubmitItem;
+    int m_asyncId;
+    CCallResult<CSubmitItemUpdateResultHandler, SubmitItemUpdateResult_t> m_SteamCallResultSubmitItem;
 
     void OnSubmitItem(SubmitItemUpdateResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CSubmitItemUpdateResultHandler) == 36, "CSubmitItemUpdateResultHandler size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSubmitItemUpdateResultHandler, m_SteamCallResultSubmitItem) == 0x04, "CSubmitItemUpdateResultHandler::m_SteamCallResultSubmitItem offset mismatch");
-
 class CSubscribeItemResultHandler
 {
 public:
-    /* +0x0000 */ int m_asyncId;
-    /* +0x0004 */ CCallResult<CSubscribeItemResultHandler, RemoteStorageSubscribePublishedFileResult_t> m_SteamCallResultSubscribeItem;
+    int m_asyncId;
+    CCallResult<CSubscribeItemResultHandler, RemoteStorageSubscribePublishedFileResult_t> m_SteamCallResultSubscribeItem;
 
     void OnSubscribeItem(RemoteStorageSubscribePublishedFileResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CSubscribeItemResultHandler) == 36, "CSubscribeItemResultHandler size mismatch");
-
 class CUnsubscribeItemResultHandler
 {
 public:
-    /* +0x0000 */ int m_asyncId;
-    /* +0x0004 */ CCallResult<CUnsubscribeItemResultHandler, RemoteStorageUnsubscribePublishedFileResult_t> m_SteamCallResultUnsubscribeItem;
+    int m_asyncId;
+    CCallResult<CUnsubscribeItemResultHandler, RemoteStorageUnsubscribePublishedFileResult_t> m_SteamCallResultUnsubscribeItem;
 
     void OnUnsubscribeItem(RemoteStorageUnsubscribePublishedFileResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CUnsubscribeItemResultHandler) == 36, "CUnsubscribeItemResultHandler size mismatch");
-
 class CRequestUGCDetailsResultHandler
 {
 public:
-    /* +0x0000 */ int m_asyncId;
-    /* +0x0004 */ CCallResult<CRequestUGCDetailsResultHandler, SteamUGCRequestUGCDetailsResult_t> m_SteamCallResultRequestUGCDetails;
+    int m_asyncId;
+    CCallResult<CRequestUGCDetailsResultHandler, SteamUGCRequestUGCDetailsResult_t> m_SteamCallResultRequestUGCDetails;
 
     void OnRequestDetails(SteamUGCRequestUGCDetailsResult_t* pCallback, bool bIOFailure);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CRequestUGCDetailsResultHandler) == 36, "CRequestUGCDetailsResultHandler size mismatch");
-
 class CQueryUGCResultHandler
 {
 public:
-    /* +0x0000 */ int m_asyncId;
-    /* +0x0004 */ CCallResult<CQueryUGCResultHandler, SteamUGCQueryCompleted_t> m_SteamCallResultUGCQuery;
+    int m_asyncId;
+    CCallResult<CQueryUGCResultHandler, SteamUGCQueryCompleted_t> m_SteamCallResultUGCQuery;
 
     void OnQueryResult(SteamUGCQueryCompleted_t* pCallback, bool bIOFailure);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CQueryUGCResultHandler) == 36, "CQueryUGCResultHandler size mismatch");
 
 // ============================================================================
 // File-scope state

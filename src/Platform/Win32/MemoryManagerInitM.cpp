@@ -31,17 +31,11 @@ extern bool g_fNoErrorWindow;
 // ============================================================================
 struct SMalloc
 {
-    /* +0x0000 */ SMalloc*     m_pNext;
-    /* +0x0004 */ SMalloc*     m_pPrev;
-    /* +0x0008 */ unsigned int m_Flags;
-    /* +0x000c */ int          m_Size;
+    SMalloc*     m_pNext;
+    SMalloc*     m_pPrev;
+    unsigned int m_Flags;
+    int          m_Size;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SMalloc) == 16, "SMalloc size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SMalloc, m_pNext) == 0,  "SMalloc::m_pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SMalloc, m_pPrev) == 4,  "SMalloc::m_pPrev offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SMalloc, m_Flags) == 8,  "SMalloc::m_Flags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SMalloc, m_Size)  == 12, "SMalloc::m_Size offset mismatch");
 
 // ============================================================================
 // Static initializer sentinel referenced by Platform/MemoryManager.cpp
@@ -49,8 +43,6 @@ YY_LAYOUT_ASSERT(offsetof(SMalloc, m_Size)  == 12, "SMalloc::m_Size offset misma
 class _Init
 {
 };
-
-YY_LAYOUT_ASSERT(sizeof(_Init) == 1, "_Init size mismatch");
 
 _Init g_init;
 

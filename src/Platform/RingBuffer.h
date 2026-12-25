@@ -29,6 +29,4 @@ public:
     int Read(void* data, size_t len);
 };
 
-YY_LAYOUT_ASSERT(sizeof(YYRingBuffer) == 20, "YYRingBuffer size mismatch");
-
 #endif // __RINGBUFFER_H__

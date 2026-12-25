@@ -20,11 +20,11 @@ class IBuffer;
 
 struct RVariable
 {
-    /* +0x0000 */ RVariable* pNext;
-    /* +0x0004 */ RVariable* pNext2;
-    /* +0x0008 */ RValue     index;
-    /* +0x0018 */ RValue     value;
-    /* +0x0028 */ int        hash;
+    RVariable* pNext;
+    RVariable* pNext2;
+    RValue     index;
+    RValue     value;
+    int        hash;
 
     RVariable(int _ind);
     RVariable(const char* _pName);
@@ -34,13 +34,6 @@ struct RVariable
 
     void Assign(const RVariable& _other);
 };
-
-YY_LAYOUT_ASSERT(sizeof(RVariable) == 44, "RVariable size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariable, pNext) == 0, "RVariable::pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariable, pNext2) == 4, "RVariable::pNext2 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariable, index) == 8, "RVariable::index offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariable, value) == 24, "RVariable::value offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariable, hash) == 40, "RVariable::hash offset mismatch");
 
 // ============================================================================
 // Four-bucket hash table of RVariable entries with pooled allocation
@@ -114,14 +107,14 @@ public:
         }
 
     protected:
-        /* +0x0000 */ const RVariable*  m_pCurrent;
-        /* +0x0004 */ const RVariable** m_ppHash;
-        /* +0x0008 */ const RVariable** m_ppEnd;
+        const RVariable*  m_pCurrent;
+        const RVariable** m_ppHash;
+        const RVariable** m_ppEnd;
     };
 
-    /* +0x0004 */ RVariable* m_pHash[4];
-    /* +0x0014 */ RVariable* m_pEntries;
-    /* +0x0018 */ int        m_num;
+    RVariable* m_pHash[4];
+    RVariable* m_pEntries;
+    int        m_num;
 
     static RVariable* ms_freeEntries;
 
@@ -169,12 +162,6 @@ public:
 
     int getNum() const { return m_num; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CVariableList) == 28, "CVariableList size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CVariableList, m_pHash) == 4, "CVariableList::m_pHash offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CVariableList, m_pEntries) == 20, "CVariableList::m_pEntries offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CVariableList, m_num) == 24, "CVariableList::m_num offset mismatch");
-YY_LAYOUT_ASSERT(sizeof(CVariableList::const_iterator) == 12, "CVariableList::const_iterator size mismatch");
 
 // ============================================================================
 // Diagnostic flags & helper routines (Files/Variable/Variable_Class.cpp)

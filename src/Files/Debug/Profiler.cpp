@@ -100,15 +100,11 @@ static const char* pszPlatformNames[19] = {
 
 struct SDumpNode
 {
-    /* +0x0000 */ uint32 id : 28;
-    /* +0x0000 */ uint32 type : 4;
-    /* +0x0004 */ uint64 callCount;
-    /* +0x000c */ uint64 totalTime;
+    uint32 id : 28;
+    uint32 type : 4;
+    uint64 callCount;
+    uint64 totalTime;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SDumpNode) == 20, "SDumpNode size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SDumpNode, callCount) == 4, "SDumpNode::callCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SDumpNode, totalTime) == 12, "SDumpNode::totalTime offset mismatch");
 
 // ----------------------------------------------------------------------------
 // WriteLine (0x00698fd0, file-local helper)

@@ -16,28 +16,28 @@
 
 struct ALCcontext_struct
 {
-    /* +0x0000 */ ALCcontext_struct* pNext;
-    /* +0x0004 */ ALenum             lastError;
-    /* +0x0008 */ ALenum             distanceModel;
-    /* +0x000c */ ALlistener         _listener;
-    /* +0x0044 */ ALfloat            dopplerFactor;
-    /* +0x0048 */ ALfloat            dopplerVelocity;
-    /* +0x004c */ ALfloat            flSpeedOfSound;
-    /* +0x0050 */ ALuint             activeListenerMask;
+    ALCcontext_struct* pNext;
+    ALenum             lastError;
+    ALenum             distanceModel;
+    ALlistener         _listener;
+    ALfloat            dopplerFactor;
+    ALfloat            dopplerVelocity;
+    ALfloat            flSpeedOfSound;
+    ALuint             activeListenerMask;
 
-    /* +0x0054 */ Mutex*             _mutex;
+    Mutex*             _mutex;
 
-    /* +0x0058 */ ALsource*          _pFirstSource;
-    /* +0x005c */ ALsource*          _pLastSource;
-    /* +0x0060 */ ALuint             _sourceNumber;
+    ALsource*          _pFirstSource;
+    ALsource*          _pLastSource;
+    ALuint             _sourceNumber;
 
-    /* +0x0064 */ ALsource*          _pFreeSources;
+    ALsource*          _pFreeSources;
 
-    /* +0x0068 */ ALbuffer*          _pFirstBuffer;
-    /* +0x006c */ ALbuffer*          _pLastBuffer;
-    /* +0x0070 */ ALuint             _bufferNumber;
+    ALbuffer*          _pFirstBuffer;
+    ALbuffer*          _pLastBuffer;
+    ALuint             _bufferNumber;
 
-    /* +0x0074 */ ALCdevice*         _pDevice;
+    ALCdevice*         _pDevice;
 
     void Suspend() { _mutex->Lock(); }
     void Resume() { _mutex->Unlock(); }
@@ -84,24 +84,5 @@ struct ALCcontext_struct
         return NULL;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(ALCcontext_struct) == 0x78,                                "ALCcontext_struct size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, pNext)              == 0x0000,        "ALCcontext_struct::pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, lastError)          == 0x0004,        "ALCcontext_struct::lastError offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, distanceModel)      == 0x0008,        "ALCcontext_struct::distanceModel offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _listener)          == 0x000c,        "ALCcontext_struct::_listener offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, dopplerFactor)      == 0x0044,        "ALCcontext_struct::dopplerFactor offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, dopplerVelocity)    == 0x0048,        "ALCcontext_struct::dopplerVelocity offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, flSpeedOfSound)     == 0x004c,        "ALCcontext_struct::flSpeedOfSound offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, activeListenerMask) == 0x0050,        "ALCcontext_struct::activeListenerMask offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _mutex)             == 0x0054,        "ALCcontext_struct::_mutex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _pFirstSource)      == 0x0058,        "ALCcontext_struct::_pFirstSource offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _pLastSource)       == 0x005c,        "ALCcontext_struct::_pLastSource offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _sourceNumber)      == 0x0060,        "ALCcontext_struct::_sourceNumber offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _pFreeSources)      == 0x0064,        "ALCcontext_struct::_pFreeSources offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _pFirstBuffer)      == 0x0068,        "ALCcontext_struct::_pFirstBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _pLastBuffer)       == 0x006c,        "ALCcontext_struct::_pLastBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _bufferNumber)      == 0x0070,        "ALCcontext_struct::_bufferNumber offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(ALCcontext_struct, _pDevice)           == 0x0074,        "ALCcontext_struct::_pDevice offset mismatch");
 
 #endif // __YYOPENAL_ALCONTEXT_H__

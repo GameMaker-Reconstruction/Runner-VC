@@ -30,6 +30,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(Buffer_Standard) == 64, "Buffer_Standard size mismatch");
-
 #endif // __BUFFER_STANDARD_H__

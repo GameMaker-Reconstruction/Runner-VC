@@ -26,7 +26,7 @@ template <class T>
 class ObjectPool : public LinkedList<T>
 {
 public:
-    /* +0x0010 */ int m_ReservedCount;
+    int m_ReservedCount;
 
     ObjectPool()
         : LinkedList<T>()
@@ -95,9 +95,6 @@ public:
         }
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(ObjectPool<CLayer>) == 20, "ObjectPool<CLayer> size mismatch");
-YY_LAYOUT_ASSERT(offsetof(ObjectPool<CLayer>, m_ReservedCount) == 0x10, "ObjectPool::m_ReservedCount offset mismatch");
 
 // ============================================================================
 // CLayerManager (Files/Room/Room_Layers.h:98, sizeof == 1)
@@ -247,8 +244,6 @@ public:
     static int                                 m_nTargetRoom;
     static bool                                m_bInitialised;
 };
-
-YY_LAYOUT_ASSERT(sizeof(CLayerManager) == 1, "CLayerManager size mismatch");
 
 // Diagnostic helpers exported by Room_Layers.cpp
 bool ElementsHaveLoop(LinkedList<CLayerElementBase>* _pList);

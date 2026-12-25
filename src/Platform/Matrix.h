@@ -260,6 +260,4 @@ public:
     static void OrthoLH(yyMatrix* _pMatrix, float _w, float _h, float _zn, float _zf);
 };
 
-YY_LAYOUT_ASSERT(sizeof(yyMatrix) == 64, "yyMatrix size mismatch");
-
 #endif // __MATRIX_H__

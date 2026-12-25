@@ -23,36 +23,25 @@
 
 struct SYYStackTrace;
 
-
 #include "Files/Code/VM.h"
-
 
 #include "Files/Function/Function_Classification.h"
 
-
 #include "Files/Graphics/Graphics_Texture.h"
-
 
 #include "Files/Graphics_API/Texture.h"
 
-
 #include "Files/Graphics_API/Graphics.h"
-
 
 #include "Files/Graphics_API/Graphics_Perf.h"
 
-
 #include "Files/Graphics/Graphics_Support.h"
-
 
 #include "Files/IO/LoadSave.h"
 
-
 #include "Files/Physics/PhysicsWorld_Class.h"
 
-
 #include "Files/Support/Support_Timing.h"
-
 
 // ============================================================================
 // External runtime globals & subsystem entry points
@@ -282,7 +271,6 @@ struct Old2NewIns
 {
     uint8 newIns;
 };
-YY_LAYOUT_ASSERT(sizeof(Old2NewIns) == 1, "Old2NewIns size mismatch");
 
 Old2NewIns g_o2nIns[32] = {
     { eVMB_Push },

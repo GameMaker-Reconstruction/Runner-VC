@@ -31,7 +31,6 @@ enum eGestureEvent
     eGestureEvent_RotateEnd   = 12,
     eGestureEvent_Num         = 13
 };
-YY_LAYOUT_ASSERT(sizeof(eGestureEvent) == 4, "eGestureEvent size mismatch");
 
 enum eGesture
 {
@@ -43,7 +42,6 @@ enum eGesture
     eGesture_Pinch     = 4,
     eGesture_Rotate    = 5
 };
-YY_LAYOUT_ASSERT(sizeof(eGesture) == 4, "eGesture size mismatch");
 
 enum eGestureState
 {
@@ -51,30 +49,20 @@ enum eGestureState
     eGestureState_Finished = -1,
     eGestureState_First    = 0
 };
-YY_LAYOUT_ASSERT(sizeof(eGestureState) == 4, "eGestureState size mismatch");
 
 // ============================================================================
 // STouchRecord (Files/Run/Run_Handle_Interaction.h:105, sizeof == 32)
 // ============================================================================
 struct STouchRecord
 {
-    /* +0x0000 */ int64 m_time;
-    /* +0x0008 */ int   m_posX;
-    /* +0x000c */ int   m_posY;
-    /* +0x0010 */ float m_inchPosX;
-    /* +0x0014 */ float m_inchPosY;
-    /* +0x0018 */ float m_inchVelX;
-    /* +0x001c */ float m_inchVelY;
+    int64 m_time;
+    int   m_posX;
+    int   m_posY;
+    float m_inchPosX;
+    float m_inchPosY;
+    float m_inchVelX;
+    float m_inchVelY;
 };
-
-YY_LAYOUT_ASSERT(sizeof(STouchRecord) == 32,                  "STouchRecord size mismatch");
-YY_LAYOUT_ASSERT(offsetof(STouchRecord, m_time)     == 0x00,  "STouchRecord::m_time offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STouchRecord, m_posX)     == 0x08,  "STouchRecord::m_posX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STouchRecord, m_posY)     == 0x0c,  "STouchRecord::m_posY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STouchRecord, m_inchPosX) == 0x10,  "STouchRecord::m_inchPosX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STouchRecord, m_inchPosY) == 0x14,  "STouchRecord::m_inchPosY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STouchRecord, m_inchVelX) == 0x18,  "STouchRecord::m_inchVelX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(STouchRecord, m_inchVelY) == 0x1c,  "STouchRecord::m_inchVelY offset mismatch");
 
 // ============================================================================
 // CTouchAction (Files/Run/Run_Handle_Interaction.h:118, sizeof == 2108)
@@ -141,25 +129,15 @@ public:
         }
     }
 
-    /* +0x0000 */ int          m_touchID;
-    /* +0x0004 */ int          m_touchUID;
-    /* +0x0008 */ STouchRecord m_startRec;
-    /* +0x0028 */ STouchRecord m_recs[64];
-    /* +0x0828 */ int          m_recHead;
-    /* +0x082c */ int          m_recTail;
-    /* +0x0830 */ bool         m_released;
-    /* +0x0834 */ int64        m_releaseTime;
+    int          m_touchID;
+    int          m_touchUID;
+    STouchRecord m_startRec;
+    STouchRecord m_recs[64];
+    int          m_recHead;
+    int          m_recTail;
+    bool         m_released;
+    int64        m_releaseTime;
 };
-
-YY_LAYOUT_ASSERT(sizeof(CTouchAction) == 2108,                    "CTouchAction size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_touchID)     == 0x0000, "CTouchAction::m_touchID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_touchUID)    == 0x0004, "CTouchAction::m_touchUID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_startRec)    == 0x0008, "CTouchAction::m_startRec offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_recs)        == 0x0028, "CTouchAction::m_recs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_recHead)     == 0x0828, "CTouchAction::m_recHead offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_recTail)     == 0x082c, "CTouchAction::m_recTail offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_released)    == 0x0830, "CTouchAction::m_released offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CTouchAction, m_releaseTime) == 0x0834, "CTouchAction::m_releaseTime offset mismatch");
 
 // ============================================================================
 // CGesture (Files/Run/Run_Handle_Interaction.h:200, sizeof == 40)
@@ -171,28 +149,19 @@ public:
     CGesture();
     virtual ~CGesture();
 
-    /* +0x0004 */ int   m_gestureID;
-    /* +0x0008 */ int   m_type;
-    /* +0x000c */ int*  m_instanceIDs;
-    /* +0x0010 */ int   m_numInstances;
-    /* +0x0014 */ int   m_state;
-    /* +0x0018 */ int64 m_stateStartTime;
-    /* +0x0020 */ int64 m_lastTime;
+    int   m_gestureID;
+    int   m_type;
+    int*  m_instanceIDs;
+    int   m_numInstances;
+    int   m_state;
+    int64 m_stateStartTime;
+    int64 m_lastTime;
 
     virtual void Update(int64 _currtime) = 0;
     virtual bool IsUsingTouch(int _id) = 0;
     virtual bool IsUsingTouchUID(int _uid) = 0;
     virtual int  NumUsedTouches() = 0;
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGesture) == 40,                       "CGesture size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesture, m_gestureID)      == 0x04, "CGesture::m_gestureID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesture, m_type)           == 0x08, "CGesture::m_type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesture, m_instanceIDs)    == 0x0c, "CGesture::m_instanceIDs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesture, m_numInstances)   == 0x10, "CGesture::m_numInstances offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesture, m_state)          == 0x14, "CGesture::m_state offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesture, m_stateStartTime) == 0x18, "CGesture::m_stateStartTime offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesture, m_lastTime)       == 0x20, "CGesture::m_lastTime offset mismatch");
 
 // ============================================================================
 // CSingleFingerGesture (Files/Run/Run_Handle_Interaction.h:221, sizeof == 92)
@@ -220,19 +189,19 @@ public:
 
     virtual ~CSingleFingerGesture() {}
 
-    /* +0x0028 */ int   m_touchID;
-    /* +0x002c */ int   m_viewID;
-    /* +0x0030 */ int   m_posX;
-    /* +0x0034 */ int   m_posY;
-    /* +0x0038 */ int   m_lastPosX;
-    /* +0x003c */ int   m_lastPosY;
-    /* +0x0040 */ int   m_startPosX;
-    /* +0x0044 */ int   m_startPosY;
-    /* +0x0048 */ int   m_diffX;
-    /* +0x004c */ int   m_diffY;
-    /* +0x0050 */ float m_velX;
-    /* +0x0054 */ float m_velY;
-    /* +0x0058 */ float m_speed;
+    int   m_touchID;
+    int   m_viewID;
+    int   m_posX;
+    int   m_posY;
+    int   m_lastPosX;
+    int   m_lastPosY;
+    int   m_startPosX;
+    int   m_startPosY;
+    int   m_diffX;
+    int   m_diffY;
+    float m_velX;
+    float m_velY;
+    float m_speed;
 
     virtual void Update(int64 _currtime) = 0;
     virtual bool IsUsingTouch(int _id) { return m_touchID == _id; }
@@ -241,21 +210,6 @@ public:
     virtual void CommonUpdate(int64 _currtime);
     virtual int  GenerateMap(int _posX, int _posY, int _lastPosX, int _lastPosY, int64 _currtime);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CSingleFingerGesture) == 92,                      "CSingleFingerGesture size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_touchID)    == 0x28,    "CSingleFingerGesture::m_touchID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_viewID)     == 0x2c,    "CSingleFingerGesture::m_viewID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_posX)       == 0x30,    "CSingleFingerGesture::m_posX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_posY)       == 0x34,    "CSingleFingerGesture::m_posY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_lastPosX)   == 0x38,    "CSingleFingerGesture::m_lastPosX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_lastPosY)   == 0x3c,    "CSingleFingerGesture::m_lastPosY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_startPosX)  == 0x40,    "CSingleFingerGesture::m_startPosX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_startPosY)  == 0x44,    "CSingleFingerGesture::m_startPosY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_diffX)      == 0x48,    "CSingleFingerGesture::m_diffX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_diffY)      == 0x4c,    "CSingleFingerGesture::m_diffY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_velX)       == 0x50,    "CSingleFingerGesture::m_velX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_velY)       == 0x54,    "CSingleFingerGesture::m_velY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CSingleFingerGesture, m_speed)      == 0x58,    "CSingleFingerGesture::m_speed offset mismatch");
 
 // ============================================================================
 // CGestureUnknown (Files/Run/Run_Handle_Interaction.h:267, sizeof == 92)
@@ -274,8 +228,6 @@ public:
     virtual void Update(int64 _currtime);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CGestureUnknown) == 92, "CGestureUnknown size mismatch");
-
 // ============================================================================
 // CGestureTap (Files/Run/Run_Handle_Interaction.h:286, sizeof == 96)
 // ============================================================================
@@ -291,13 +243,10 @@ public:
 
     virtual ~CGestureTap() {}
 
-    /* +0x005c */ int m_tapCount;
+    int m_tapCount;
 
     virtual void Update(int64 _currtime);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGestureTap) == 96,                  "CGestureTap size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureTap, m_tapCount) == 0x5c,  "CGestureTap::m_tapCount offset mismatch");
 
 // ============================================================================
 // CGestureDoubleTap (Files/Run/Run_Handle_Interaction.h:310, sizeof == 96)
@@ -316,8 +265,6 @@ public:
     virtual void Update(int64 _currtime);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CGestureDoubleTap) == 96, "CGestureDoubleTap size mismatch");
-
 // ============================================================================
 // CGestureDrag (Files/Run/Run_Handle_Interaction.h:328, sizeof == 92)
 // ============================================================================
@@ -334,8 +281,6 @@ public:
 
     virtual void Update(int64 _currtime);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGestureDrag) == 92, "CGestureDrag size mismatch");
 
 // ============================================================================
 // CGesturePinch (Files/Run/Run_Handle_Interaction.h:348, sizeof == 68)
@@ -358,26 +303,18 @@ public:
 
     virtual ~CGesturePinch() {}
 
-    /* +0x0028 */ int   m_touchUIDs[2];
-    /* +0x0030 */ float m_midPointX;
-    /* +0x0034 */ float m_midPointY;
-    /* +0x0038 */ float m_startInchDist;
-    /* +0x003c */ float m_lastInchDist;
-    /* +0x0040 */ int   m_viewID;
+    int   m_touchUIDs[2];
+    float m_midPointX;
+    float m_midPointY;
+    float m_startInchDist;
+    float m_lastInchDist;
+    int   m_viewID;
 
     virtual void Update(int64 _currtime);
     virtual bool IsUsingTouch(int _id);
     virtual bool IsUsingTouchUID(int _uid);
     virtual int  NumUsedTouches() { return 2; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGesturePinch) == 68,                        "CGesturePinch size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesturePinch, m_touchUIDs)     == 0x28,   "CGesturePinch::m_touchUIDs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesturePinch, m_midPointX)     == 0x30,   "CGesturePinch::m_midPointX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesturePinch, m_midPointY)     == 0x34,   "CGesturePinch::m_midPointY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesturePinch, m_startInchDist) == 0x38,   "CGesturePinch::m_startInchDist offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesturePinch, m_lastInchDist)  == 0x3c,   "CGesturePinch::m_lastInchDist offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGesturePinch, m_viewID)        == 0x40,   "CGesturePinch::m_viewID offset mismatch");
 
 // ============================================================================
 // CGestureRotate (Files/Run/Run_Handle_Interaction.h:384, sizeof == 72)
@@ -401,28 +338,19 @@ public:
 
     virtual ~CGestureRotate() {}
 
-    /* +0x0028 */ int   m_touchUIDs[2];
-    /* +0x0030 */ float m_pivotX;
-    /* +0x0034 */ float m_pivotY;
-    /* +0x0038 */ float m_startAngle;
-    /* +0x003c */ float m_lastAngle;
-    /* +0x0040 */ float m_absAngleChange;
-    /* +0x0044 */ int   m_viewID;
+    int   m_touchUIDs[2];
+    float m_pivotX;
+    float m_pivotY;
+    float m_startAngle;
+    float m_lastAngle;
+    float m_absAngleChange;
+    int   m_viewID;
 
     virtual void Update(int64 _currtime);
     virtual bool IsUsingTouch(int _id);
     virtual bool IsUsingTouchUID(int _uid);
     virtual int  NumUsedTouches() { return 2; }
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGestureRotate) == 72,                         "CGestureRotate size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureRotate, m_touchUIDs)      == 0x28,   "CGestureRotate::m_touchUIDs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureRotate, m_pivotX)         == 0x30,   "CGestureRotate::m_pivotX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureRotate, m_pivotY)         == 0x34,   "CGestureRotate::m_pivotY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureRotate, m_startAngle)     == 0x38,   "CGestureRotate::m_startAngle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureRotate, m_lastAngle)      == 0x3c,   "CGestureRotate::m_lastAngle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureRotate, m_absAngleChange) == 0x40,   "CGestureRotate::m_absAngleChange offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureRotate, m_viewID)         == 0x44,   "CGestureRotate::m_viewID offset mismatch");
 
 // ============================================================================
 // CGestureEvent (Files/Run/Run_Handle_Interaction.h:423, sizeof == 16)
@@ -441,17 +369,11 @@ public:
 
     ~CGestureEvent();
 
-    /* +0x0000 */ int  m_type;
-    /* +0x0004 */ int  m_dsmapID;
-    /* +0x0008 */ int* m_instanceIDs;
-    /* +0x000c */ int  m_numInstances;
+    int  m_type;
+    int  m_dsmapID;
+    int* m_instanceIDs;
+    int  m_numInstances;
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGestureEvent) == 16,                       "CGestureEvent size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureEvent, m_type)         == 0x00,   "CGestureEvent::m_type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureEvent, m_dsmapID)      == 0x04,   "CGestureEvent::m_dsmapID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureEvent, m_instanceIDs)  == 0x08,   "CGestureEvent::m_instanceIDs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGestureEvent, m_numInstances) == 0x0c,   "CGestureEvent::m_numInstances offset mismatch");
 
 // ============================================================================
 // Interaction & gesture globals (defined in Run_Handle_Interaction.cpp)

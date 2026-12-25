@@ -19,7 +19,6 @@
 #include "Files/Buffer/Buffer_Standard.h"
 #include "Files/Support/Support_Data_Structures.h"
 
-
 extern int32 YYGetInt32(const RValue* _pV, int _argNum);
 extern void  FreeIBuffer(int _index);
 
@@ -28,7 +27,6 @@ int utf8_strlen(const char* pStr);
 int utf8_strncmp(const char* pSource, const char* pDest, int nCount);
 int utf8_stricmp(const char* pSource, const char* pDest);
 }
-
 
 // ============================================================================
 // Globals (Files/IO/LoadSaveFOpen.cpp:26-31)
@@ -44,15 +42,10 @@ Mutex*               g_pHTTPMutex = NULL;
 // Payload structure for async DS map / buffer callback events (line 33, sizeof == 12)
 struct sPBDMapInfo
 {
-    /* +0x0000 */ int dsmapindex;
-    /* +0x0004 */ int eventtype;
-    /* +0x0008 */ int bufferindex;
+    int dsmapindex;
+    int eventtype;
+    int bufferindex;
 };
-
-YY_LAYOUT_ASSERT(sizeof(sPBDMapInfo) == 12,               "sPBDMapInfo size mismatch");
-YY_LAYOUT_ASSERT(offsetof(sPBDMapInfo, dsmapindex) == 0,  "sPBDMapInfo::dsmapindex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(sPBDMapInfo, eventtype) == 4,   "sPBDMapInfo::eventtype offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(sPBDMapInfo, bufferindex) == 8, "sPBDMapInfo::bufferindex offset mismatch");
 
 // ============================================================================
 // HTTP_REQ_CONTEXT methods

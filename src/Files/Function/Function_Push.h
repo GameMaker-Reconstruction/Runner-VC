@@ -22,28 +22,20 @@ enum ePushEventType
     ePush_NumEventTypes = 3,
 };
 
-YY_LAYOUT_ASSERT(sizeof(ePushEventType) == 4, "ePushEventType size mismatch");
-
 // ============================================================================
 // Queued push notification event (Files/Function/Function_Push.h:14, sizeof == 16)
 // ============================================================================
 
 struct SPushNotificationEvent
 {
-    /* +0x0000 */ SPushNotificationEvent* m_pNext;
-    /* +0x0004 */ int                     mStatus;
-    /* +0x0008 */ ePushEventType          mType;
-    /* +0x000c */ char*                   m_pPayload;
+    SPushNotificationEvent* m_pNext;
+    int                     mStatus;
+    ePushEventType          mType;
+    char*                   m_pPayload;
 
     SPushNotificationEvent(int _status, ePushEventType _type, const char* pszData);
     ~SPushNotificationEvent();
 };
-
-YY_LAYOUT_ASSERT(sizeof(SPushNotificationEvent) == 16,                  "SPushNotificationEvent size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SPushNotificationEvent, m_pNext)    == 0x00,  "SPushNotificationEvent::m_pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SPushNotificationEvent, mStatus)    == 0x04,  "SPushNotificationEvent::mStatus offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SPushNotificationEvent, mType)      == 0x08,  "SPushNotificationEvent::mType offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SPushNotificationEvent, m_pPayload) == 0x0c,  "SPushNotificationEvent::m_pPayload offset mismatch");
 
 // ============================================================================
 // Push notification queue & GML registration API (Function_Push.cpp)

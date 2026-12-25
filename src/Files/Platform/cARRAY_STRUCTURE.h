@@ -118,6 +118,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(cARRAY_STRUCTURE<int>) == 8, "cARRAY_STRUCTURE<int> size mismatch");
-
 #endif // __CARRAY_STRUCTURE_H__

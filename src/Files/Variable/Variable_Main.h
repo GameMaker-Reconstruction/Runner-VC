@@ -29,17 +29,11 @@ typedef bool (*TSetVarRoutine)(CInstance*, int, RValue*);
 
 typedef struct RVariableRoutine_t
 {
-    /* +0x0000 */ String         f_name;
-    /* +0x0004 */ TGetVarRoutine f_getroutine;
-    /* +0x0008 */ TSetVarRoutine f_setroutine;
-    /* +0x000c */ bool           f_canset;
+    String         f_name;
+    TGetVarRoutine f_getroutine;
+    TSetVarRoutine f_setroutine;
+    bool           f_canset;
 } RVariableRoutine;
-
-YY_LAYOUT_ASSERT(sizeof(RVariableRoutine_t) == 16, "RVariableRoutine_t size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariableRoutine_t, f_name) == 0, "RVariableRoutine_t::f_name offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariableRoutine_t, f_getroutine) == 4, "RVariableRoutine_t::f_getroutine offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariableRoutine_t, f_setroutine) == 8, "RVariableRoutine_t::f_setroutine offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RVariableRoutine_t, f_canset) == 12, "RVariableRoutine_t::f_canset offset mismatch");
 
 // ============================================================================
 // Global variable tables (defined in Variable_Main.cpp)

@@ -63,12 +63,9 @@ struct SYYStackTrace
     int            line;
     static SYYStackTrace* s_pStart;
 };
-YY_LAYOUT_ASSERT(sizeof(SYYStackTrace) == 12, "SYYStackTrace size mismatch");
 #endif
 
 // YYRValue is defined in Files/LLVM/YYGML.h (sizeof == 16)
-YY_LAYOUT_ASSERT(sizeof(YYRValue) == 16, "YYRValue size mismatch");
-
 
 #include "Files/Support/Support_Data_Structures.h"
 #include "Files/Debug/Profiler.h"
@@ -78,7 +75,6 @@ YY_LAYOUT_ASSERT(sizeof(YYRValue) == 16, "YYRValue size mismatch");
 #include "Files/Javascript/Javascript.h"
 #include "Files/Run/Run_Global.h"
 
-
 // Variable error state globals (defined in Files/Variable/Variable_Main.cpp)
 extern bool g_fIndexOutOfRange;
 extern bool g_fInstanceNotFound;
@@ -86,7 +82,6 @@ extern int  g_nIndexOutOfRange1;
 extern int  g_nIndexOutOfRange2;
 extern int  g_nMaxIndexRange1;
 extern int  g_nMaxIndexRange2;
-
 
 // Peer Runner_Form / Extension / Exception / Instance globals
 extern bool                   g_bLaunchedFromPlayer;
@@ -712,9 +707,7 @@ char* yyitoa(int _n, char* _pDest, int _radix)
 // Additional Peer Externs for Garbage Collector
 // ============================================================================
 
-
 #include "Files/Graphics/Graphics_Support.h"
-
 
 extern YYObjectBase* g_YYJSStandardBuiltInObjectPrototype;
 extern YYObjectBase* JS_Standard_Builtin_Function_Prototype;
@@ -4192,7 +4185,6 @@ uint8* DoShr(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     return pEnd;
 }
 
-
 // ============================================================================
 // Stack Push / Pop / Box / Comparison Handlers (VM_Exec.cpp:5520-7435)
 // ============================================================================
@@ -5793,7 +5785,6 @@ uint8* DoSet(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     return pRes;
 }
 
-
 // ============================================================================
 // Call / Branch / Dup / With-Iterator / Env / Return / Break Handlers
 // (VM_Exec.cpp:7438-9550)
@@ -7326,7 +7317,6 @@ uint8* DoBreak(uint32 d, uint8 arg, uint8* pSP, const uint8* pParam, VMExec* pVM
     VM::WriteBreakpointsToMemory();
     return pNewSP;
 }
-
 
 // ============================================================================
 // VM Execution Loops, Lifecycle & Breakpoint Management

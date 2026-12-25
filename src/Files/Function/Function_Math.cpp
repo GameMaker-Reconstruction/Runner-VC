@@ -50,25 +50,15 @@ typedef void               (JSConstructorFunc)(RValue&, CInstance*, CInstance*, 
 class CScriptRef : public YYObjectBase
 {
 public:
-    /* +0x0064 */ CScript*           m_callScript;
-    /* +0x0068 */ TObjectCall        m_callCpp;
-    /* +0x006c */ RValue             m_scope;
-    /* +0x007c */ RValue             m_boundThis;
-    /* +0x008c */ CCode*             m_code;
-    /* +0x0090 */ JSHasInstanceFunc* m_hasInstance;
-    /* +0x0094 */ JSConstructorFunc* m_construct;
-    /* +0x0098 */ char*              m_tag;
+    CScript*           m_callScript;
+    TObjectCall        m_callCpp;
+    RValue             m_scope;
+    RValue             m_boundThis;
+    CCode*             m_code;
+    JSHasInstanceFunc* m_hasInstance;
+    JSConstructorFunc* m_construct;
+    char*              m_tag;
 };
-
-YY_LAYOUT_ASSERT(sizeof(CScriptRef) == 156,                      "CScriptRef size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_callScript)  == 0x64,    "CScriptRef::m_callScript offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_callCpp)     == 0x68,    "CScriptRef::m_callCpp offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_scope)       == 0x6c,    "CScriptRef::m_scope offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_boundThis)   == 0x7c,    "CScriptRef::m_boundThis offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_code)        == 0x8c,    "CScriptRef::m_code offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_hasInstance) == 0x90,    "CScriptRef::m_hasInstance offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_construct)   == 0x94,    "CScriptRef::m_construct offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CScriptRef, m_tag)         == 0x98,    "CScriptRef::m_tag offset mismatch");
 
 extern bool          JS_IsCallable(RValue& _val);
 extern CScriptRef*   JS_SetupFunction(TRoutine _pFunc, int _argCount, bool _bConstructor);

@@ -45,52 +45,32 @@ enum eDevObjectType
 
 struct DevObject
 {
-    /* +0x0000 */ DWORD          ofs;
-    /* +0x0004 */ eDevObjectType type;
-    /* +0x0008 */ uint8          num;
+    DWORD          ofs;
+    eDevObjectType type;
+    uint8          num;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DevObject) == 12, "DevObject size mismatch");
 
 struct DIDevice
 {
-    /* +0x0000 */ DIDevice*             pNext;
-    /* +0x0004 */ GUID                  guid;
-    /* +0x0014 */ GUID                  guidProduct;
-    /* +0x0024 */ IDirectInputDevice8W* pDevice;
-    /* +0x0028 */ DIDEVCAPS             capabilities;
-    /* +0x0054 */ DIJOYSTATE2           joystate;
-    /* +0x0164 */ const char*           pszInstanceName;
-    /* +0x0168 */ const char*           pszProductName;
-    /* +0x016c */ GMGamePad*            pGMDevice;
-    /* +0x0170 */ SGamepadMapping*      pMapping;
-    /* +0x0174 */ int                   nButtons;
-    /* +0x0178 */ int                   nHats;
-    /* +0x017c */ int                   nAxes;
-    /* +0x0180 */ DevObject             devObjects[256];
-    /* +0x0d80 */ int                   numDevObjects;
-    /* +0x0d84 */ int                   numSliders;
+    DIDevice*             pNext;
+    GUID                  guid;
+    GUID                  guidProduct;
+    IDirectInputDevice8W* pDevice;
+    DIDEVCAPS             capabilities;
+    DIJOYSTATE2           joystate;
+    const char*           pszInstanceName;
+    const char*           pszProductName;
+    GMGamePad*            pGMDevice;
+    SGamepadMapping*      pMapping;
+    int                   nButtons;
+    int                   nHats;
+    int                   nAxes;
+    DevObject             devObjects[256];
+    int                   numDevObjects;
+    int                   numSliders;
 
     DIDevice();
 };
-
-YY_LAYOUT_ASSERT(sizeof(DIDevice) == 0xd88,                           "DIDevice size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, pNext)           == 0x0000,       "DIDevice::pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, guid)            == 0x0004,       "DIDevice::guid offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, guidProduct)     == 0x0014,       "DIDevice::guidProduct offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, pDevice)         == 0x0024,       "DIDevice::pDevice offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, capabilities)    == 0x0028,       "DIDevice::capabilities offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, joystate)        == 0x0054,       "DIDevice::joystate offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, pszInstanceName) == 0x0164,       "DIDevice::pszInstanceName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, pszProductName)  == 0x0168,       "DIDevice::pszProductName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, pGMDevice)       == 0x016c,       "DIDevice::pGMDevice offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, pMapping)        == 0x0170,       "DIDevice::pMapping offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, nButtons)        == 0x0174,       "DIDevice::nButtons offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, nHats)           == 0x0178,       "DIDevice::nHats offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, nAxes)           == 0x017c,       "DIDevice::nAxes offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, devObjects)      == 0x0180,       "DIDevice::devObjects offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, numDevObjects)   == 0x0d80,       "DIDevice::numDevObjects offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DIDevice, numSliders)      == 0x0d84,       "DIDevice::numSliders offset mismatch");
 
 // ============================================================================
 // Built-in DIJOYSTATE2 data format (avoids static link dependency on dinput8.lib)

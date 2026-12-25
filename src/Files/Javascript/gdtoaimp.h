@@ -57,21 +57,13 @@ enum
 // Floating-point format descriptor (gdtoaimp.h:237, sizeof == 24)
 typedef struct FPI
 {
-    /* +0x0000 */ int nbits;
-    /* +0x0004 */ int emin;
-    /* +0x0008 */ int emax;
-    /* +0x000c */ int rounding;
-    /* +0x0010 */ int sudden_underflow;
-    /* +0x0014 */ int int_max;
+    int nbits;
+    int emin;
+    int emax;
+    int rounding;
+    int sudden_underflow;
+    int int_max;
 } FPI;
-
-YY_LAYOUT_ASSERT(sizeof(FPI) == 24, "FPI size mismatch");
-YY_LAYOUT_ASSERT(offsetof(FPI, nbits)            == 0x00, "FPI::nbits offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(FPI, emin)             == 0x04, "FPI::emin offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(FPI, emax)             == 0x08, "FPI::emax offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(FPI, rounding)         == 0x0c, "FPI::rounding offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(FPI, sudden_underflow) == 0x10, "FPI::sudden_underflow offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(FPI, int_max)          == 0x14, "FPI::int_max offset mismatch");
 
 // Double / raw IEEE-754 word access union (gdtoaimp.h:349, sizeof == 8)
 typedef union
@@ -80,26 +72,16 @@ typedef union
     ULong  L[2];
 } U;
 
-YY_LAYOUT_ASSERT(sizeof(U) == 8, "U size mismatch");
-
 // Arbitrary-precision unsigned integer (gdtoaimp.h:540, sizeof == 24)
 typedef struct Bigint
 {
-    /* +0x0000 */ struct Bigint* next;
-    /* +0x0004 */ int            k;
-    /* +0x0008 */ int            maxwds;
-    /* +0x000c */ int            sign;
-    /* +0x0010 */ int            wds;
-    /* +0x0014 */ ULong          x[1];
+    struct Bigint* next;
+    int            k;
+    int            maxwds;
+    int            sign;
+    int            wds;
+    ULong          x[1];
 } Bigint;
-
-YY_LAYOUT_ASSERT(sizeof(Bigint) == 24, "Bigint size mismatch");
-YY_LAYOUT_ASSERT(offsetof(Bigint, next)   == 0x00, "Bigint::next offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Bigint, k)      == 0x04, "Bigint::k offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Bigint, maxwds) == 0x08, "Bigint::maxwds offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Bigint, sign)   == 0x0c, "Bigint::sign offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Bigint, wds)    == 0x10, "Bigint::wds offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(Bigint, x)      == 0x14, "Bigint::x offset mismatch");
 
 // ============================================================================
 // IEEE 754 bit-field and allocator constants

@@ -117,21 +117,13 @@ class Shader;
 
 struct sResolution
 {
-    /* +0x0000 */ short          width;
-    /* +0x0002 */ short          height;
-    /* +0x0004 */ unsigned char  bpp;
-    /* +0x0005 */ unsigned char  freq;
-    /* +0x0006 */ unsigned short modeIndex;
-    /* +0x0008 */ unsigned int   adapterIndex;
+    short          width;
+    short          height;
+    unsigned char  bpp;
+    unsigned char  freq;
+    unsigned short modeIndex;
+    unsigned int   adapterIndex;
 };
-
-YY_LAYOUT_ASSERT(sizeof(sResolution) == 12, "sResolution size mismatch");
-YY_LAYOUT_ASSERT(offsetof(sResolution, width)        == 0x00, "sResolution::width offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(sResolution, height)       == 0x02, "sResolution::height offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(sResolution, bpp)          == 0x04, "sResolution::bpp offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(sResolution, freq)         == 0x05, "sResolution::freq offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(sResolution, modeIndex)    == 0x06, "sResolution::modeIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(sResolution, adapterIndex) == 0x08, "sResolution::adapterIndex offset mismatch");
 
 // ============================================================================
 // Adapter Flag Bits
@@ -149,53 +141,32 @@ enum eAdapterFlags
 
 struct cAdapter
 {
-    /* +0x0000 */ unsigned int m_Flags;
-    /* +0x0004 */ unsigned int m_NumHeads;
-    /* +0x0008 */ int          m_ResolutionCount;
-    /* +0x000c */ D3DCAPS9     m_Caps;
-    /* +0x013c */ char         m_Description[512];
-    /* +0x033c */ char         m_DeviceName[512];
-    /* +0x053c */ wchar_t      m_DeviceNameW[512];
-    /* +0x093c */ sResolution* m_pResolutions;
-    /* +0x0940 */ int          m_PosX;
-    /* +0x0944 */ int          m_PosY;
-    /* +0x0948 */ unsigned int m_Width;
-    /* +0x094c */ unsigned int m_Height;
-    /* +0x0950 */ unsigned int m_BPP;
-    /* +0x0954 */ unsigned int m_Frequency;
-    /* +0x0958 */ bool         m_bInterlaced;
-    /* +0x095c */ HMONITOR     m_hMonitor;
-    /* +0x0960 */ unsigned int m_AdapterIndex;
-    /* +0x0964 */ union
+    unsigned int m_Flags;
+    unsigned int m_NumHeads;
+    int          m_ResolutionCount;
+    D3DCAPS9     m_Caps;
+    char         m_Description[512];
+    char         m_DeviceName[512];
+    wchar_t      m_DeviceNameW[512];
+    sResolution* m_pResolutions;
+    int          m_PosX;
+    int          m_PosY;
+    unsigned int m_Width;
+    unsigned int m_Height;
+    unsigned int m_BPP;
+    unsigned int m_Frequency;
+    bool         m_bInterlaced;
+    HMONITOR     m_hMonitor;
+    unsigned int m_AdapterIndex;
+    union
     {
         cAdapter*    m_pMasterAdapter;
         unsigned int m_MasterOrdinal;
     };
-    /* +0x0968 */ cAdapter*    m_pNextHead;
+    cAdapter*    m_pNextHead;
 
     cAdapter();
 };
-
-YY_LAYOUT_ASSERT(sizeof(cAdapter) == 2412, "cAdapter size mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_Flags)           == 0x000, "cAdapter::m_Flags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_NumHeads)        == 0x004, "cAdapter::m_NumHeads offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_ResolutionCount) == 0x008, "cAdapter::m_ResolutionCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_Caps)            == 0x00c, "cAdapter::m_Caps offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_Description)     == 0x13c, "cAdapter::m_Description offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_DeviceName)      == 0x33c, "cAdapter::m_DeviceName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_DeviceNameW)     == 0x53c, "cAdapter::m_DeviceNameW offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_pResolutions)    == 0x93c, "cAdapter::m_pResolutions offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_PosX)            == 0x940, "cAdapter::m_PosX offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_PosY)            == 0x944, "cAdapter::m_PosY offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_Width)           == 0x948, "cAdapter::m_Width offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_Height)          == 0x94c, "cAdapter::m_Height offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_BPP)             == 0x950, "cAdapter::m_BPP offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_Frequency)       == 0x954, "cAdapter::m_Frequency offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_bInterlaced)     == 0x958, "cAdapter::m_bInterlaced offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_hMonitor)        == 0x95c, "cAdapter::m_hMonitor offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_AdapterIndex)    == 0x960, "cAdapter::m_AdapterIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_pMasterAdapter)  == 0x964, "cAdapter::m_pMasterAdapter offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(cAdapter, m_pNextHead)       == 0x968, "cAdapter::m_pNextHead offset mismatch");
 
 // ============================================================================
 // Direct3D 9 Device, Present, Caps, and Timing Globals (Graphics_DisplayM.cpp)

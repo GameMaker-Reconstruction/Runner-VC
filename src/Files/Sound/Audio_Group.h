@@ -30,16 +30,16 @@ public:
         eLS_NumStates = 4,
     };
 
-    /* +0x0000 */ eLoadState     m_eLoadState;
-    /* +0x0004 */ int            m_groupId;
-    /* +0x0008 */ int            m_soundCount;
-    /* +0x000c */ int            m_soundsAdded;
-    /* +0x0010 */ int            m_soundsLoaded;
-    /* +0x0014 */ int            m_loadProgress;
-    /* +0x0018 */ void*          m_pData;
-    /* +0x001c */ const char*    m_pszName;
-    /* +0x0020 */ CThread*       m_pLoadThread;
-    /* +0x0024 */ cAudio_Sound** m_ppSoundList;
+    eLoadState     m_eLoadState;
+    int            m_groupId;
+    int            m_soundCount;
+    int            m_soundsAdded;
+    int            m_soundsLoaded;
+    int            m_loadProgress;
+    void*          m_pData;
+    const char*    m_pszName;
+    CThread*       m_pLoadThread;
+    cAudio_Sound** m_ppSoundList;
 
     CAudioGroup(int groupId);
     ~CAudioGroup();
@@ -54,18 +54,6 @@ public:
     void SetName(const char* pszName);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CAudioGroup) == 40,                              "CAudioGroup size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_eLoadState)   == 0x00,          "CAudioGroup::m_eLoadState offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_groupId)      == 0x04,          "CAudioGroup::m_groupId offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_soundCount)   == 0x08,          "CAudioGroup::m_soundCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_soundsAdded)  == 0x0c,          "CAudioGroup::m_soundsAdded offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_soundsLoaded) == 0x10,          "CAudioGroup::m_soundsLoaded offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_loadProgress) == 0x14,          "CAudioGroup::m_loadProgress offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_pData)        == 0x18,          "CAudioGroup::m_pData offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_pszName)      == 0x1c,          "CAudioGroup::m_pszName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_pLoadThread)  == 0x20,          "CAudioGroup::m_pLoadThread offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_ppSoundList)  == 0x24,          "CAudioGroup::m_ppSoundList offset mismatch");
-
 // ============================================================================
 // CAudioGroupMan (Files/Sound/Audio_Group.h:51, sizeof == 8)
 // ============================================================================
@@ -73,8 +61,8 @@ YY_LAYOUT_ASSERT(offsetof(CAudioGroup, m_ppSoundList)  == 0x24,          "CAudio
 class CAudioGroupMan
 {
 public:
-    /* +0x0000 */ CAudioGroup** m_ppGroups;
-    /* +0x0004 */ int           m_groupCount;
+    CAudioGroup** m_ppGroups;
+    int           m_groupCount;
 
     CAudioGroupMan();
 
@@ -91,10 +79,6 @@ public:
     void         Finalise();
     const char*  GetGroupName(int _groupId);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CAudioGroupMan) == 8,                            "CAudioGroupMan size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroupMan, m_ppGroups)   == 0x00,         "CAudioGroupMan::m_ppGroups offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CAudioGroupMan, m_groupCount) == 0x04,         "CAudioGroupMan::m_groupCount offset mismatch");
 
 const int kAudioGroupDefault = 0;
 

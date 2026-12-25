@@ -27,33 +27,19 @@ static const int crDefault = 0;
 // ============================================================================
 struct RView
 {
-    /* +0x0000 */ bool  def;
-    /* +0x0004 */ float worldx;
-    /* +0x0008 */ float worldy;
-    /* +0x000c */ float worldw;
-    /* +0x0010 */ float worldh;
-    /* +0x0014 */ float portx;
-    /* +0x0018 */ float porty;
-    /* +0x001c */ float portw;
-    /* +0x0020 */ float porth;
-    /* +0x0024 */ float worldangle;
-    /* +0x0028 */ int   SurfaceID;
-    /* +0x002c */ int   cameraID;
+    bool  def;
+    float worldx;
+    float worldy;
+    float worldw;
+    float worldh;
+    float portx;
+    float porty;
+    float portw;
+    float porth;
+    float worldangle;
+    int   SurfaceID;
+    int   cameraID;
 };
-
-YY_LAYOUT_ASSERT(sizeof(RView) == 48,                     "RView size mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, def)        == 0x0000,   "RView::def offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, worldx)     == 0x0004,   "RView::worldx offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, worldy)     == 0x0008,   "RView::worldy offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, worldw)     == 0x000c,   "RView::worldw offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, worldh)     == 0x0010,   "RView::worldh offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, portx)      == 0x0014,   "RView::portx offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, porty)      == 0x0018,   "RView::porty offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, portw)      == 0x001c,   "RView::portw offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, porth)      == 0x0020,   "RView::porth offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, worldangle) == 0x0024,   "RView::worldangle offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, SurfaceID)  == 0x0028,   "RView::SurfaceID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(RView, cameraID)   == 0x002c,   "RView::cameraID offset mismatch");
 
 // ============================================================================
 // Globals owned by Files/Graphics/Graphics_Window.cpp

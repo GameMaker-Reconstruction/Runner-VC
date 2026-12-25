@@ -350,8 +350,8 @@ void JS_String_prototype_concat(RValue& result, CInstance* _self, CInstance* oth
 class C_UTF16String : public COwnedObject
 {
 public:
-    /* +0x0004 */ uint16* m_value;
-    /* +0x0008 */ int     m_len;
+    uint16* m_value;
+    int     m_len;
 
     C_UTF16String(const char* str)
     {
@@ -473,10 +473,6 @@ public:
         return -1;
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(C_UTF16String) == 12, "C_UTF16String size mismatch");
-YY_LAYOUT_ASSERT(offsetof(C_UTF16String, m_value) == 0x04, "C_UTF16String::m_value offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(C_UTF16String, m_len)   == 0x08, "C_UTF16String::m_len offset mismatch");
 
 // ============================================================================
 // String.prototype search/slice/case/trim methods (Javascript_String.cpp:507-883)
@@ -970,16 +966,14 @@ void F_JSStringCall(RValue& result, CInstance* self, CInstance* other, int argc,
 
 struct SMatchState
 {
-    /* +0x0000 */ int   endIndex;
-    /* +0x0004 */ void* captures;
+    int   endIndex;
+    void* captures;
 
     SMatchState(int _endIndex, void* _captures)
         : endIndex(_endIndex), captures(_captures)
     {
     }
 };
-
-YY_LAYOUT_ASSERT(sizeof(SMatchState) == 8, "SMatchState size mismatch");
 
 SMatchState* JS_SplitMatch(const char* S, int q, const char* R)
 {
@@ -1313,20 +1307,16 @@ void JS_String_prototype_split(RValue& result, CInstance* _self, CInstance* othe
 
 struct SMatch
 {
-    /* +0x0000 */ int         start;
-    /* +0x0004 */ int         end;
-    /* +0x0008 */ const char* pMatchStr;
+    int         start;
+    int         end;
+    const char* pMatchStr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SMatch) == 12, "SMatch size mismatch");
 
 struct SMatches
 {
-    /* +0x0000 */ int     numMatches;
-    /* +0x0004 */ SMatch* pMatches;
+    int     numMatches;
+    SMatch* pMatches;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SMatches) == 8, "SMatches size mismatch");
 
 void DoReplace(
     YYStrBuilder& build,

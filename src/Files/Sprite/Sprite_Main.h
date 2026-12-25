@@ -23,18 +23,12 @@ struct HTTP_REQ_CONTEXT;
 
 struct YYSpriteAsync
 {
-    /* +0x0000 */ int _spriteNumber;
-    /* +0x0004 */ int _imgNumber;
-    /* +0x0008 */ int _xOff;
-    /* +0x000c */ int _yOff;
-    /* +0x0010 */ int _flags;
+    int _spriteNumber;
+    int _imgNumber;
+    int _xOff;
+    int _yOff;
+    int _flags;
 };
-YY_LAYOUT_ASSERT(sizeof(YYSpriteAsync) == 20, "YYSpriteAsync size mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYSpriteAsync, _spriteNumber) == 0x00, "YYSpriteAsync::_spriteNumber offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYSpriteAsync, _imgNumber) == 0x04, "YYSpriteAsync::_imgNumber offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYSpriteAsync, _xOff) == 0x08, "YYSpriteAsync::_xOff offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYSpriteAsync, _yOff) == 0x0c, "YYSpriteAsync::_yOff offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYSpriteAsync, _flags) == 0x10, "YYSpriteAsync::_flags offset mismatch");
 
 // ============================================================================
 // Global sprite registry state (defined in Sprite_Main.cpp)

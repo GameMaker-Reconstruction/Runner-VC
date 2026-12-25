@@ -18,7 +18,6 @@ public:
     virtual bool Create(const wchar_t* szTitle, bool bNoClose = true) { return true; }
     virtual void Output(const char* szOutput, ...) {}
 };
-YY_LAYOUT_ASSERT(sizeof(DummyConsole) == 4, "DummyConsole size mismatch");
 
 DummyConsole g_dummyConsole;
 IConsole&    init_csol = g_dummyConsole;

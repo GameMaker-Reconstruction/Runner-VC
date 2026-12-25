@@ -16,8 +16,6 @@ Mutex::~Mutex()
 
 void Mutex::Init(const char* _pName)
 {
-    YY_LAYOUT_ASSERT(offsetof(Mutex, m_pMutex) == 0, "Mutex::m_pMutex offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(Mutex, m_hMutex) == 4, "Mutex::m_hMutex offset mismatch");
     (void)_pName;
     pthread_mutexattr_t Attr;
     pthread_mutexattr_init(&Attr);

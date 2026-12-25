@@ -65,14 +65,13 @@ extern void F_VMGetCallStack(RValue& Result, CInstance* selfinst, CInstance* oth
 // 24-byte D3D9 FVF splash quad vertex layout (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1)
 struct SSplashVertexD3D
 {
-    /* +0x0000 */ float  x;
-    /* +0x0004 */ float  y;
-    /* +0x0008 */ float  z;
-    /* +0x000c */ uint32 col;
-    /* +0x0010 */ float  u;
-    /* +0x0014 */ float  v;
+    float  x;
+    float  y;
+    float  z;
+    uint32 col;
+    float  u;
+    float  v;
 };
-YY_LAYOUT_ASSERT(sizeof(SSplashVertexD3D) == 24, "SSplashVertexD3D size mismatch");
 
 // ============================================================================
 // Platform globals

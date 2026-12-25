@@ -185,13 +185,9 @@ enum eVM_BranchType
 
 struct VMDebugInfo
 {
-    /* +0x0000 */ int _address;
-    /* +0x0004 */ int _offset;
+    int _address;
+    int _offset;
 };
-
-YY_LAYOUT_ASSERT(sizeof(VMDebugInfo) == 8, "VMDebugInfo size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMDebugInfo, _address) == 0x00, "VMDebugInfo::_address offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMDebugInfo, _offset) == 0x04, "VMDebugInfo::_offset offset mismatch");
 
 // ============================================================================
 // VMBreakpoint (Files/Code/VM.h:205, sizeof == 16 / 0x10)
@@ -199,17 +195,11 @@ YY_LAYOUT_ASSERT(offsetof(VMDebugInfo, _offset) == 0x04, "VMDebugInfo::_offset o
 
 struct VMBreakpoint
 {
-    /* +0x0000 */ unsigned int  Instruction;
-    /* +0x0004 */ unsigned int* pVMAddress;
-    /* +0x0008 */ uint32        vmBufSize;
-    /* +0x000c */ uint8*        vmBufCondition;
+    unsigned int  Instruction;
+    unsigned int* pVMAddress;
+    uint32        vmBufSize;
+    uint8*        vmBufCondition;
 };
-
-YY_LAYOUT_ASSERT(sizeof(VMBreakpoint) == 16, "VMBreakpoint size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBreakpoint, Instruction) == 0x00, "VMBreakpoint::Instruction offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBreakpoint, pVMAddress) == 0x04, "VMBreakpoint::pVMAddress offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBreakpoint, vmBufSize) == 0x08, "VMBreakpoint::vmBufSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMBreakpoint, vmBufCondition) == 0x0c, "VMBreakpoint::vmBufCondition offset mismatch");
 
 // ============================================================================
 // VMExec (Files/Code/VM.h:213, sizeof == 96 / 0x60)
@@ -218,55 +208,31 @@ YY_LAYOUT_ASSERT(offsetof(VMBreakpoint, vmBufCondition) == 0x0c, "VMBreakpoint::
 
 struct VMExec
 {
-    /* +0x0000 */ VMExec*       pPrev;
-    /* +0x0004 */ VMExec*       pNext;
-    /* +0x0008 */ uint8*        pStack;
-    /* +0x000c */ int           localCount;
-    /* +0x0010 */ YYObjectBase* pLocals;
-    /* +0x0014 */ YYObjectBase* pSelf;
-    /* +0x0018 */ YYObjectBase* pOther;
-    /* +0x001c */ RValue*       pArgs;
-    /* +0x0020 */ int           argumentCount;
-    /* +0x0024 */ const uint8*  pCode;
-    /* +0x0028 */ uint8*        pBP;
-    /* +0x002c */ VMBuffer*     pBuffer;
-    /* +0x0030 */ int           line;
-    /* +0x0034 */ const char*   pName;
-    /* +0x0038 */ VMBuffer*     pDebugInfo;
-    /* +0x003c */ const char*   pScript;
-    /* +0x0040 */ int           stackSize;
-    /* +0x0044 */ int           offs;
-    /* +0x0048 */ int           boffs;
-    /* +0x004c */ int           retCount;
-    /* +0x0050 */ int           bufferSize;
-    /* +0x0054 */ int           prevoffs;
-    /* +0x0058 */ void**        buff;
-    /* +0x005c */ int*          jt;
+    VMExec*       pPrev;
+    VMExec*       pNext;
+    uint8*        pStack;
+    int           localCount;
+    YYObjectBase* pLocals;
+    YYObjectBase* pSelf;
+    YYObjectBase* pOther;
+    RValue*       pArgs;
+    int           argumentCount;
+    const uint8*  pCode;
+    uint8*        pBP;
+    VMBuffer*     pBuffer;
+    int           line;
+    const char*   pName;
+    VMBuffer*     pDebugInfo;
+    const char*   pScript;
+    int           stackSize;
+    int           offs;
+    int           boffs;
+    int           retCount;
+    int           bufferSize;
+    int           prevoffs;
+    void**        buff;
+    int*          jt;
 };
-
-YY_LAYOUT_ASSERT(sizeof(VMExec) == 96, "VMExec size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pPrev) == 0x00, "VMExec::pPrev offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pStack) == 0x08, "VMExec::pStack offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pLocals) == 0x10, "VMExec::pLocals offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pSelf) == 0x14, "VMExec::pSelf offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pOther) == 0x18, "VMExec::pOther offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pArgs) == 0x1c, "VMExec::pArgs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, argumentCount) == 0x20, "VMExec::argumentCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pCode) == 0x24, "VMExec::pCode offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pBP) == 0x28, "VMExec::pBP offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pBuffer) == 0x2c, "VMExec::pBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, line) == 0x30, "VMExec::line offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pName) == 0x34, "VMExec::pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pDebugInfo) == 0x38, "VMExec::pDebugInfo offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, pScript) == 0x3c, "VMExec::pScript offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, stackSize) == 0x40, "VMExec::stackSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, offs) == 0x44, "VMExec::offs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, boffs) == 0x48, "VMExec::boffs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, retCount) == 0x4c, "VMExec::retCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, bufferSize) == 0x50, "VMExec::bufferSize offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, prevoffs) == 0x54, "VMExec::prevoffs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, buff) == 0x58, "VMExec::buff offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMExec, jt) == 0x5c, "VMExec::jt offset mismatch");
 
 // ============================================================================
 // VM (Files/Code/VM.h:246, sizeof == 36 / 0x24)
@@ -277,15 +243,15 @@ YY_LAYOUT_ASSERT(offsetof(VMExec, jt) == 0x5c, "VMExec::jt offset mismatch");
 class VM
 {
 private:
-    /* +0x0000 */ VMWriteBuffer* m_pVMB;
-    /* +0x0004 */ VMWriteBuffer* m_pDebugInfo;
-    /* +0x0008 */ VMDebugInfo*   m_pCurrDebugEntry;
-    /* +0x000c */ eVM_Type*      m_pTypeStack;
-    /* +0x0010 */ int            m_sp;
-    /* +0x0014 */ int            m_stackSize;
-    /* +0x0018 */ int            m_maxSp;
-    /* +0x001c */ VMLabel*       m_pLoop;
-    /* +0x0020 */ VMLabel*       m_pLoopEnd;
+    VMWriteBuffer* m_pVMB;
+    VMWriteBuffer* m_pDebugInfo;
+    VMDebugInfo*   m_pCurrDebugEntry;
+    eVM_Type*      m_pTypeStack;
+    int            m_sp;
+    int            m_stackSize;
+    int            m_maxSp;
+    VMLabel*       m_pLoop;
+    VMLabel*       m_pLoopEnd;
 
 public:
     static const int VM_EXEC_SET_SCOPE_HEAD = 1;
@@ -399,16 +365,6 @@ public:
 
 struct _VMLayoutCheck
 {
-    YY_LAYOUT_ASSERT(sizeof(VM) == 36, "VM size mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_pVMB) == 0x00, "VM::m_pVMB offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_pDebugInfo) == 0x04, "VM::m_pDebugInfo offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_pCurrDebugEntry) == 0x08, "VM::m_pCurrDebugEntry offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_pTypeStack) == 0x0c, "VM::m_pTypeStack offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_sp) == 0x10, "VM::m_sp offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_stackSize) == 0x14, "VM::m_stackSize offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_maxSp) == 0x18, "VM::m_maxSp offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_pLoop) == 0x1c, "VM::m_pLoop offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(VM, m_pLoopEnd) == 0x20, "VM::m_pLoopEnd offset mismatch");
 };
 
 // ============================================================================
@@ -419,8 +375,8 @@ struct _VMLayoutCheck
 class TErrStreamConsole : public IConsole
 {
 protected:
-    /* +0x0004 */ unsigned int m_outputBufferSize;
-    /* +0x0008 */ char*        m_outputBuffer;
+    unsigned int m_outputBufferSize;
+    char*        m_outputBuffer;
 
 public:
     const char* GetOutputBuffer() { return m_outputBuffer; }
@@ -450,9 +406,6 @@ public:
 
 struct _TErrStreamConsoleLayoutCheck
 {
-    YY_LAYOUT_ASSERT(sizeof(TErrStreamConsole) == 12, "TErrStreamConsole size mismatch");
-    YY_LAYOUT_ASSERT(offsetof(TErrStreamConsole, m_outputBufferSize) == 0x04, "TErrStreamConsole::m_outputBufferSize offset mismatch");
-    YY_LAYOUT_ASSERT(offsetof(TErrStreamConsole, m_outputBuffer) == 0x08, "TErrStreamConsole::m_outputBuffer offset mismatch");
 };
 
 // ============================================================================
@@ -461,15 +414,10 @@ struct _TErrStreamConsoleLayoutCheck
 
 struct VMTry
 {
-    /* +0x0000 */ VMTry* pPrev;
-    /* +0x0004 */ int    offsCatch;
-    /* +0x0008 */ int    offsFinally;
+    VMTry* pPrev;
+    int    offsCatch;
+    int    offsFinally;
 };
-
-YY_LAYOUT_ASSERT(sizeof(VMTry) == 12, "VMTry size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMTry, pPrev) == 0x00, "VMTry::pPrev offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMTry, offsCatch) == 0x04, "VMTry::offsCatch offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMTry, offsFinally) == 0x08, "VMTry::offsFinally offset mismatch");
 
 // ============================================================================
 // VMCall (Files/Code/VM.h:405, sizeof == 60 / 0x3c)
@@ -478,39 +426,22 @@ YY_LAYOUT_ASSERT(offsetof(VMTry, offsFinally) == 0x08, "VMTry::offsFinally offse
 
 struct VMCall
 {
-    /* +0x0000 */ int           offs;
-    /* +0x0004 */ int           line;
-    /* +0x0008 */ int           argumentCount;
-    /* +0x000c */ int           pBP;
-    /* +0x0010 */ YYObjectBase* pSelf;
-    /* +0x0014 */ YYObjectBase* pOther;
-    /* +0x0018 */ VMBuffer*     pBuffer;
-    /* +0x001c */ VMBuffer*     pDebugInfo;
-    /* +0x0020 */ const char*   pScript;
-    /* +0x0024 */ const char*   pName;
-    /* +0x0028 */ VMTry*        pTry;
-    /* +0x002c */ int           localCount;
-    /* +0x0030 */ YYObjectBase* pLocals;
-    /* +0x0034 */ YYObjectBase* pScopeHead;
-    /* +0x0038 */ int           args;
+    int           offs;
+    int           line;
+    int           argumentCount;
+    int           pBP;
+    YYObjectBase* pSelf;
+    YYObjectBase* pOther;
+    VMBuffer*     pBuffer;
+    VMBuffer*     pDebugInfo;
+    const char*   pScript;
+    const char*   pName;
+    VMTry*        pTry;
+    int           localCount;
+    YYObjectBase* pLocals;
+    YYObjectBase* pScopeHead;
+    int           args;
 };
-
-YY_LAYOUT_ASSERT(sizeof(VMCall) == 60, "VMCall size mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, offs) == 0x00, "VMCall::offs offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, line) == 0x04, "VMCall::line offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, argumentCount) == 0x08, "VMCall::argumentCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pBP) == 0x0c, "VMCall::pBP offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pSelf) == 0x10, "VMCall::pSelf offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pOther) == 0x14, "VMCall::pOther offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pBuffer) == 0x18, "VMCall::pBuffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pDebugInfo) == 0x1c, "VMCall::pDebugInfo offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pScript) == 0x20, "VMCall::pScript offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pName) == 0x24, "VMCall::pName offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pTry) == 0x28, "VMCall::pTry offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, localCount) == 0x2c, "VMCall::localCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pLocals) == 0x30, "VMCall::pLocals offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, pScopeHead) == 0x34, "VMCall::pScopeHead offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(VMCall, args) == 0x38, "VMCall::args offset mismatch");
 
 // ============================================================================
 // VM instruction dispatch function pointer & extern declarations

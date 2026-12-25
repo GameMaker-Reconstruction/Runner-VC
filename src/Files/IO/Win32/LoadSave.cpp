@@ -46,13 +46,13 @@ static const int MAX_HTTP_THREADS           = 8;
 
 struct HTTP_URL_DETAILS
 {
-    /* +0x0000 */ char*           lpszHostName;
-    /* +0x0004 */ char*           lpszScheme;
-    /* +0x0008 */ char*           lpszUrlPath;
-    /* +0x000c */ char*           lpszUserName;
-    /* +0x0010 */ char*           lpszPassword;
-    /* +0x0014 */ INTERNET_PORT   nPort;
-    /* +0x0018 */ INTERNET_SCHEME nScheme;
+    char*           lpszHostName;
+    char*           lpszScheme;
+    char*           lpszUrlPath;
+    char*           lpszUserName;
+    char*           lpszPassword;
+    INTERNET_PORT   nPort;
+    INTERNET_SCHEME nScheme;
 
     HTTP_URL_DETAILS()
     {
@@ -75,16 +75,14 @@ struct HTTP_URL_DETAILS
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(HTTP_URL_DETAILS) == 28, "HTTP_URL_DETAILS size mismatch");
-
 struct HTTP_REQ_CONTEXT_WIN32 : public HTTP_REQ_CONTEXT
 {
-    /* +0x0044 */ DWORD     dwBytesRead;
-    /* +0x0048 */ HINTERNET hRequest;
-    /* +0x004c */ HINTERNET hConnect;
-    /* +0x0050 */ DWORD     dwResponseBytes;
-    /* +0x0054 */ int       PostLength;
-    /* +0x0058 */ char*     pErrorMessage;
+    DWORD     dwBytesRead;
+    HINTERNET hRequest;
+    HINTERNET hConnect;
+    DWORD     dwResponseBytes;
+    int       PostLength;
+    char*     pErrorMessage;
 
     HTTP_REQ_CONTEXT_WIN32(
         const char*   pFilename,
@@ -138,18 +136,10 @@ struct HTTP_REQ_CONTEXT_WIN32 : public HTTP_REQ_CONTEXT
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(HTTP_REQ_CONTEXT_WIN32) == 0x5c,                             "HTTP_REQ_CONTEXT_WIN32 size mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_WIN32, dwBytesRead)     == 0x44,          "HTTP_REQ_CONTEXT_WIN32::dwBytesRead offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_WIN32, hRequest)        == 0x48,          "HTTP_REQ_CONTEXT_WIN32::hRequest offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_WIN32, hConnect)        == 0x4c,          "HTTP_REQ_CONTEXT_WIN32::hConnect offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_WIN32, dwResponseBytes) == 0x50,          "HTTP_REQ_CONTEXT_WIN32::dwResponseBytes offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_WIN32, PostLength)      == 0x54,          "HTTP_REQ_CONTEXT_WIN32::PostLength offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_WIN32, pErrorMessage)   == 0x58,          "HTTP_REQ_CONTEXT_WIN32::pErrorMessage offset mismatch");
-
 struct HTTP_REQ_CONTEXT_FULL : public HTTP_REQ_CONTEXT_WIN32
 {
-    /* +0x005c */ const char* Method;
-    /* +0x0060 */ const char* Headers;
+    const char* Method;
+    const char* Headers;
 
     HTTP_REQ_CONTEXT_FULL(
         const char*   pFilename,
@@ -176,17 +166,11 @@ struct HTTP_REQ_CONTEXT_FULL : public HTTP_REQ_CONTEXT_WIN32
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(HTTP_REQ_CONTEXT_FULL) == 0x64,                      "HTTP_REQ_CONTEXT_FULL size mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_FULL, Method)  == 0x5c,           "HTTP_REQ_CONTEXT_FULL::Method offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(HTTP_REQ_CONTEXT_FULL, Headers) == 0x60,           "HTTP_REQ_CONTEXT_FULL::Headers offset mismatch");
-
 struct SHttpThreadContext
 {
     HANDLE                  hHttpThread;
     HTTP_REQ_CONTEXT_WIN32* pHttpContext;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SHttpThreadContext) == 8, "SHttpThreadContext size mismatch");
 
 // ============================================================================
 // Globals

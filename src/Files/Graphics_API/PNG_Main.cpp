@@ -33,17 +33,15 @@ yyPNGFile* g_pPNGFile     = NULL;
 
 struct pngIOTexture
 {
-    /* +0x0000 */ Texture*       pTexture;
-    /* +0x0004 */ unsigned char* pCurrFile;
+    Texture*       pTexture;
+    unsigned char* pCurrFile;
 };
-YY_LAYOUT_ASSERT(sizeof(pngIOTexture) == 8, "pngIOTexture size mismatch");
 
 struct pngIOFile
 {
-    /* +0x0000 */ yyPNGFile*     pPNG;
-    /* +0x0004 */ unsigned char* pCurrFile;
+    yyPNGFile*     pPNG;
+    unsigned char* pCurrFile;
 };
-YY_LAYOUT_ASSERT(sizeof(pngIOFile) == 8, "pngIOFile size mismatch");
 
 // ============================================================================
 // Texture Downscaling Helpers

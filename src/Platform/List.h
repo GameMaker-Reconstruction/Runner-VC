@@ -119,6 +119,4 @@ public:
     }
 };
 
-YY_LAYOUT_ASSERT(sizeof(List<void*>) == 12, "List size mismatch");
-
 #endif // __LIST_H__

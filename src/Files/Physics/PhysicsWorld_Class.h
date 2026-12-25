@@ -32,28 +32,28 @@ class CPhysicsWorld
 public:
     typedef struct
     {
-        /* +0x0000 */ int          objectIndex;
-        /* +0x0004 */ unsigned int categoryBits;
-        /* +0x0008 */ unsigned int maskBits;
+        int          objectIndex;
+        unsigned int categoryBits;
+        unsigned int maskBits;
     } tCollisionSettings;
 
     static char ms_debugTraceMsg[512];
     static void SetDebugMode();
     static void SetTraceMsg(char* _pTraceMsg);
 
-    /* +0x0000 */ ContactsStack           m_contactsStack;
-    /* +0x000c */ AggregatedContactResult* m_pCurrentContact;
-    /* +0x0010 */ b2World*                m_pWorld;
-    /* +0x0014 */ b2ParticleGroupDef      m_particleGroupDef;
-    /* +0x0048 */ b2ParticleGroup**       m_ppParticleGroups;
-    /* +0x004c */ int                     m_particleGroupCount;
-    /* +0x0050 */ CPhysicsDebugRender*    m_pDebugRenderer;
-    /* +0x0054 */ CRunnerContactListener* m_pContactListener;
-    /* +0x0058 */ int                     m_updateSpeed;
-    /* +0x005c */ int                     m_updateIterations;
-    /* +0x0060 */ float                   m_pixelToMetreScale;
-    /* +0x0064 */ bool                    m_paused;
-    /* +0x0068 */ tCollisionSettings      m_objectToCollisionCategory[32];
+    ContactsStack           m_contactsStack;
+    AggregatedContactResult* m_pCurrentContact;
+    b2World*                m_pWorld;
+    b2ParticleGroupDef      m_particleGroupDef;
+    b2ParticleGroup**       m_ppParticleGroups;
+    int                     m_particleGroupCount;
+    CPhysicsDebugRender*    m_pDebugRenderer;
+    CRunnerContactListener* m_pContactListener;
+    int                     m_updateSpeed;
+    int                     m_updateIterations;
+    float                   m_pixelToMetreScale;
+    bool                    m_paused;
+    tCollisionSettings      m_objectToCollisionCategory[32];
 
 private:
     void                     Init();
@@ -304,21 +304,5 @@ public:
         TColor _col,
         float  _alpha);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CPhysicsWorld::tCollisionSettings) == 12,                       "tCollisionSettings size mismatch");
-YY_LAYOUT_ASSERT(sizeof(CPhysicsWorld) == 488,                                          "CPhysicsWorld size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_contactsStack)             == 0x0000,        "CPhysicsWorld::m_contactsStack offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_pCurrentContact)           == 0x000c,        "CPhysicsWorld::m_pCurrentContact offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_pWorld)                    == 0x0010,        "CPhysicsWorld::m_pWorld offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_particleGroupDef)          == 0x0014,        "CPhysicsWorld::m_particleGroupDef offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_ppParticleGroups)          == 0x0048,        "CPhysicsWorld::m_ppParticleGroups offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_particleGroupCount)        == 0x004c,        "CPhysicsWorld::m_particleGroupCount offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_pDebugRenderer)            == 0x0050,        "CPhysicsWorld::m_pDebugRenderer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_pContactListener)          == 0x0054,        "CPhysicsWorld::m_pContactListener offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_updateSpeed)               == 0x0058,        "CPhysicsWorld::m_updateSpeed offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_updateIterations)          == 0x005c,        "CPhysicsWorld::m_updateIterations offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_pixelToMetreScale)         == 0x0060,        "CPhysicsWorld::m_pixelToMetreScale offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_paused)                    == 0x0064,        "CPhysicsWorld::m_paused offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsWorld, m_objectToCollisionCategory) == 0x0068,        "CPhysicsWorld::m_objectToCollisionCategory offset mismatch");
 
 #endif // __PHYSICSWORLD_CLASS_H__

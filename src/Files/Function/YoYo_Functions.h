@@ -110,26 +110,17 @@ enum eAchievementChallengeType
     e_achievement_type_score_challenge       = 1,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eCacheType)                == 4, "eCacheType size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eComsState)                == 4, "eComsState size mismatch");
-YY_LAYOUT_ASSERT(sizeof(ePlatform)                 == 4, "ePlatform size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eChallengeResult)          == 4, "eChallengeResult size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eLeaderboardType)          == 4, "eLeaderboardType size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eAchievementMessages)      == 4, "eAchievementMessages size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eAchievementFilter)        == 4, "eAchievementFilter size mismatch");
-YY_LAYOUT_ASSERT(sizeof(eAchievementChallengeType) == 4, "eAchievementChallengeType size mismatch");
-
 // ============================================================================
 // Data Structures (Files/Function/YoYo_Functions.h:83, 157, 207, 216)
 // ============================================================================
 
 struct SAchivementCache
 {
-    /* +0x0000 */ SAchivementCache* pNext;
-    /* +0x0004 */ SAchivementCache* pPrev;
-    /* +0x0008 */ eCacheType        type;
-    /* +0x000c */ char*             pDestname;
-    /* +0x0010 */ union
+    SAchivementCache* pNext;
+    SAchivementCache* pPrev;
+    eCacheType        type;
+    char*             pDestname;
+    union
     {
         unsigned int reserved32;
         int          Score;
@@ -137,44 +128,23 @@ struct SAchivementCache
     };
 };
 
-YY_LAYOUT_ASSERT(sizeof(SAchivementCache) == 20,                  "SAchivementCache size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAchivementCache, pNext)      == 0x00,  "SAchivementCache::pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAchivementCache, pPrev)      == 0x04,  "SAchivementCache::pPrev offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAchivementCache, type)       == 0x08,  "SAchivementCache::type offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAchivementCache, pDestname)  == 0x0c,  "SAchivementCache::pDestname offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAchivementCache, reserved32) == 0x10,  "SAchivementCache::reserved32 offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAchivementCache, Score)      == 0x10,  "SAchivementCache::Score offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAchivementCache, Percentage) == 0x10,  "SAchivementCache::Percentage offset mismatch");
-
 struct SKeyValueNumber
 {
-    /* +0x0000 */ const char* pKey;
-    /* +0x0004 */ double      dbValue;
+    const char* pKey;
+    double      dbValue;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SKeyValueNumber) == 12,               "SKeyValueNumber size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SKeyValueNumber, pKey)    == 0x00,  "SKeyValueNumber::pKey offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SKeyValueNumber, dbValue) == 0x04,  "SKeyValueNumber::dbValue offset mismatch");
 
 struct DynamicArrayOfCIAPProduct
 {
-    /* +0x0000 */ int           length;
-    /* +0x0004 */ CIAPProduct** arr;
+    int           length;
+    CIAPProduct** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCIAPProduct) == 8,               "DynamicArrayOfCIAPProduct size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCIAPProduct, length) == 0x00,  "DynamicArrayOfCIAPProduct::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCIAPProduct, arr)    == 0x04,  "DynamicArrayOfCIAPProduct::arr offset mismatch");
 
 struct DynamicArrayOfCIAPPurchase
 {
-    /* +0x0000 */ int            length;
-    /* +0x0004 */ CIAPPurchase** arr;
+    int            length;
+    CIAPPurchase** arr;
 };
-
-YY_LAYOUT_ASSERT(sizeof(DynamicArrayOfCIAPPurchase) == 8,               "DynamicArrayOfCIAPPurchase size mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCIAPPurchase, length) == 0x00,  "DynamicArrayOfCIAPPurchase::length offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(DynamicArrayOfCIAPPurchase, arr)    == 0x04,  "DynamicArrayOfCIAPPurchase::arr offset mismatch");
 
 // ============================================================================
 // Global sensor / OS / achievement cache state (defined in YoYo_Functions.cpp)

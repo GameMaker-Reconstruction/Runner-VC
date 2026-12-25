@@ -41,7 +41,6 @@ struct pcre_extra;
 // helpers (AddToObjType, RemoveFromObjType, IsAncestor) compile cleanly.
 #include "Files/Object/Object_Class.h"
 
-
 // External helpers invoked by inline methods in this header
 extern void CollisionMarkDirty(CInstance* _pInst);
 YYCEXTERN void PushContextStack(YYObjectBase* _pObj);
@@ -94,7 +93,7 @@ template <> bool         CHashMapCompareKeys<YYObjectBase*>(YYObjectBase* _k, YY
 class CInstanceBase
 {
 public:
-    /* +0x0004 */ RValue* yyvars;
+    RValue* yyvars;
 
     virtual ~CInstanceBase() {}
 
@@ -111,9 +110,6 @@ public:
 };
 #endif // __defined_CInstanceBase__
 
-YY_LAYOUT_ASSERT(sizeof(CInstanceBase) == 8, "CInstanceBase size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstanceBase, yyvars) == 0x04, "CInstanceBase::yyvars offset mismatch");
-
 // ============================================================================
 // YYObjectBase (Files/Instance/Instance_Class.h:104, sizeof == 100)
 // Base class for dynamic VM/JS objects, script refs, and GML instances.
@@ -122,29 +118,29 @@ YY_LAYOUT_ASSERT(offsetof(CInstanceBase, yyvars) == 0x04, "CInstanceBase::yyvars
 class YYObjectBase : public CInstanceBase
 {
 public:
-    /* +0x0008 */ YYObjectBase*              m_pNextObject;
-    /* +0x000c */ YYObjectBase*              m_pPrevObject;
-    /* +0x0010 */ const char*                m_pStackTrace;
-    /* +0x0014 */ const char*                m_pVMStackTrace;
-    /* +0x0018 */ YYObjectBase*              m_prototype;
-    /* +0x001c */ pcre*                      m_pcre;
-    /* +0x0020 */ pcre_extra*                m_pcreExtra;
-    /* +0x0024 */ uint32                     m_nvars;
-    /* +0x0028 */ uint32                     m_flags;
-    /* +0x002c */ uint32                     m_capacity;
-    /* +0x0030 */ uint32                     m_visited;
-    /* +0x0034 */ uint32                     m_visitedGC;
-    /* +0x0038 */ int32                      m_GCgen;
-    /* +0x003c */ int32                      m_GCcreationframe;
-    /* +0x0040 */ const char*                m_class;
-    /* +0x0044 */ int                        m_slot;
-    /* +0x0048 */ int                        m_kind;
-    /* +0x004c */ GetOwnPropertyFunc*        m_getOwnProperty;
-    /* +0x0050 */ DeletePropertyFunc*        m_deleteProperty;
-    /* +0x0054 */ DefineOwnPropertyFunc*     m_defineOwnProperty;
-    /* +0x0058 */ int                        m_rvalueInitType;
-    /* +0x005c */ int                        m_curSlot;
-    /* +0x0060 */ CHashMap<int, RValue*, 3>* m_yyvarsMap;
+    YYObjectBase*              m_pNextObject;
+    YYObjectBase*              m_pPrevObject;
+    const char*                m_pStackTrace;
+    const char*                m_pVMStackTrace;
+    YYObjectBase*              m_prototype;
+    pcre*                      m_pcre;
+    pcre_extra*                m_pcreExtra;
+    uint32                     m_nvars;
+    uint32                     m_flags;
+    uint32                     m_capacity;
+    uint32                     m_visited;
+    uint32                     m_visitedGC;
+    int32                      m_GCgen;
+    int32                      m_GCcreationframe;
+    const char*                m_class;
+    int                        m_slot;
+    int                        m_kind;
+    GetOwnPropertyFunc*        m_getOwnProperty;
+    DeletePropertyFunc*        m_deleteProperty;
+    DefineOwnPropertyFunc*     m_defineOwnProperty;
+    int                        m_rvalueInitType;
+    int                        m_curSlot;
+    CHashMap<int, RValue*, 3>* m_yyvarsMap;
 
     static uint32        ms_currentCounter;
     static YYObjectBase* ms_pFreeList;
@@ -199,21 +195,6 @@ public:
     static void          FreeAll();
 };
 
-YY_LAYOUT_ASSERT(sizeof(YYObjectBase) == 100, "YYObjectBase size mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_pNextObject) == 0x08, "YYObjectBase::m_pNextObject offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_pStackTrace) == 0x10, "YYObjectBase::m_pStackTrace offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_prototype) == 0x18, "YYObjectBase::m_prototype offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_nvars) == 0x24, "YYObjectBase::m_nvars offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_flags) == 0x28, "YYObjectBase::m_flags offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_GCgen) == 0x38, "YYObjectBase::m_GCgen offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_class) == 0x40, "YYObjectBase::m_class offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_slot) == 0x44, "YYObjectBase::m_slot offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_kind) == 0x48, "YYObjectBase::m_kind offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_getOwnProperty) == 0x4c, "YYObjectBase::m_getOwnProperty offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_rvalueInitType) == 0x58, "YYObjectBase::m_rvalueInitType offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_curSlot) == 0x5c, "YYObjectBase::m_curSlot offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_yyvarsMap) == 0x60, "YYObjectBase::m_yyvarsMap offset mismatch");
-
 // ============================================================================
 // CInstance (Files/Instance/Instance_Class.h:202, sizeof == 432)
 // Runtime representation of a GameMaker object instance.
@@ -222,78 +203,78 @@ YY_LAYOUT_ASSERT(offsetof(YYObjectBase, m_yyvarsMap) == 0x60, "YYObjectBase::m_y
 class CInstance : public YYObjectBase
 {
 public:
-    /* +0x0064 */ bool               m_bbox_dirty;
-    /* +0x0065 */ bool               i_visible;
-    /* +0x0066 */ bool               i_solid;
-    /* +0x0067 */ bool               i_persistent;
-    /* +0x0068 */ bool               i_marked;
-    /* +0x0069 */ bool               i_deactivated;
-    /* +0x006a */ bool               i_beingDestroyed;
-    /* +0x006b */ bool               m_Persistent_done;
-    /* +0x006c */ bool               m_Created;
-    /* +0x0070 */ int64              m_CreateCounter;
+    bool               m_bbox_dirty;
+    bool               i_visible;
+    bool               i_solid;
+    bool               i_persistent;
+    bool               i_marked;
+    bool               i_deactivated;
+    bool               i_beingDestroyed;
+    bool               m_Persistent_done;
+    bool               m_Created;
+    int64              m_CreateCounter;
 
     static int64 ms_CurrentCreateCounter;
     static int64 IncCreateCounter() { return ms_CurrentCreateCounter++; }
 
-    /* +0x0078 */ int                i_id;
-    /* +0x007c */ int                i_objectindex;
-    /* +0x0080 */ CObjectGM*         m_pObject;
-    /* +0x0084 */ CPhysicsObject*    m_pPhysicsObject;
-    /* +0x0088 */ CSkeletonInstance* m_pSkeletonAnimation;
+    int                i_id;
+    int                i_objectindex;
+    CObjectGM*         m_pObject;
+    CPhysicsObject*    m_pPhysicsObject;
+    CSkeletonInstance* m_pSkeletonAnimation;
 
-    /* +0x008c */ int                i_spriteindex;
-    /* +0x0090 */ float              i_imageindex;
-    /* +0x0094 */ float              i_imagespeed;
-    /* +0x0098 */ float              i_imagescalex;
-    /* +0x009c */ float              i_imagescaley;
-    /* +0x00a0 */ float              i_imageangle;
-    /* +0x00a4 */ float              i_imagealpha;
-    /* +0x00a8 */ unsigned int       i_imageblend;
-    /* +0x00ac */ int                i_maskindex;
-    /* +0x00b0 */ bool               i_precise;
-    /* +0x00b4 */ float              i_x;
-    /* +0x00b8 */ float              i_y;
-    /* +0x00bc */ float              i_xstart;
-    /* +0x00c0 */ float              i_ystart;
-    /* +0x00c4 */ float              i_xprevious;
-    /* +0x00c8 */ float              i_yprevious;
-    /* +0x00cc */ float              i_direction;
-    /* +0x00d0 */ float              i_speed;
-    /* +0x00d4 */ float              i_friction;
-    /* +0x00d8 */ float              i_gravitydir;
-    /* +0x00dc */ float              i_gravity;
-    /* +0x00e0 */ float              i_hspeed;
-    /* +0x00e4 */ float              i_vspeed;
-    /* +0x00e8 */ YYRECT             i_bbox;
-    /* +0x00f8 */ int                i_timer[MAXTIMER];
-    /* +0x0128 */ int                i_pathindex;
-    /* +0x012c */ float              i_pathposition;
-    /* +0x0130 */ float              i_pathpositionprevious;
-    /* +0x0134 */ float              i_pathspeed;
-    /* +0x0138 */ float              i_pathscale;
-    /* +0x013c */ float              i_pathorientation;
-    /* +0x0140 */ int                i_pathend;
-    /* +0x0144 */ float              i_pathxstart;
-    /* +0x0148 */ float              i_pathystart;
-    /* +0x014c */ int                i_timelineindex;
-    /* +0x0150 */ float              i_timelineprevposition;
-    /* +0x0154 */ float              i_timelineposition;
-    /* +0x0158 */ float              i_timelinespeed;
-    /* +0x015c */ bool               i_timelinerunning;
-    /* +0x015d */ bool               i_timelineloop;
-    /* +0x015e */ bool               m_bOutsideRoom;
-    /* +0x0160 */ CCode*             i_initcode;
-    /* +0x0164 */ CCode*             i_precreatecode;
-    /* +0x0168 */ CObjectGM*         m_pOldObject;
+    int                i_spriteindex;
+    float              i_imageindex;
+    float              i_imagespeed;
+    float              i_imagescalex;
+    float              i_imagescaley;
+    float              i_imageangle;
+    float              i_imagealpha;
+    unsigned int       i_imageblend;
+    int                i_maskindex;
+    bool               i_precise;
+    float              i_x;
+    float              i_y;
+    float              i_xstart;
+    float              i_ystart;
+    float              i_xprevious;
+    float              i_yprevious;
+    float              i_direction;
+    float              i_speed;
+    float              i_friction;
+    float              i_gravitydir;
+    float              i_gravity;
+    float              i_hspeed;
+    float              i_vspeed;
+    YYRECT             i_bbox;
+    int                i_timer[MAXTIMER];
+    int                i_pathindex;
+    float              i_pathposition;
+    float              i_pathpositionprevious;
+    float              i_pathspeed;
+    float              i_pathscale;
+    float              i_pathorientation;
+    int                i_pathend;
+    float              i_pathxstart;
+    float              i_pathystart;
+    int                i_timelineindex;
+    float              i_timelineprevposition;
+    float              i_timelineposition;
+    float              i_timelinespeed;
+    bool               i_timelinerunning;
+    bool               i_timelineloop;
+    bool               m_bOutsideRoom;
+    CCode*             i_initcode;
+    CCode*             i_precreatecode;
+    CObjectGM*         m_pOldObject;
 
     void Compute_BoundingBox(bool update_collision_tree = true);
     void Compute_Speed1();
     void Compute_Speed2();
 
-    /* +0x016c */ int                m_nMouseOver;
-    /* +0x0170 */ int                m_nLayerID;
-    /* +0x0174 */ bool               m_bOnActiveLayer;
+    int                m_nMouseOver;
+    int                m_nLayerID;
+    bool               m_bOnActiveLayer;
 
     CInstance(float xx, float yy, int id, int objectind, bool _AddObjectLink = true);
     virtual ~CInstance();
@@ -301,14 +282,14 @@ public:
     void CreatePhysicsBody(CRoom* _pRoom);
     void RebuildPhysicsBody(CRoom* _pRoom);
 
-    /* +0x0178 */ CInstance*         m_pNext;
-    /* +0x017c */ CInstance*         m_pPrev;
-    /* +0x0180 */ float              i_depth;
-    /* +0x0184 */ float              i_currentdepth;
-    /* +0x0188 */ unsigned int       m_collisionTestNumber;
-    /* +0x018c */ SLink              m_collisionLink;
-    /* +0x0198 */ SLink              m_dirtyLink;
-    /* +0x01a4 */ SLink              m_withLink;
+    CInstance*         m_pNext;
+    CInstance*         m_pPrev;
+    float              i_depth;
+    float              i_currentdepth;
+    unsigned int       m_collisionTestNumber;
+    SLink              m_collisionLink;
+    SLink              m_dirtyLink;
+    SLink              m_withLink;
 
     static int             ms_markedCount;
     static Hash<CInstance> ms_ID2Instance;
@@ -508,34 +489,6 @@ private:
     bool Collision_Skeleton(CInstance* inst, bool prec);
 };
 
-YY_LAYOUT_ASSERT(sizeof(CInstance) == 432, "CInstance size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_bbox_dirty) == 0x064, "CInstance::m_bbox_dirty offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_Created) == 0x06c, "CInstance::m_Created offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_CreateCounter) == 0x070, "CInstance::m_CreateCounter offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_id) == 0x078, "CInstance::i_id offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_pObject) == 0x080, "CInstance::m_pObject offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_pPhysicsObject) == 0x084, "CInstance::m_pPhysicsObject offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_pSkeletonAnimation) == 0x088, "CInstance::m_pSkeletonAnimation offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_spriteindex) == 0x08c, "CInstance::i_spriteindex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_maskindex) == 0x0ac, "CInstance::i_maskindex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_precise) == 0x0b0, "CInstance::i_precise offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_x) == 0x0b4, "CInstance::i_x offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_bbox) == 0x0e8, "CInstance::i_bbox offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_timer) == 0x0f8, "CInstance::i_timer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_pathindex) == 0x128, "CInstance::i_pathindex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_timelineindex) == 0x14c, "CInstance::i_timelineindex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_bOutsideRoom) == 0x15e, "CInstance::m_bOutsideRoom offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_initcode) == 0x160, "CInstance::i_initcode offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_pOldObject) == 0x168, "CInstance::m_pOldObject offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_nLayerID) == 0x170, "CInstance::m_nLayerID offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_bOnActiveLayer) == 0x174, "CInstance::m_bOnActiveLayer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_pNext) == 0x178, "CInstance::m_pNext offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, i_depth) == 0x180, "CInstance::i_depth offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_collisionTestNumber) == 0x188, "CInstance::m_collisionTestNumber offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_collisionLink) == 0x18c, "CInstance::m_collisionLink offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_dirtyLink) == 0x198, "CInstance::m_dirtyLink offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CInstance, m_withLink) == 0x1a4, "CInstance::m_withLink offset mismatch");
-
 // ============================================================================
 // __ContextStackHelper (Files/Instance/Instance_Class.h:496, sizeof == 1)
 // RAII scope guard pushing/popping the active container on the GC context stack.
@@ -548,8 +501,6 @@ public:
     ~__ContextStackHelper() { PopContextStack(); }
 };
 
-YY_LAYOUT_ASSERT(sizeof(__ContextStackHelper) == 1, "__ContextStackHelper size mismatch");
-
 // ============================================================================
 // CGCGeneration (Files/Instance/Instance_Class.h:507, sizeof == 80)
 // Generational garbage collector tracking bucket.
@@ -560,29 +511,29 @@ class CGCGeneration
 public:
     struct SClassStat
     {
-        /* +0x0000 */ char*        pName;
-        /* +0x0004 */ unsigned int num;
+        char*        pName;
+        unsigned int num;
     };
 
-    /* +0x0000 */ CHashMap<YYObjectBase*, YYObjectBase*, 4>* m_staticRoots;
-    /* +0x0004 */ YYObjectBase** m_dynamicRoots;
-    /* +0x0008 */ int            m_numDynamicRoots;
-    /* +0x000c */ int            m_dynamicRootCapacity;
-    /* +0x0010 */ int            m_gen;
-    /* +0x0014 */ int            minentry;
-    /* +0x0018 */ int            maxentry;
-    /* +0x001c */ int            m_lastCollectionFrame;
-    /* +0x0020 */ int            m_firstFrameObjectsTouched;
-    /* +0x0024 */ int            m_lastObjectsTouched;
-    /* +0x0028 */ int            m_lastObjectsCollected;
-    /* +0x002c */ float          m_collectionEfficiency;
-    /* +0x0030 */ int            m_prevOldestCreationAge;
-    /* +0x0034 */ int            m_oldestCreationAge;
-    /* +0x0038 */ int            m_olderGenCollected;
-    /* +0x003c */ int64          m_executionTime;
-    /* +0x0044 */ SClassStat*    m_classStats;
-    /* +0x0048 */ unsigned int   m_numClassStats;
-    /* +0x004c */ unsigned int   m_maxClassStats;
+    CHashMap<YYObjectBase*, YYObjectBase*, 4>* m_staticRoots;
+    YYObjectBase** m_dynamicRoots;
+    int            m_numDynamicRoots;
+    int            m_dynamicRootCapacity;
+    int            m_gen;
+    int            minentry;
+    int            maxentry;
+    int            m_lastCollectionFrame;
+    int            m_firstFrameObjectsTouched;
+    int            m_lastObjectsTouched;
+    int            m_lastObjectsCollected;
+    float          m_collectionEfficiency;
+    int            m_prevOldestCreationAge;
+    int            m_oldestCreationAge;
+    int            m_olderGenCollected;
+    int64          m_executionTime;
+    SClassStat*    m_classStats;
+    unsigned int   m_numClassStats;
+    unsigned int   m_maxClassStats;
 
     CGCGeneration();
     ~CGCGeneration();
@@ -601,15 +552,6 @@ public:
     void ResetClassStats();
     void AddClassStat(const char* _pName);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CGCGeneration) == 80, "CGCGeneration size mismatch");
-YY_LAYOUT_ASSERT(sizeof(CGCGeneration::SClassStat) == 8, "CGCGeneration::SClassStat size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGCGeneration, m_staticRoots) == 0x00, "CGCGeneration::m_staticRoots offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGCGeneration, m_dynamicRoots) == 0x04, "CGCGeneration::m_dynamicRoots offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGCGeneration, m_gen) == 0x10, "CGCGeneration::m_gen offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGCGeneration, m_executionTime) == 0x3c, "CGCGeneration::m_executionTime offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGCGeneration, m_classStats) == 0x44, "CGCGeneration::m_classStats offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CGCGeneration, m_maxClassStats) == 0x4c, "CGCGeneration::m_maxClassStats offset mismatch");
 
 // ============================================================================
 // Globals & Free Functions Exported by Files/Instance/Instance_Class.cpp

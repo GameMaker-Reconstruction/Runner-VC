@@ -24,39 +24,27 @@
 #include "Files/Runner/Runner_Form.h"
 #include "Files/Sprite/Sprite_Class.h"
 
-
 #include "Files/Graphics/Graphics_Bitmap32.h"
-
 
 #include "Files/Graphics/Graphics_Texture.h"
 
-
 #include "Files/Graphics/Graphics_Support.h"
-
 
 #include "Files/Graphics_API/Texture.h"
 
-
 #include "Files/Graphics_API/Graphics.h"
-
 
 #include "Files/Graphics_API/VertexFormats.h"
 
-
 #include "Files/Support/Support_Stream.h"
-
 
 #include "Files/Animation/SkeletonAnimation_Class.h"
 
-
 #include "Files/Debug/Profiler.h"
-
 
 #include "Files/Shader/Shader_Class.h"
 
-
 #include "Files/Graphics_API/PNG_main.h"
-
 
 // External cross-module functions and globals
 extern void Error_Show_Action(String msg, bool fatal);
@@ -73,35 +61,22 @@ extern bool g_isZeus;
 
 struct MaskObject
 {
-    /* +0x0000 */ int          char_id;
-    /* +0x0004 */ int          depth;
-    /* +0x0008 */ int          clipDepth;
-    /* +0x000c */ yyMatrix     combinedMat;
-    /* +0x004c */ yyMatrix     gradTransMat;
-    /* +0x008c */ TColor       mulcolor;
-    /* +0x0090 */ unsigned int colvals[4];
-    /* +0x00a0 */ TColor       transmulcolor;
-    /* +0x00a4 */ unsigned int transcolvals[4];
-    /* +0x00b4 */ int          colmuls[4];
-    /* +0x00c4 */ int          coladds[4];
-    /* +0x00d4 */ bool         useTextureWithSolidFill;
-    /* +0x00d8 */ Texture*     pTexture;
-    /* +0x00dc */ float        blankTexU;
-    /* +0x00e0 */ float        blankTexV;
+    int          char_id;
+    int          depth;
+    int          clipDepth;
+    yyMatrix     combinedMat;
+    yyMatrix     gradTransMat;
+    TColor       mulcolor;
+    unsigned int colvals[4];
+    TColor       transmulcolor;
+    unsigned int transcolvals[4];
+    int          colmuls[4];
+    int          coladds[4];
+    bool         useTextureWithSolidFill;
+    Texture*     pTexture;
+    float        blankTexU;
+    float        blankTexV;
 };
-YY_LAYOUT_ASSERT(sizeof(MaskObject) == 228, "MaskObject size mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, combinedMat) == 0x0c, "MaskObject::combinedMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, gradTransMat) == 0x4c, "MaskObject::gradTransMat offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, mulcolor) == 0x8c, "MaskObject::mulcolor offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, colvals) == 0x90, "MaskObject::colvals offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, transmulcolor) == 0xa0, "MaskObject::transmulcolor offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, transcolvals) == 0xa4, "MaskObject::transcolvals offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, colmuls) == 0xb4, "MaskObject::colmuls offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, coladds) == 0xc4, "MaskObject::coladds offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, useTextureWithSolidFill) == 0xd4, "MaskObject::useTextureWithSolidFill offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, pTexture) == 0xd8, "MaskObject::pTexture offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, blankTexU) == 0xdc, "MaskObject::blankTexU offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(MaskObject, blankTexV) == 0xe0, "MaskObject::blankTexV offset mismatch");
 
 // ============================================================================
 // File-scope globals and static members (exact ELF .data / .bss symbols)

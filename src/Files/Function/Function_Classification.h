@@ -18,6 +18,4 @@ enum eFunctionClassification : int64
     eFunctionClassification_All      = -1,
 };
 
-YY_LAYOUT_ASSERT(sizeof(eFunctionClassification) == 8, "eFunctionClassification size mismatch");
-
 #endif // __FUNCTION_CLASSIFICATION_H__

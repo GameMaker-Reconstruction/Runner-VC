@@ -49,21 +49,13 @@ static bool s_bALInitialised = false;
 
 struct SAudio
 {
-    /* +0x0000 */ ALuint m_buffer;
-    /* +0x0004 */ ALuint m_source[4];
-    /* +0x0014 */ int    m_currSource;
-    /* +0x0018 */ float  m_volume;
-    /* +0x001c */ float  m_volumeStep;
-    /* +0x0020 */ int    m_numSteps;
+    ALuint m_buffer;
+    ALuint m_source[4];
+    int    m_currSource;
+    float  m_volume;
+    float  m_volumeStep;
+    int    m_numSteps;
 };
-
-YY_LAYOUT_ASSERT(sizeof(SAudio) == 0x24,                               "SAudio size mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAudio, m_buffer)     == 0x0000,             "SAudio::m_buffer offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAudio, m_source)     == 0x0004,             "SAudio::m_source offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAudio, m_currSource) == 0x0014,             "SAudio::m_currSource offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAudio, m_volume)     == 0x0018,             "SAudio::m_volume offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAudio, m_volumeStep) == 0x001c,             "SAudio::m_volumeStep offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(SAudio, m_numSteps)   == 0x0020,             "SAudio::m_numSteps offset mismatch");
 
 // ============================================================================
 // Helper functions

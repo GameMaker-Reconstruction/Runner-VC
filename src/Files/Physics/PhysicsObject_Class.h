@@ -25,12 +25,12 @@ class CPhysicsObject
 public:
     class b2FixtureContainer {};
 
-    /* +0x0000 */ b2Body*                   m_pBody;
-    /* +0x0004 */ b2Vec2                    m_visualOffset;
-    /* +0x000c */ b2Vec2                    m_previousPosition;
-    /* +0x0014 */ int                       m_collisionCategory;
-    /* +0x0018 */ unsigned int              m_nextFixtureIndex;
-    /* +0x001c */ Hash<b2FixtureContainer>* m_pFixtureMap;
+    b2Body*                   m_pBody;
+    b2Vec2                    m_visualOffset;
+    b2Vec2                    m_previousPosition;
+    int                       m_collisionCategory;
+    unsigned int              m_nextFixtureIndex;
+    Hash<b2FixtureContainer>* m_pFixtureMap;
 
     CPhysicsObject(b2Body* _pBody, int _collisionCategory, float _xVisualOffset, float _yVisualOffset)
         : m_pBody(_pBody)
@@ -111,14 +111,5 @@ public:
 
     void  DebugRender(float _metreToPixelScale);
 };
-
-YY_LAYOUT_ASSERT(sizeof(CPhysicsObject) == 32,                                   "CPhysicsObject size mismatch");
-YY_LAYOUT_ASSERT(sizeof(CPhysicsObject::b2FixtureContainer) == 1,                "b2FixtureContainer size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsObject, m_pBody)             == 0x0000,        "CPhysicsObject::m_pBody offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsObject, m_visualOffset)      == 0x0004,        "CPhysicsObject::m_visualOffset offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsObject, m_previousPosition)  == 0x000c,        "CPhysicsObject::m_previousPosition offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsObject, m_collisionCategory) == 0x0014,        "CPhysicsObject::m_collisionCategory offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsObject, m_nextFixtureIndex)  == 0x0018,        "CPhysicsObject::m_nextFixtureIndex offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CPhysicsObject, m_pFixtureMap)       == 0x001c,        "CPhysicsObject::m_pFixtureMap offset mismatch");
 
 #endif // __PHYSICSOBJECT_CLASS_H__

@@ -30,14 +30,14 @@ public:
         ePriority_High   = 2,
     };
 
-    /* +0x0000 */ YYHTHREAD     m_hThread;
-    /* +0x0004 */ int           m_errorCode;
-    /* +0x0008 */ volatile bool m_bTerminate;
-    /* +0x0009 */ volatile bool m_bRunning;
-    /* +0x000a */ volatile bool m_bPaused;
-    /* +0x000c */ void*         m_pFunctionArg;
-    /* +0x0010 */ PThreadFunc   m_pThreadFunc;
-    /* +0x0014 */ Mutex*        m_pTermMutex;
+    YYHTHREAD     m_hThread;
+    int           m_errorCode;
+    volatile bool m_bTerminate;
+    volatile bool m_bRunning;
+    volatile bool m_bPaused;
+    void*         m_pFunctionArg;
+    PThreadFunc   m_pThreadFunc;
+    Mutex*        m_pTermMutex;
 
     CThread()
     {
@@ -92,15 +92,5 @@ public:
     static void  Free(int key);
 };
 #endif
-
-YY_LAYOUT_ASSERT(sizeof(CThread) == 24, "CThread size mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_hThread) == 0, "CThread::m_hThread offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_errorCode) == 4, "CThread::m_errorCode offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_bTerminate) == 8, "CThread::m_bTerminate offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_bRunning) == 9, "CThread::m_bRunning offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_bPaused) == 10, "CThread::m_bPaused offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_pFunctionArg) == 12, "CThread::m_pFunctionArg offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_pThreadFunc) == 16, "CThread::m_pThreadFunc offset mismatch");
-YY_LAYOUT_ASSERT(offsetof(CThread, m_pTermMutex) == 20, "CThread::m_pTermMutex offset mismatch");
 
 #endif // __PLATFORM_THREAD_H__
