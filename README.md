@@ -19,7 +19,6 @@ Cross-platform C++ runtime (`VC_Runner`) for GameMaker: Studio 1.4.9999 (`data.w
 
 - `src/` — Engine core, GML VM, graphics/audio/input/networking subsystems, and `Win32/` & `Linux/` platform layers
 - `third_party/` — Vendored static C/C++ dependencies
-- `docs/` — Architecture notes ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md))
 
 ## Building & Running
 

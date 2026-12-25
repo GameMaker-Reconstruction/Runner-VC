@@ -1,21 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
-project(GMSRunner LANGUAGES C CXX)
+project(RunnerVC LANGUAGES C CXX)
 
-# ============================================================================
-# GameMaker Studio 1.4.9999 Runner - Faithful Source Reconstruction
-# Supported targets:
-#   - Linux i386 (32-bit OpenGL / X11 / YYOpenAL)
-#   - Win32 x86  (32-bit Direct3D 9 / DirectInput / DirectSound / WinSock2)
-# ============================================================================
-
-option(YOYO_FORCE_M32 "Compile as 32-bit i386 to match original Runner ABI" ON)
+option(YOYO_FORCE_M32 "Compile as 32-bit i386" ON)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
 
 if(WIN32)
-    # Locate DirectX SDK (June 2010) for d3d9/d3dx9/dinput8/dsound headers and x86 libs
     if(DEFINED ENV{DXSDK_DIR} AND EXISTS "$ENV{DXSDK_DIR}/Include/d3d9.h")
         set(YOYO_DXSDK_DIR "$ENV{DXSDK_DIR}")
     elseif(EXISTS "C:/Program Files (x86)/Microsoft DirectX SDK (June 2010)/Include/d3d9.h")
@@ -63,7 +55,6 @@ else()
     add_compile_definitions(__LINUX__ __YYLINUX__)
 endif()
 
-# Include root mirrors the original VC_Runner directory layout
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
 if(WIN32)
     include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/Win32)
@@ -72,262 +63,426 @@ if(WIN32)
     endif()
 endif()
 
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party")
+include_directories(
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/giflib-5.0.5/lib"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libzip-0.9.3/lib"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/tremor"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libogg/include"
+    "${CMAKE_CURRENT_BINARY_DIR}/third_party/ogg_gen"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/spine-c/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/liquidfun"
+    "${CMAKE_CURRENT_BINARY_DIR}/third_party/pcre-8.45"
+)
+if(WIN32)
     include_directories(
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party"
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/giflib-5.0.5/lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libzip-0.9.3/lib"
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/tremor"
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libogg/include"
-        "${CMAKE_CURRENT_BINARY_DIR}/third_party/ogg_gen"
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/spine-c/include"
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/liquidfun"
-        "${CMAKE_CURRENT_BINARY_DIR}/third_party/pcre-8.45"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.3.1"
+        "${CMAKE_CURRENT_BINARY_DIR}/third_party/png_gen"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libpng-1.6.43"
+        "${CMAKE_CURRENT_BINARY_DIR}/third_party/jpeg_gen"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libjpeg-9e"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/freetype-2.8/include"
     )
-    if(WIN32)
-        include_directories(
-            "${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.3.1"
-            "${CMAKE_CURRENT_BINARY_DIR}/third_party/png_gen"
-            "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libpng-1.6.43"
-            "${CMAKE_CURRENT_BINARY_DIR}/third_party/jpeg_gen"
-            "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libjpeg-9e"
-            "${CMAKE_CURRENT_SOURCE_DIR}/third_party/freetype-2.8/include"
-        )
-    endif()
-endif()
-if(NOT WIN32 AND EXISTS "/usr/include/freetype2")
+elseif(EXISTS "/usr/include/freetype2")
     include_directories("/usr/include/freetype2")
 endif()
 
-# ----------------------------------------------------------------------------
-# Layer 1: Foundation (Platform, OS primitives, Files/Base, Files/LLVM, Files/Platform)
-# ----------------------------------------------------------------------------
-set(YOYO_LAYER1_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer1_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer1_sources.cmake")
-endif()
+add_subdirectory(third_party)
 
-if(YOYO_LAYER1_SOURCES)
-    add_library(yoyo_layer1 STATIC ${YOYO_LAYER1_SOURCES})
-    target_include_directories(yoyo_layer1 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-endif()
+# ============================================================================
+# Runner Sources
+# ============================================================================
 
-# ----------------------------------------------------------------------------
-# Layer 2: Core Object Model & Variable System (Event, Object, Variable, Instance)
-# ----------------------------------------------------------------------------
-set(YOYO_LAYER2_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer2_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer2_sources.cmake")
-endif()
+set(RUNNER_SOURCES
+    # Entry & Platform Core
+    src/GameMaker.cpp
+    src/Platform/CRC.cpp
+    src/Platform/Matrix.cpp
+    src/Platform/MemoryManager.cpp
+    src/Platform/RingBuffer.cpp
+    src/Platform/SMemoryArray.cpp
+    src/Platform/Vector3.cpp
 
-if(YOYO_LAYER2_SOURCES)
-    add_library(yoyo_layer2 STATIC ${YOYO_LAYER2_SOURCES})
-    target_include_directories(yoyo_layer2 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(yoyo_layer2 PUBLIC yoyo_layer1)
-endif()
+    # Base, LLVM & Platform Abstraction
+    src/Files/Base/Common.cpp
+    src/Files/Base/IniFile.cpp
+    src/Files/Base/Utils.cpp
+    src/Files/Base/VCL.cpp
+    src/Files/LLVM/LLVM.cpp
+    src/Files/LLVM/Ref.cpp
+    src/Files/Platform/RomDisk.cpp
+    src/Files/Platform/TBitmap.cpp
+    src/Files/Platform/TFont.cpp
 
-# ----------------------------------------------------------------------------
-# Layer 3: WAD/IFF Loading, I/O, Buffers & Core Asset Classes
-# ----------------------------------------------------------------------------
-set(YOYO_LAYER3_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer3_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer3_sources.cmake")
-endif()
+    # Object Model, Events, Variables & Instances
+    src/Files/Event/Event_Action.cpp
+    src/Files/Event/Event_Class.cpp
+    src/Files/Event/Event_Main.cpp
+    src/Files/Event/Event_Name.cpp
+    src/Files/Object/Object_Class.cpp
+    src/Files/Object/Object_Lists.cpp
+    src/Files/Object/Object_Main.cpp
+    src/Files/Variable/Variable_BuiltIn.cpp
+    src/Files/Variable/Variable_Class.cpp
+    src/Files/Variable/Variable_Main.cpp
+    src/Files/Instance/Instance_Class.cpp
 
-if(YOYO_LAYER3_SOURCES)
-    add_library(yoyo_layer3 STATIC ${YOYO_LAYER3_SOURCES})
-    target_include_directories(yoyo_layer3 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(yoyo_layer3 PUBLIC yoyo_layer2)
-endif()
+    # Runner, WAD/IFF Loading, I/O & Buffers
+    src/Files/Runner/Runner_Form.cpp
+    src/Files/Runner/Runner_Splash.cpp
+    src/Files/Option/Option_Main.cpp
+    src/Files/Language/Language_Manager.cpp
+    src/Files/IO/Gamepad_Class.cpp
+    src/Files/IO/IO_Main.cpp
+    src/Files/IO/LoadSaveFOpen.cpp
+    src/Files/Buffer/Buffer_Fast.cpp
+    src/Files/Buffer/Buffer_Manager.cpp
+    src/Files/Buffer/Buffer_Network.cpp
+    src/Files/Buffer/Buffer_Standard.cpp
+    src/Files/Buffer/Buffer_Vertex.cpp
+    src/Files/Buffer/IBuffer.cpp
 
-# ----------------------------------------------------------------------------
-# Layer 4: GML Bytecode VM, Main Loop & Entry Points
-# ----------------------------------------------------------------------------
-set(YOYO_LAYER4_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer4_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer4_sources.cmake")
-endif()
+    # Resources & Rooms
+    src/Files/Script/Script_Class.cpp
+    src/Files/Script/Script_Main.cpp
+    src/Files/TimeLine/TimeLine_Class.cpp
+    src/Files/TimeLine/TimeLine_Main.cpp
+    src/Files/Path/Path_Class.cpp
+    src/Files/Path/Path_Main.cpp
+    src/Files/Background/Background_Class.cpp
+    src/Files/Background/Background_Main.cpp
+    src/Files/Font/Font_Class.cpp
+    src/Files/Font/Font_Main.cpp
+    src/Files/Sprite/Sprite_Class.cpp
+    src/Files/Sprite/Sprite_Main.cpp
+    src/Files/Room/Room_Class.cpp
+    src/Files/Room/Room_Draw.cpp
+    src/Files/Room/Room_Layers.cpp
+    src/Files/Room/Room_Main.cpp
 
-if(YOYO_LAYER4_SOURCES)
-    add_library(yoyo_layer4 STATIC ${YOYO_LAYER4_SOURCES})
-    target_include_directories(yoyo_layer4 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(yoyo_layer4 PUBLIC yoyo_layer3)
-endif()
+    # GML Bytecode VM & Main Loop
+    src/Files/Code/Code_Constant.cpp
+    src/Files/Code/Code_Error.cpp
+    src/Files/Code/Code_Function.cpp
+    src/Files/Code/Code_Main.cpp
+    src/Files/Code/Code_Variable.cpp
+    src/Files/Code/VMBuffer.cpp
+    src/Files/Code/VM_Disasm.cpp
+    src/Files/Code/VM_Exec.cpp
+    src/Files/Run/Run_Command.cpp
+    src/Files/Run/Run_Global.cpp
+    src/Files/Run/Run_Handle_Collision.cpp
+    src/Files/Run/Run_Handle_Interaction.cpp
+    src/Files/Run/Run_Handle_Others.cpp
+    src/Files/Run/Run_LoadSave.cpp
+    src/Files/Run/Run_Main.cpp
+    src/Files/Run/Run_Score.cpp
 
-# ----------------------------------------------------------------------------
-# Layer 5: Graphics, D3D9/OpenGL Backend, Shaders, Vertex, Particles & Animation
-# ----------------------------------------------------------------------------
-set(YOYO_LAYER5_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer5_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer5_sources.cmake")
-endif()
+    # Graphics, Shaders, Vertex, Particles & Spine Animation
+    src/Files/Graphics_API/GraphicsRecorder.cpp
+    src/Files/Graphics_API/Graphics_Perf.cpp
+    src/Files/Graphics_API/JPEG_Main.cpp
+    src/Files/Graphics_API/PNG_Main.cpp
+    src/Files/Graphics/Graphics_3D.cpp
+    src/Files/Graphics/Graphics_3D_Model.cpp
+    src/Files/Graphics/Graphics_Bitmap32.cpp
+    src/Files/Graphics/Graphics_D3D.cpp
+    src/Files/Graphics/Graphics_D3DX.cpp
+    src/Files/Graphics/Graphics_Draw.cpp
+    src/Files/Graphics/Graphics_Support.cpp
+    src/Files/Graphics/Graphics_Surface.cpp
+    src/Files/Graphics/Graphics_Text.cpp
+    src/Files/Graphics/Graphics_Texture.cpp
+    src/Files/Graphics/Graphics_Transition.cpp
+    src/Files/Graphics/Graphics_Window.cpp
+    src/Files/Graphics/PrimBuilder.cpp
+    src/Files/Shader/Shader_Class.cpp
+    src/Files/Shader/Shader_Main.cpp
+    src/Files/Vertex/Vertex_Class.cpp
+    src/Files/Vertex/Vertex_Manager.cpp
+    src/Files/Particle/Particle_Effect.cpp
+    src/Files/Particle/Particle_Main.cpp
+    src/Files/Animation/SkeletonAnimation_Class.cpp
 
-if(YOYO_LAYER5_SOURCES)
-    add_library(yoyo_layer5 STATIC ${YOYO_LAYER5_SOURCES})
-    target_include_directories(yoyo_layer5 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(yoyo_layer5 PUBLIC yoyo_layer4)
-endif()
+    # Support, Motion, Extension, Trigger, Action, Debug, Steam & IAP
+    src/Files/Support/Support_Color.cpp
+    src/Files/Support/Support_DLL.cpp
+    src/Files/Support/Support_Data_Structures.cpp
+    src/Files/Support/Support_MD5.cpp
+    src/Files/Support/Support_SHA1.cpp
+    src/Files/Support/Support_Stream.cpp
+    src/Files/Support/Support_Timing.cpp
+    src/Files/Support/Support_Various.cpp
+    src/Files/Motion/Motion_Grid.cpp
+    src/Files/Motion/Motion_Potential.cpp
+    src/Files/Extension/Extension_Class.cpp
+    src/Files/Extension/Extension_Main.cpp
+    src/Files/Trigger/Trigger_Class.cpp
+    src/Files/Trigger/Trigger_Main.cpp
+    src/Files/Action/Action_Class.cpp
+    src/Files/Debug/Debug_GameData.cpp
+    src/Files/Debug/Debug_NetworkInterface.cpp
+    src/Files/Debug/InputQuery.cpp
+    src/Files/Debug/Profiler.cpp
+    src/Files/Steam/steam_apps.cpp
+    src/Files/Steam/steam_friends.cpp
+    src/Files/Steam/steam_funcs.cpp
+    src/Files/Steam/steam_init.cpp
+    src/Files/Steam/steam_remotestorage.cpp
+    src/Files/Steam/steam_screenshots.cpp
+    src/Files/Steam/steam_ugc.cpp
+    src/Files/Steam/steam_user.cpp
+    src/Files/Steam/steam_userstats.cpp
+    src/Files/IAP/IAPProduct_Class.cpp
+    src/Files/IAP/IAPPurchase_Class.cpp
 
-# ----------------------------------------------------------------------------
-# Layer 6: Engine Subsystems (Support, Sound, Physics, Networking, Debug,
-#          Steam, IAP, Motion, Extension, Function, Javascript)
-# ----------------------------------------------------------------------------
-set(YOYO_LAYER6A_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer6a_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer6a_sources.cmake")
-endif()
+    # Physics & Networking
+    src/Files/Physics/PhysicsContactListener.cpp
+    src/Files/Physics/PhysicsContactStack.cpp
+    src/Files/Physics/PhysicsFixture_Class.cpp
+    src/Files/Physics/PhysicsJoint_Class.cpp
+    src/Files/Physics/PhysicsObject_Class.cpp
+    src/Files/Physics/PhysicsWorldDebugRender.cpp
+    src/Files/Physics/PhysicsWorld_Class.cpp
+    src/Files/Networking/Networking_Manager.cpp
+    src/Files/Networking/yyServer.cpp
+    src/Files/Networking/yySocket.cpp
 
-if(YOYO_LAYER6A_SOURCES)
-    add_library(yoyo_layer6a STATIC ${YOYO_LAYER6A_SOURCES})
-    target_include_directories(yoyo_layer6a PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(yoyo_layer6a PUBLIC yoyo_layer5)
-endif()
+    # Audio & YYOpenAL Mixer
+    src/Files/Sound/Audio_Emitter.cpp
+    src/Files/Sound/Audio_Group.cpp
+    src/Files/Sound/Audio_Listener.cpp
+    src/Files/Sound/Audio_Main.cpp
+    src/Files/Sound/Audio_Noise.cpp
+    src/Files/Sound/Audio_Ogg.cpp
+    src/Files/Sound/CSound.cpp
+    src/Files/Sound/OggChannel.cpp
+    src/Files/Sound/OggStream.cpp
+    src/Files/Sound/OggThread.cpp
+    src/Files/Sound/Sound_DirectX.cpp
+    src/Files/Sound/Sound_Main.cpp
+    src/Files/Sound/OpenAL/SoundHardware.cpp
+    src/Files/Sound/YYOpenAL/ALbuffer.cpp
+    src/Files/Sound/YYOpenAL/ALc.cpp
+    src/Files/Sound/YYOpenAL/ALCdevice.cpp
+    src/Files/Sound/YYOpenAL/ALCdevice_null.cpp
+    src/Files/Sound/YYOpenAL/ALconfig.cpp
+    src/Files/Sound/YYOpenAL/ALcontext.cpp
+    src/Files/Sound/YYOpenAL/ALdrawdebug.cpp
+    src/Files/Sound/YYOpenAL/ALlistener.cpp
+    src/Files/Sound/YYOpenAL/ALsource.cpp
+    src/Files/Sound/YYOpenAL/ALu.cpp
+    src/Files/Sound/YYOpenAL/MixToMono/ALmixMono16ToMono.cpp
+    src/Files/Sound/YYOpenAL/MixToMono/ALmixMono8ToMono.cpp
+    src/Files/Sound/YYOpenAL/MixToMono/ALmixMonoFloatToMono.cpp
+    src/Files/Sound/YYOpenAL/MixToMono/ALmixStereo16ToMono.cpp
+    src/Files/Sound/YYOpenAL/MixToMono/ALmixStereo8ToMono.cpp
+    src/Files/Sound/YYOpenAL/MixToMono/ALmixStereoFloatToMono.cpp
+    src/Files/Sound/YYOpenAL/MixToMono/ALmixTablesMono.cpp
+    src/Files/Sound/YYOpenAL/MixToStereo/ALmixMono16ToStereo.cpp
+    src/Files/Sound/YYOpenAL/MixToStereo/ALmixMono8ToStereo.cpp
+    src/Files/Sound/YYOpenAL/MixToStereo/ALmixMonoFloatToStereo.cpp
+    src/Files/Sound/YYOpenAL/MixToStereo/ALmixStereo16ToStereo.cpp
+    src/Files/Sound/YYOpenAL/MixToStereo/ALmixStereo8ToStereo.cpp
+    src/Files/Sound/YYOpenAL/MixToStereo/ALmixStereoFloatToStereo.cpp
+    src/Files/Sound/YYOpenAL/MixToStereo/ALmixTablesStereo.cpp
+    src/Files/Sound/YYOpenAL/MixTo71/ALmixMono16To71.cpp
+    src/Files/Sound/YYOpenAL/MixTo71/ALmixMono8To71.cpp
+    src/Files/Sound/YYOpenAL/MixTo71/ALmixMonoFloatTo71.cpp
+    src/Files/Sound/YYOpenAL/MixTo71/ALmixStereo16To71.cpp
+    src/Files/Sound/YYOpenAL/MixTo71/ALmixStereo8To71.cpp
+    src/Files/Sound/YYOpenAL/MixTo71/ALmixStereoFloatTo71.cpp
+    src/Files/Sound/YYOpenAL/MixTo71/ALmixTables71.cpp
 
-set(YOYO_LAYER6B_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer6b_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer6b_sources.cmake")
-endif()
+    # GML Standard Library & Embedded Javascript Runtime
+    src/Files/Function/Function_3D.cpp
+    src/Files/Function/Function_Action.cpp
+    src/Files/Function/Function_Data_Structures.cpp
+    src/Files/Function/Function_File.cpp
+    src/Files/Function/Function_Game.cpp
+    src/Files/Function/Function_Gamepad.cpp
+    src/Files/Function/Function_Graphics.cpp
+    src/Files/Function/Function_IAP.cpp
+    src/Files/Function/Function_Interaction.cpp
+    src/Files/Function/Function_Math.cpp
+    src/Files/Function/Function_Metro.cpp
+    src/Files/Function/Function_Misc.cpp
+    src/Files/Function/Function_Particles.cpp
+    src/Files/Function/Function_Physics.cpp
+    src/Files/Function/Function_Push.cpp
+    src/Files/Function/Function_Resource.cpp
+    src/Files/Function/Function_Sound.cpp
+    src/Files/Function/Function_Steam.cpp
+    src/Files/Function/YoYo_Functions.cpp
+    src/Files/Javascript/Javascript.cpp
+)
 
-if(YOYO_LAYER6B_SOURCES)
-    add_library(yoyo_layer6b STATIC ${YOYO_LAYER6B_SOURCES})
-    target_include_directories(yoyo_layer6b PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(yoyo_layer6b PUBLIC yoyo_layer6a)
-endif()
-
-set(YOYO_LAYER6C_SOURCES)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer6c_sources.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/src/cmake/layer6c_sources.cmake")
-endif()
-
-if(YOYO_LAYER6C_SOURCES)
-    add_library(yoyo_layer6c STATIC ${YOYO_LAYER6C_SOURCES})
-    target_include_directories(yoyo_layer6c PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(yoyo_layer6c PUBLIC yoyo_layer6b)
-endif()
-
-# ----------------------------------------------------------------------------
-# Upstream Third-Party Libraries
-# ----------------------------------------------------------------------------
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/CMakeLists.txt")
-    add_subdirectory(third_party)
-endif()
-
-# ----------------------------------------------------------------------------
-# Aggregate Runner Library Target (all 8 layers)
-# ----------------------------------------------------------------------------
-add_library(yoyo_runner_libs INTERFACE)
-target_include_directories(yoyo_runner_libs INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-if(NOT MSVC AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.24)
-    target_link_libraries(yoyo_runner_libs INTERFACE
-        "$<LINK_GROUP:RESCAN,yoyo_layer1,yoyo_layer2,yoyo_layer3,yoyo_layer4,yoyo_layer5,yoyo_layer6a,yoyo_layer6b,yoyo_layer6c>"
+if(WIN32)
+    list(APPEND RUNNER_SOURCES
+        src/Win32/GameMakerM.cpp
+        src/Win32/Runner.rc
+        src/RomFileData.cpp
+        src/Platform/Win32/MemoryManagerInitM.cpp
+        src/Platform/Win32/MemTrace.cpp
+        src/Platform/Win32/MemTraceSys.cpp
+        src/Platform/Win32/ProfileM.cpp
+        src/Platform/Win32/ThreadM.cpp
+        src/Platform/Win32/mutexM.cpp
+        src/Files/Base/Win32/ConsoleM.cpp
+        src/Files/Base/Win32/InitFileM.cpp
+        src/Files/Base/Win32/UtilsM.cpp
+        src/Files/Platform/Win32/TFontM.cpp
+        src/Files/Platform/Win32/TFormM.cpp
+        src/Files/Runner/Win32/Runner_FormM.cpp
+        src/Files/IO/Win32/DirectInput.cpp
+        src/Files/IO/Win32/GamepadM.cpp
+        src/Files/IO/Win32/IO_MainM.cpp
+        src/Files/IO/Win32/LoadSave.cpp
+        src/Files/Font/Win32/Font_ClassM.cpp
+        src/Files/Code/Win32/Code_ErrorM.cpp
+        src/Files/Run/Win32/Run_Handle_InteractionM.cpp
+        src/Files/Run/Win32/Run_ScoreM.cpp
+        src/Files/Graphics/Win32/Graphics_WindowM.cpp
+        src/Files/Graphics_API/Win32/GraphicsM.cpp
+        src/Files/Graphics_API/Win32/GraphicsRecorderM.cpp
+        src/Files/Graphics_API/Win32/Graphics_DisplayM.cpp
+        src/Files/Graphics_API/Win32/Graphics_FunctionsM.cpp
+        src/Files/Graphics_API/Win32/LightM.cpp
+        src/Files/Graphics_API/Win32/MaterialsM.cpp
+        src/Files/Graphics_API/Win32/ShaderM.cpp
+        src/Files/Graphics_API/Win32/TexturesM.cpp
+        src/Files/Graphics_API/Win32/VertexBuilderM.cpp
+        src/Files/Graphics_API/Win32/VertexFormatM.cpp
+        src/Files/Graphics_API/Win32/VidMemViaWMI.cpp
+        src/Files/Support/Win32/Support_CDM.cpp
+        src/Files/Support/Win32/Support_DLLM.cpp
+        src/Files/Support/Win32/Support_FileM.cpp
+        src/Files/Support/Win32/Support_VariousM.cpp
+        src/Files/Sound/Win32/MP3.cpp
+        src/Files/Sound/YYOpenAL/Win32/ALCdevice_dsound.cpp
+        src/Files/Networking/Winsock/yySocketM.cpp
+        src/Files/Debug/Win32/InputQueryM.cpp
+        src/Files/Function/Win32/Function_FileM.cpp
+        src/Files/Function/Win32/Function_IAPM.cpp
+        src/Files/Function/Win32/Function_InteractionM.cpp
+        src/Files/Function/Win32/Function_MiscM.cpp
+        src/Files/Function/Win32/YoYo_FunctionsM.cpp
     )
-else()
-    target_link_libraries(yoyo_runner_libs INTERFACE
-        yoyo_layer6c yoyo_layer6b yoyo_layer6a yoyo_layer5
-        yoyo_layer4 yoyo_layer3 yoyo_layer2 yoyo_layer1
+
+    add_executable(Runner WIN32 ${RUNNER_SOURCES})
+    target_include_directories(Runner PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/Win32"
     )
-endif()
-
-# ----------------------------------------------------------------------------
-# Standalone Runner Executable (Win32 x86 or Linux i386)
-# ----------------------------------------------------------------------------
-option(YOYO_BUILD_RUNNER_EXE "Build standalone Runner executable" ON)
-
-if(YOYO_BUILD_RUNNER_EXE AND TARGET yoyo_third_party_libs)
-    if(WIN32)
-        file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/runner_entry_stub.cpp"
-            "// Links standalone Win32 x86 Runner executable (WinMain in src/Win32/GameMakerM.cpp)\n"
-        )
-        add_executable(Runner WIN32
-            "${CMAKE_CURRENT_BINARY_DIR}/runner_entry_stub.cpp"
-            "${CMAKE_CURRENT_SOURCE_DIR}/src/Win32/Runner.rc"
-        )
-        target_include_directories(Runner PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/Win32")
-        if(YOYO_DXSDK_DIR)
-            target_link_directories(Runner PRIVATE "${YOYO_DXSDK_DIR}/Lib/x86")
-        endif()
-        target_link_libraries(Runner PRIVATE
-            yoyo_layer1
-            yoyo_layer2
-            yoyo_layer3
-            yoyo_layer4
-            yoyo_layer5
-            yoyo_layer6a
-            yoyo_layer6b
-            yoyo_layer6c
-            yoyo_third_party_libs
-            d3d9
-            d3dx9
-            dinput8
-            dxguid
-            dsound
-            xinput
-            ws2_32
-            wininet
-            winmm
-            gdiplus
-            comctl32
-            comdlg32
-            version
-            dbghelp
-            wbemuuid
-            ole32
-            oleaut32
-            uuid
-            shlwapi
-            iphlpapi
-            shell32
-            advapi32
-            gdi32
-            user32
-            kernel32
-        )
-        if(MSVC)
-            # Ensure WinMain from yoyo_layer4 is always pulled in by the linker
-            target_link_options(Runner PRIVATE
-                "/INCLUDE:_WinMain@16"
-                "/SAFESEH:NO"
-            )
-        endif()
-    else()
-        set(YOYO_I386_LIBDIR "/usr/lib/i386-linux-gnu")
-        if(EXISTS "${YOYO_I386_LIBDIR}/libX11.so" AND EXISTS "${YOYO_I386_LIBDIR}/libGL.so")
-            file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/runner_entry_stub.cpp"
-                "// Links standalone Linux i386 Runner executable (main() in src/Linux/GameMakerM.cpp)\n"
-            )
-            add_executable(runner "${CMAKE_CURRENT_BINARY_DIR}/runner_entry_stub.cpp")
-            target_link_directories(runner PRIVATE "${YOYO_I386_LIBDIR}")
-            target_link_libraries(runner PRIVATE
-                -Wl,--start-group
-                -Wl,--whole-archive
-                yoyo_layer1
-                yoyo_layer2
-                yoyo_layer3
-                yoyo_layer4
-                yoyo_layer5
-                yoyo_layer6a
-                yoyo_layer6b
-                yoyo_layer6c
-                -Wl,--no-whole-archive
-                yoyo_third_party_libs
-                -Wl,--end-group
-                X11
-                Xrandr
-                Xxf86vm
-                GL
-                curl
-                z
-                png
-                jpeg
-                freetype
-                pthread
-                dl
-                rt
-                m
-            )
-            target_link_options(runner PRIVATE -rdynamic)
-        else()
-            message(STATUS "Skipping standalone 'runner' executable: 32-bit X11/GL libraries not found in ${YOYO_I386_LIBDIR}")
-        endif()
+    if(YOYO_DXSDK_DIR)
+        target_link_directories(Runner PRIVATE "${YOYO_DXSDK_DIR}/Lib/x86")
     endif()
+    target_link_libraries(Runner PRIVATE
+        yoyo_third_party_libs
+        d3d9
+        d3dx9
+        dinput8
+        dxguid
+        dsound
+        xinput
+        ws2_32
+        wininet
+        winmm
+        gdiplus
+        comctl32
+        comdlg32
+        version
+        dbghelp
+        wbemuuid
+        ole32
+        oleaut32
+        uuid
+        shlwapi
+        iphlpapi
+        shell32
+        advapi32
+        gdi32
+        user32
+        kernel32
+    )
+    if(MSVC)
+        target_link_options(Runner PRIVATE "/SAFESEH:NO")
+    endif()
+else()
+    list(APPEND RUNNER_SOURCES
+        src/Linux/GameMakerM.cpp
+        src/iPad_RomFileData.cpp
+        src/Linux/MemoryManagerInitM.cpp
+        src/Linux/ProfileM.cpp
+        src/Linux/ThreadM.cpp
+        src/Linux/mutexM.cpp
+        src/Files/Base/Linux/ConsoleM.cpp
+        src/Files/Base/Linux/InitFileM.cpp
+        src/Files/Base/Linux/UtilsM.cpp
+        src/Files/Platform/Linux/TFontM.cpp
+        src/Files/Platform/Linux/TFormM.cpp
+        src/Files/Runner/Linux/Runner_FormM.cpp
+        src/Files/Runner/Linux/Runner_LoadM.cpp
+        src/Files/Runner/Linux/Runner_LogoM.cpp
+        src/Files/IO/Linux/GamepadM.cpp
+        src/Files/IO/Linux/IO_MainM.cpp
+        src/Files/IO/Linux/LoadSave.cpp
+        src/Files/Font/Linux/Font_ClassM.cpp
+        src/Files/Code/Linux/Code_ErrorM.cpp
+        src/Files/Run/Linux/Run_Handle_InteractionM.cpp
+        src/Files/Run/Linux/Run_ScoreM.cpp
+        src/Files/Graphics/Linux/Graphics_WindowM.cpp
+        src/Files/Graphics_API/Linux/Graphics_DisplayM.cpp
+        src/Files/Graphics_API/Linux/TexturesM.cpp
+        src/Files/Graphics_API/CommonOpenGL/GraphicsM.cpp
+        src/Files/Graphics_API/CommonOpenGL/GraphicsRecorderM.cpp
+        src/Files/Graphics_API/CommonOpenGL/Graphics_DisplayM.cpp
+        src/Files/Graphics_API/CommonOpenGL/Graphics_FunctionsM.cpp
+        src/Files/Graphics_API/CommonOpenGL/LightM.cpp
+        src/Files/Graphics_API/CommonOpenGL/MaterialsM.cpp
+        src/Files/Graphics_API/CommonOpenGL/ShaderM.cpp
+        src/Files/Graphics_API/CommonOpenGL/ShaderManagerM.cpp
+        src/Files/Graphics_API/CommonOpenGL/TexturesM.cpp
+        src/Files/Graphics_API/CommonOpenGL/VertexBuilderM.cpp
+        src/Files/Graphics_API/CommonOpenGL/Shaders/PixelShaderSource.cpp
+        src/Files/Graphics_API/CommonOpenGL/Shaders/VertexShaderSource.cpp
+        src/Files/Support/Linux/Support_CDM.cpp
+        src/Files/Support/Linux/Support_DLLM.cpp
+        src/Files/Support/Linux/Support_FileM.cpp
+        src/Files/Support/Linux/Support_VariousM.cpp
+        src/Files/DPlay/Linux/DPlay_Main.cpp
+        src/Files/Sound/Linux/MP3.cpp
+        src/Files/Sound/YYOpenAL/AL/ALCdevice_openal.cpp
+        src/Files/Networking/Sockets/yySocketM.cpp
+        src/Files/Debug/Linux/DialogBoxM.cpp
+        src/Files/Debug/Linux/InputQueryM.cpp
+        src/Files/Function/Linux/Function_FileM.cpp
+        src/Files/Function/Linux/Function_IAPM.cpp
+        src/Files/Function/Linux/Function_InteractionM.cpp
+        src/Files/Function/Linux/Function_MiscM.cpp
+        src/Files/Function/Linux/YoYo_FunctionsM.cpp
+    )
+
+    add_executable(runner ${RUNNER_SOURCES})
+    target_include_directories(runner PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_link_directories(runner PRIVATE "/usr/lib/i386-linux-gnu")
+    target_link_libraries(runner PRIVATE
+        -Wl,--start-group
+        yoyo_third_party_libs
+        -Wl,--end-group
+        X11
+        Xrandr
+        Xxf86vm
+        GL
+        curl
+        z
+        png
+        jpeg
+        freetype
+        pthread
+        dl
+        rt
+        m
+    )
+    target_link_options(runner PRIVATE -rdynamic)
 endif()
