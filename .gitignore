@@ -1,0 +1,64 @@
+# Original binary assets & reverse-engineering workspace
+/analysis/
+/re/
+
+# CMake & build output directories
+/build/
+/build-*/
+/cmake-build-*/
+/out/
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+compile_commands.json
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Vendored third-party download cache
+/third_party/_downloads/
+
+# Compiled binaries, libraries, and debug/RE artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.out
+*.elf
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+core
+core.*
+
+# Local game test bundles
+/assets/
+*.win
+*.unx
+*.yydebug
+
+# Python, editor, and OS clutter
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
