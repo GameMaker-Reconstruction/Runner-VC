@@ -299,6 +299,134 @@ loadFile (InputStream *stream)
   return AL_FALSE;
 }
 
+/*
+ * Zero-copy in-place WAV loader for YYOpenAL: YYOpenAL's alBufferData stores
+ * the caller's data pointer directly without copying, so uncompressed PCM WAVs
+ * embedded in the game WAD must point straight into the in-memory image rather
+ * than into a temporary heap buffer that _alutBufferDataDestroy would free.
+ */
+static ALuint
+loadWavFromMemoryZeroCopy (const ALvoid *rawData, ALsizei length)
+{
+  const unsigned char *bytes = (const unsigned char *) rawData;
+  size_t total = (size_t) length;
+  size_t pos = 12;
+  ALboolean foundFmt = AL_FALSE;
+  UInt16LittleEndian audioFormat = 0;
+  UInt16LittleEndian numChannels = 0;
+  UInt32LittleEndian sampleFrequency = 0;
+  UInt16LittleEndian bitsPerSample = 0;
+
+  if (bytes == NULL || length < 12)
+    {
+      return AL_NONE;
+    }
+
+  if (bytes[0] != 'R' || bytes[1] != 'I' || bytes[2] != 'F' || bytes[3] != 'F' ||
+      bytes[8] != 'W' || bytes[9] != 'A' || bytes[10] != 'V' || bytes[11] != 'E')
+    {
+      return AL_NONE;
+    }
+
+  while (pos + 8 <= total)
+    {
+      UInt32LittleEndian chunkLength =
+        (UInt32LittleEndian) bytes[pos + 4] |
+        ((UInt32LittleEndian) bytes[pos + 5] << 8) |
+        ((UInt32LittleEndian) bytes[pos + 6] << 16) |
+        ((UInt32LittleEndian) bytes[pos + 7] << 24);
+      const unsigned char *tag = bytes + pos;
+      size_t bodyPos = pos + 8;
+
+      if (tag[0] == 'f' && tag[1] == 'm' && tag[2] == 't' && tag[3] == ' ')
+        {
+          if (chunkLength < 16 || chunkLength > total - bodyPos)
+            {
+              return AL_NONE;
+            }
+          audioFormat = (UInt16LittleEndian) (bytes[bodyPos] | (bytes[bodyPos + 1] << 8));
+          numChannels = (UInt16LittleEndian) (bytes[bodyPos + 2] | (bytes[bodyPos + 3] << 8));
+          sampleFrequency =
+            (UInt32LittleEndian) bytes[bodyPos + 4] |
+            ((UInt32LittleEndian) bytes[bodyPos + 5] << 8) |
+            ((UInt32LittleEndian) bytes[bodyPos + 6] << 16) |
+            ((UInt32LittleEndian) bytes[bodyPos + 7] << 24);
+          bitsPerSample = (UInt16LittleEndian) (bytes[bodyPos + 14] | (bytes[bodyPos + 15] << 8));
+          if (audioFormat != 1 && audioFormat != 3)
+            {
+              return AL_NONE;
+            }
+          foundFmt = AL_TRUE;
+        }
+      else if (tag[0] == 'd' && tag[1] == 'a' && tag[2] == 't' && tag[3] == 'a')
+        {
+          ALenum format = 0;
+          ALuint buffer = AL_NONE;
+          size_t pcmSize;
+
+          if (!foundFmt)
+            {
+              return AL_NONE;
+            }
+
+          if (audioFormat == 1)
+            {
+              if (numChannels == 1 && bitsPerSample == 8)
+                format = AL_FORMAT_MONO8;
+              else if (numChannels == 1 && bitsPerSample == 16)
+                format = AL_FORMAT_MONO16;
+              else if (numChannels == 2 && bitsPerSample == 8)
+                format = AL_FORMAT_STEREO8;
+              else if (numChannels == 2 && bitsPerSample == 16)
+                format = AL_FORMAT_STEREO16;
+            }
+          else if (audioFormat == 3 && bitsPerSample == 32)
+            {
+              if (numChannels == 1)
+                format = 0x10010; /* AL_FORMAT_MONO_FLOAT32 */
+              else if (numChannels == 2)
+                format = 0x10011; /* AL_FORMAT_STEREO_FLOAT32 */
+            }
+
+          if (format == 0)
+            {
+              return AL_NONE;
+            }
+
+          pcmSize = (chunkLength <= total - bodyPos) ? (size_t) chunkLength : (total - bodyPos);
+          alGenBuffers (1, &buffer);
+          if (alGetError () != AL_NO_ERROR || buffer == AL_NONE)
+            {
+              _alutSetError (ALUT_ERROR_GEN_BUFFERS);
+              return AL_NONE;
+            }
+
+          alBufferData (buffer, format, bytes + bodyPos, (ALsizei) pcmSize,
+                        (ALsizei) sampleFrequency);
+          if (alGetError () != AL_NO_ERROR)
+            {
+              alDeleteBuffers (1, &buffer);
+              _alutSetError (ALUT_ERROR_BUFFER_DATA);
+              return AL_NONE;
+            }
+
+          return buffer;
+        }
+
+      if (chunkLength > total - bodyPos)
+        {
+          break;
+        }
+      pos = bodyPos + (size_t) chunkLength;
+      if ((chunkLength & 1) != 0 && pos < total)
+        {
+          pos += 1;
+        }
+    }
+
+  return AL_NONE;
+}
+
 ALuint
 _alutCreateBufferFromInputStream (InputStream *stream)
 {
@@ -318,6 +446,11 @@ _alutCreateBufferFromInputStream (InputStream *stream)
     }
 
   buffer = _alutPassBufferData (bufferData);
+  if (buffer != AL_NONE)
+    {
+      /* YYOpenAL alBufferData retains bufferData->data directly (zero-copy). */
+      _alutBufferDataDetachData (bufferData);
+    }
   _alutBufferDataDestroy (bufferData);
 
   return buffer;
@@ -339,9 +472,15 @@ ALuint
 alutCreateBufferFromFileImage (const ALvoid *data, ALsizei length)
 {
   InputStream *stream;
+  ALuint buffer;
   if (!_alutSanityCheck ())
     {
       return AL_NONE;
+    }
+  buffer = loadWavFromMemoryZeroCopy (data, length);
+  if (buffer != AL_NONE)
+    {
+      return buffer;
     }
   stream = _alutInputStreamConstructFromMemory (data, length);
   return _alutCreateBufferFromInputStream (stream);
