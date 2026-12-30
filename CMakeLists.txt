@@ -18,9 +18,9 @@ if(APPLE)
 endif()
 
 if(WIN32)
-    if(DEFINED ENV{DXSDK_DIR} AND EXISTS "$ENV{DXSDK_DIR}/Include/d3d9.h")
+    if(DEFINED ENV{DXSDK_DIR} AND EXISTS "$ENV{DXSDK_DIR}/Include/d3dx9.h")
         set(YOYO_DXSDK_DIR "$ENV{DXSDK_DIR}")
-    elseif(EXISTS "C:/Program Files (x86)/Microsoft DirectX SDK (June 2010)/Include/d3d9.h")
+    elseif(EXISTS "C:/Program Files (x86)/Microsoft DirectX SDK (June 2010)/Include/d3dx9.h")
         set(YOYO_DXSDK_DIR "C:/Program Files (x86)/Microsoft DirectX SDK (June 2010)")
     endif()
 
@@ -648,7 +648,9 @@ else()
 
     add_executable(runner ${RUNNER_SOURCES})
     target_include_directories(runner PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
-    target_link_directories(runner PRIVATE "/usr/lib/i386-linux-gnu")
+    if(YOYO_FORCE_M32)
+        target_link_directories(runner PRIVATE "/usr/lib/i386-linux-gnu")
+    endif()
     target_link_libraries(runner PRIVATE
         -Wl,--start-group
         yoyo_third_party_libs
