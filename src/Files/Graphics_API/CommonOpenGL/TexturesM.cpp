@@ -9,11 +9,16 @@
 #include <stddef.h>
 #include <string.h>
 
+#if defined(__APPLE__)
+#include <OpenGL/gl.h>
+#include <OpenGL/glext.h>
+#else
 #ifndef GL_GLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES 1
 #endif
 #include <GL/gl.h>
 #include <GL/glext.h>
+#endif
 
 #ifndef GL_TEXTURE_MAX_ANISOTROPY_EXT
 #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
@@ -71,6 +76,11 @@ extern int          old_view_port_x;
 extern int          old_view_port_y;
 extern int          old_view_port_w;
 extern int          old_view_port_h;
+
+#if defined(__APPLE__)
+extern bool         g_bForceSurfaceFlush;
+extern void         GLUploadPVRTTexture(int _width, int _height, const void* _pData);
+#endif
 
 // ============================================================================
 // Render Buffer Stack Entry (sizeof == 28)
@@ -218,7 +228,11 @@ RBStackEntry topRenderBufferStack()
 
 bool isTextureBoundAsRenderTarget(Texture* _pTex)
 {
+#if defined(__APPLE__)
+    if ((_pTex == NULL) || (_pTex->m_pSurfaceID == 0))
+#else
     if ((_pTex == NULL) || (_pTex->m_pSurface == NULL))
+#endif
     {
         return false;
     }
@@ -843,6 +857,9 @@ void _CreateTexture(Texture* pTexture, bool _invalidateState, eMipEnable _mipopt
             pTexture->TextureType = eTextureFormat_A8R8G8B8;
             glGenTextures(1, &pTexture->m_pTextureID);
             glBindTexture(GL_TEXTURE_2D, pTexture->m_pTextureID);
+#if defined(__APPLE__)
+            GLUploadPVRTTexture(pTexture->width, pTexture->height, pTexture->m_pFile);
+#endif
         }
         else
         {
@@ -986,6 +1003,42 @@ void Graphics::SetTexture(int _stage, void* _pTexture)
 void Graphics::FlushTexture(void* _pTexture)
 {
     Texture* pTex = (Texture*)_pTexture;
+#if defined(__APPLE__)
+    if (g_bForceSurfaceFlush || (pTex->m_pSurfaceID == (unsigned int)-1))
+#endif
+    {
+        if (pTex->m_pTextureID != (unsigned int)-1)
+        {
+            glDeleteTextures(1, &pTex->m_pTextureID);
+            pTex->m_pTextureID = (unsigned int)-1;
+        }
+        if (pTex->m_pSurfaceID != (unsigned int)-1)
+        {
+            glDeleteFramebuffers(1, &pTex->m_pSurfaceID);
+            pTex->m_pSurfaceID = (unsigned int)-1;
+        }
+        if (pTex->m_pDepthID != (unsigned int)-1)
+        {
+            glDeleteRenderbuffers(1, &pTex->m_pDepthID);
+            pTex->m_pDepthID = (unsigned int)-1;
+        }
+        if (pTex->m_pStencilID != (unsigned int)-1)
+        {
+            glDeleteRenderbuffers(1, &pTex->m_pStencilID);
+            pTex->m_pStencilID = (unsigned int)-1;
+        }
+    }
+}
+
+void Graphics::FreeTexture(void* _pTexture)
+{
+    Texture* pTex = (Texture*)_pTexture;
+    if (g_pLastTexture == pTex)
+    {
+        g_pLastTexture = NULL;
+    }
+
+#if defined(__APPLE__)
     if (pTex->m_pTextureID != (unsigned int)-1)
     {
         glDeleteTextures(1, &pTex->m_pTextureID);
@@ -1006,17 +1059,9 @@ void Graphics::FlushTexture(void* _pTexture)
         glDeleteRenderbuffers(1, &pTex->m_pStencilID);
         pTex->m_pStencilID = (unsigned int)-1;
     }
-}
-
-void Graphics::FreeTexture(void* _pTexture)
-{
-    Texture* pTex = (Texture*)_pTexture;
-    if (g_pLastTexture == pTex)
-    {
-        g_pLastTexture = NULL;
-    }
-
+#else
     Graphics::FlushTexture(pTex);
+#endif
 
     MemoryManager::Free(pTex->m_pBasePointer);
     pTex->m_pFile        = NULL;
@@ -1264,10 +1309,17 @@ bool Graphics::RestoreRenderTarget()
     g_CurrFBOHeight      = prev.m_height;
 
     popRenderBufferStack();
+#if defined(__APPLE__)
+    if (renderBufferStackTop < 2)
+    {
+        g_RenderTargetActive = 1;
+    }
+#else
     if (renderBufferStackTop <= 0)
     {
         g_RenderTargetActive = 1;
     }
+#endif
     return true;
 }
 

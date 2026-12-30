@@ -1,11 +1,21 @@
 cmake_minimum_required(VERSION 3.16)
 project(RunnerVC LANGUAGES C CXX)
 
-option(YOYO_FORCE_M32 "Compile as 32-bit i386" ON)
+if(APPLE)
+    enable_language(OBJC OBJCXX)
+endif()
+
+option(YOYO_FORCE_M32 "Compile as 32-bit i386 (Linux only)" ON)
+option(YOYO_USE_OPENSSL_RECEIPT "Use OpenSSL PKCS7 for Mac App Store receipt validation" OFF)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
+if(APPLE)
+    set(CMAKE_OBJCXX_STANDARD 11)
+    set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+    set(CMAKE_OBJCXX_EXTENSIONS ON)
+endif()
 
 if(WIN32)
     if(DEFINED ENV{DXSDK_DIR} AND EXISTS "$ENV{DXSDK_DIR}/Include/d3d9.h")
@@ -37,6 +47,24 @@ if(WIN32)
         ZIP_STATIC
         PCRE_STATIC
     )
+elseif(APPLE)
+    add_compile_options(
+        -Wno-write-strings
+        -Wno-deprecated-declarations
+        -Wno-unused-parameter
+        $<$<COMPILE_LANGUAGE:CXX,OBJCXX>:-Wno-invalid-offsetof>
+        $<$<COMPILE_LANGUAGE:OBJC,OBJCXX>:-fno-objc-arc>
+    )
+
+    add_compile_definitions(
+        __MACOSX__
+        GL_SILENCE_DEPRECATION
+        USE_YYOPENAL
+        USE_FREETYPE
+    )
+    if(YOYO_USE_OPENSSL_RECEIPT)
+        add_compile_definitions(USE_OPENSSL_RECEIPT)
+    endif()
 else()
     if(YOYO_FORCE_M32 AND (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang"))
         add_compile_options(-m32)
@@ -61,6 +89,11 @@ if(WIN32)
     if(YOYO_DXSDK_DIR)
         include_directories("${YOYO_DXSDK_DIR}/Include")
     endif()
+elseif(APPLE)
+    include_directories(
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/Mac_Runner
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/Mac_Runner/Mac
+    )
 endif()
 
 include_directories(
@@ -77,6 +110,14 @@ include_directories(
 if(WIN32)
     include_directories(
         "${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.3.1"
+        "${CMAKE_CURRENT_BINARY_DIR}/third_party/png_gen"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libpng-1.6.43"
+        "${CMAKE_CURRENT_BINARY_DIR}/third_party/jpeg_gen"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libjpeg-9e"
+        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/freetype-2.8/include"
+    )
+elseif(APPLE)
+    include_directories(
         "${CMAKE_CURRENT_BINARY_DIR}/third_party/png_gen"
         "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libpng-1.6.43"
         "${CMAKE_CURRENT_BINARY_DIR}/third_party/jpeg_gen"
@@ -407,6 +448,148 @@ if(WIN32)
     )
     if(MSVC)
         target_link_options(Runner PRIVATE "/SAFESEH:NO")
+    endif()
+elseif(APPLE)
+    list(APPEND RUNNER_SOURCES
+        src/Mac/GameMakerM.cpp
+        src/Mac/misc.mm
+        src/iPad_RomFileData.cpp
+        src/Platform/Mac/MemoryManagerInitM.cpp
+        src/Platform/Mac/ProfileM.cpp
+        src/Platform/Mac/ThreadM.cpp
+        src/Platform/Mac/mutexM.cpp
+        src/Mac_Runner/main.m
+        src/Mac_Runner/Mac_RunnerAppDelegate.mm
+        src/Mac_Runner/InterfaceFuncs.m
+        src/Mac_Runner/LoginPanel.mm
+        src/Mac_Runner/DownloadView.m
+        src/Mac_Runner/MessageView.m
+        src/Mac_Runner/QuestionView.m
+        src/Mac_Runner/validatereceipt.m
+        src/Mac_Runner/Connectivity/NetAvailability.m
+        src/Mac_Runner/Mac/DownloadSettings.m
+        src/Mac_Runner/Mac/Encrypt.mm
+        src/Mac_Runner/Mac/GLRenderTarget.mm
+        src/Mac_Runner/Mac/Reachability.m
+        src/Mac_Runner/Mac/YYGLView.mm
+        src/Mac_Runner/Mac/YYOpenGLUtility.mm
+        src/Mac_Runner/Mac/PVRTDecompression/PVRTDecompress.cpp
+        src/Mac_Runner/Mac/PVRTDecompression/PVRTTexture.cpp
+        src/Mac_Runner/SBJSON/NSObject+SBJSON.m
+        src/Mac_Runner/SBJSON/NSString+SBJSON.m
+        src/Mac_Runner/SBJSON/SBJSON.m
+        src/Mac_Runner/SBJSON/SBJsonBase.m
+        src/Mac_Runner/SBJSON/SBJsonParser.m
+        src/Mac_Runner/SBJSON/SBJsonWriter.m
+        src/Mac_Runner/UDID/NSString+SHA1.m
+        src/Mac_Runner/UDID/UDID.m
+        src/iPad_Runner/AllSeeingEye/ASIDataCompressor.m
+        src/iPad_Runner/AllSeeingEye/ASIDataDecompressor.m
+        src/iPad_Runner/AllSeeingEye/ASIDownloadCache.m
+        src/iPad_Runner/AllSeeingEye/ASIFormDataRequest.m
+        src/iPad_Runner/AllSeeingEye/ASIHTTPRequest.m
+        src/iPad_Runner/AllSeeingEye/ASIInputStream.m
+        src/iPad_Runner/AllSeeingEye/ASINetworkQueue.m
+        src/Files/Base/Mac/ConsoleM.cpp
+        src/Files/Base/Mac/InitFileM.cpp
+        src/Files/Base/Mac/UtilsM.mm
+        src/Files/Platform/Mac/TFontM.cpp
+        src/Files/Platform/Mac/TFormM.cpp
+        src/Files/Runner/Mac/Runner_FormM.cpp
+        src/Files/Runner/Mac/Runner_LoadM.cpp
+        src/Files/Runner/Mac/Runner_LogoM.cpp
+        src/Files/IO/Mac/GamepadM.cpp
+        src/Files/IO/Mac/IOSGamepad.mm
+        src/Files/IO/Mac/IO_MainM.cpp
+        src/Files/IO/Mac/LoadSave.cpp
+        src/Files/Font/Mac/Font_ClassM.mm
+        src/Files/Sprite/iPad/Sprite_ClassM.cpp
+        src/Files/Code/iPad/Code_ErrorM.cpp
+        src/Files/DPlay/iPad/DPlay_Main.cpp
+        src/Files/Run/iPad/Run_Handle_InteractionM.cpp
+        src/Files/Run/iPad/Run_ScoreM.cpp
+        src/Files/Graphics/Mac/Graphics_WindowM.cpp
+        src/Files/Graphics_API/CommonOpenGL/GraphicsM.cpp
+        src/Files/Graphics_API/CommonOpenGL/GraphicsRecorderM.cpp
+        src/Files/Graphics_API/CommonOpenGL/Graphics_DisplayM.cpp
+        src/Files/Graphics_API/CommonOpenGL/Graphics_FunctionsM.cpp
+        src/Files/Graphics_API/CommonOpenGL/LightM.cpp
+        src/Files/Graphics_API/CommonOpenGL/MaterialsM.cpp
+        src/Files/Graphics_API/CommonOpenGL/ShaderM.cpp
+        src/Files/Graphics_API/CommonOpenGL/ShaderManagerM.cpp
+        src/Files/Graphics_API/CommonOpenGL/TexturesM.cpp
+        src/Files/Graphics_API/CommonOpenGL/VertexBuilderM.cpp
+        src/Files/Graphics_API/CommonOpenGL/Shaders/PixelShaderSource.cpp
+        src/Files/Graphics_API/CommonOpenGL/Shaders/VertexShaderSource.cpp
+        src/Files/Support/Mac/Support_CDM.cpp
+        src/Files/Support/Mac/Support_DLLM.cpp
+        src/Files/Support/Mac/Support_FileM.cpp
+        src/Files/Support/Mac/Support_VariousM.cpp
+        src/Files/Sound/Mac/SoundCore.mm
+        src/Files/Sound/YYOpenAL/CoreAudio/ALCdevice_coreaudio.cpp
+        src/Files/Networking/Sockets/yySocketM.cpp
+        src/Files/Debug/Mac/InputQueryM.cpp
+        src/Files/Function/Mac/Function_FileM.cpp
+        src/Files/Function/Mac/Function_IAPM.cpp
+        src/Files/Function/Mac/Function_InteractionM.cpp
+        src/Files/Function/Mac/Function_MiscM.cpp
+        src/Files/Function/Mac/YoYo_FunctionsM.cpp
+        src/Files/Function/Mac/YoYo_GameCenter.mm
+    )
+
+    set(MAC_BUNDLE_RESOURCES
+        src/Mac_Runner/Resources/icon.icns
+        src/Mac_Runner/Resources/splash.png
+    )
+    set(MAC_BUNDLE_LPROJ_RESOURCES
+        src/Mac_Runner/Resources/English.lproj/MainMenu.xib
+        src/Mac_Runner/Resources/English.lproj/InfoPlist.strings
+    )
+    set_source_files_properties(${MAC_BUNDLE_RESOURCES} PROPERTIES
+        MACOSX_PACKAGE_LOCATION Resources
+    )
+    set_source_files_properties(${MAC_BUNDLE_LPROJ_RESOURCES} PROPERTIES
+        MACOSX_PACKAGE_LOCATION Resources/English.lproj
+    )
+
+    add_executable(Runner MACOSX_BUNDLE
+        ${RUNNER_SOURCES}
+        ${MAC_BUNDLE_RESOURCES}
+        ${MAC_BUNDLE_LPROJ_RESOURCES}
+    )
+    set_target_properties(Runner PROPERTIES
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/src/Mac_Runner/Resources/Info.plist.in"
+    )
+    target_include_directories(Runner PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/Mac_Runner"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/Mac_Runner/Mac"
+    )
+    target_link_libraries(Runner PRIVATE
+        yoyo_third_party_libs
+        "-framework Cocoa"
+        "-framework OpenGL"
+        "-framework CoreVideo"
+        "-framework CoreAudio"
+        "-framework AudioUnit"
+        "-framework CoreMIDI"
+        "-framework CoreFoundation"
+        "-framework CoreServices"
+        "-framework CFNetwork"
+        "-framework IOKit"
+        "-framework Security"
+        "-framework SystemConfiguration"
+        "-framework WebKit"
+        "-Wl,-weak_framework,StoreKit"
+        "-Wl,-weak_framework,GameController"
+        z
+        iconv
+        pthread
+        dl
+        m
+    )
+    if(YOYO_USE_OPENSSL_RECEIPT)
+        target_link_libraries(Runner PRIVATE crypto)
     endif()
 else()
     list(APPEND RUNNER_SOURCES

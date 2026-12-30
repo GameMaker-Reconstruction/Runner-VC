@@ -1,0 +1,27 @@
+#ifndef DEBUG_REQUEST_STATUS
+#define DEBUG_REQUEST_STATUS 0
+#endif
+
+#ifndef DEBUG_FORM_DATA_REQUEST
+#define DEBUG_FORM_DATA_REQUEST 0
+#endif
+
+#ifndef DEBUG_THROTTLING
+#define DEBUG_THROTTLING 0
+#endif
+
+#ifndef DEBUG_PERSISTENT_CONNECTIONS
+#define DEBUG_PERSISTENT_CONNECTIONS 0
+#endif
+
+#ifndef DEBUG_HTTP_AUTHENTICATION
+#define DEBUG_HTTP_AUTHENTICATION 0
+#endif
+
+#ifndef ASI_DEBUG_LOG
+#if DEBUG_REQUEST_STATUS
+#define ASI_DEBUG_LOG(...) NSLog(__VA_ARGS__)
+#else
+#define ASI_DEBUG_LOG(...) do { } while (0)
+#endif
+#endif

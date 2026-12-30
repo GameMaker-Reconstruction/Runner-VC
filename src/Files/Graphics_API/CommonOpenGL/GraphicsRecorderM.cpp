@@ -8,11 +8,16 @@
 #include <stdint.h>
 #include <string.h>
 
+#if defined(__APPLE__)
+#include <OpenGL/gl.h>
+#include <OpenGL/glext.h>
+#else
 #ifndef GL_GLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES 1
 #endif
 #include <GL/gl.h>
 #include <GL/glext.h>
+#endif
 
 #include "Platform/common.h"
 #include "Platform/Matrix.h"
@@ -109,7 +114,11 @@ void GraphicsRecorder::DeleteHWBuffers()
             }
             MemoryManager::Free(pList->m_pVBOs);
             MemoryManager::Free(pList);
+#if defined(__APPLE__)
+            m_pTriangleHWBuffer = NULL;
+#else
             m_TriangleVB_ID = 0;
+#endif
         }
     }
 }
@@ -138,7 +147,11 @@ void GraphicsRecorder::Draw(float _x, float _y, float _z)
     {
         if (g_SupportVBOs)
         {
+#if defined(__APPLE__)
+            if (m_pTriangleHWBuffer == NULL)
+#else
             if (m_TriangleVB_ID == 0)
+#endif
             {
                 m_pTriangleVB       = ReAllocVerts(m_pTriangleVB, m_ActTriSpace, m_NumTriVerts, -1);
                 m_pTriangleHWBuffer = CreateVertexBuffer(m_pTriangleVB, m_NumTriVerts);

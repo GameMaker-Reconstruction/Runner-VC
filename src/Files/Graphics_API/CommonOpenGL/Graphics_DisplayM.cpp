@@ -6,11 +6,16 @@
 
 #include <string.h>
 
+#if defined(__APPLE__)
+#include <OpenGL/gl.h>
+#include <OpenGL/glext.h>
+#else
 #ifndef GL_GLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES 1
 #endif
 #include <GL/gl.h>
 #include <GL/glext.h>
+#endif
 
 #ifndef GL_TEXTURE_MAX_ANISOTROPY_EXT
 #define GL_TEXTURE_MAX_ANISOTROPY_EXT     0x84FE
@@ -51,11 +56,16 @@ extern void FreeVertexBuilderResources();
 extern void DeleteVertexBuilderResources();
 extern void _InvalidateTextureState();
 
+#if defined(__APPLE__)
+extern "C" void CreateOpenGLContext(void);
+extern "C" void GraphicsResetM(void);
+#else
 extern bool CreateScreenTexture(int _width, int _height, int _screen_flags);
 extern void GraphicsResetM();
 extern void Graphics_SetVSyncM(bool _bVSync);
 extern void FINALIZE_Graphics_DisplayM();
 extern void SceneEndM();
+#endif
 
 // ============================================================================
 // File-Scope & Class Static Globals
@@ -87,6 +97,11 @@ bool  g_SupportAniso                 = false;
 int   g_MaxAniso                     = 1;
 bool  g_fFlip                        = true;
 bool  g_bForceSurfaceFlush           = false;
+
+#if defined(__APPLE__)
+int   g_DisplayWidth                 = 1024;
+int   g_DisplayHeight                = 768;
+#endif
 
 // ============================================================================
 // OpenGL Version & Capability Detection
@@ -297,6 +312,34 @@ void DeleteOGLResources()
 // Display Mode Queries & Stubs
 // ============================================================================
 
+#if defined(__APPLE__)
+int Graphics_DisplayWidth()
+{
+    return g_DisplayWidth;
+}
+
+int Graphics_DisplayHeight()
+{
+    return g_DisplayHeight;
+}
+
+int DisplayGetMouseX()
+{
+    return 0;
+}
+
+int DisplayGetMouseY()
+{
+    return 0;
+}
+
+void DisplaySetMouse(int _x, int _y)
+{
+    (void)_x;
+    (void)_y;
+}
+#endif
+
 int DisplayFrequency()
 {
     return 60;
@@ -350,7 +393,9 @@ void DisplayReset()
 
 void FINALIZE_Graphics_Display()
 {
+#if !defined(__APPLE__)
     FINALIZE_Graphics_DisplayM();
+#endif
     FreeVertexBuilderResources();
     FreeShaderManagerResources();
     FreeTextureResources();
@@ -405,7 +450,9 @@ void Graphics::SceneEnd()
                 g_CurrActiveTexture = 0;
                 glActiveTexture(GL_TEXTURE0);
             }
+#if !defined(__APPLE__)
             SceneEndM();
+#endif
             begin_end = 0;
         }
     }
@@ -413,6 +460,34 @@ void Graphics::SceneEnd()
 
 bool Graphics::OpenWindow(void* _window, int _width, int _height, int _screen_flags)
 {
+#if defined(__APPLE__)
+    (void)_window;
+    (void)_width;
+    (void)_height;
+
+    g_GraphicsInitialised = true;
+    CreateOpenGLContext();
+    glDepthRange(0.0, 1.0);
+    glEnable(GL_SCISSOR_TEST);
+    glDisable(GL_BLEND);
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_STENCIL_TEST);
+    glDisable(GL_DITHER);
+    glDepthFunc(GL_LEQUAL);
+
+    GetOpenGLInfo();
+
+    g_InterpolatePixels = ((_screen_flags & 8) != 0);
+    g_KeepAspectRatio   = ((_screen_flags & 0x10) != 0);
+
+    if (g_UsingGL2 == 1)
+    {
+        InitTextureResources();
+        InitShaderManagerResources();
+        InitVertexBuilderResources();
+    }
+    return true;
+#else
     (void)_window;
 
     g_GraphicsInitialised = true;
@@ -441,6 +516,7 @@ bool Graphics::OpenWindow(void* _window, int _width, int _height, int _screen_fl
         InitVertexBuilderResources();
     }
     return true;
+#endif
 }
 
 bool Graphics::GraphicsReset()
@@ -479,7 +555,9 @@ void Graphics::SetMultiSample(int _samples)
 void Graphics::SetVSync(bool _on_off)
 {
     g_Sync = _on_off;
+#if !defined(__APPLE__)
     Graphics_SetVSyncM(_on_off);
+#endif
 }
 
 bool Graphics::ShadersSupported()

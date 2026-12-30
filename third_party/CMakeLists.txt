@@ -25,7 +25,7 @@ elseif(MSVC)
 endif()
 
 # ----------------------------------------------------------------------------
-# Win32-bundled system libraries: zlib, libpng, libjpeg, freetype 2.8
+# Bundled libraries: zlib (Win32) and libpng, libjpeg, freetype 2.8 (Win32/Apple)
 # ----------------------------------------------------------------------------
 if(WIN32)
     # 10. zlib 1.3.1
@@ -49,7 +49,9 @@ if(WIN32)
     target_include_directories(yoyo_zlib PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/zlib-1.3.1"
     )
+endif()
 
+if(WIN32 OR APPLE)
     # 11. libpng 1.6.43
     configure_file(
         "${CMAKE_CURRENT_SOURCE_DIR}/libpng-1.6.43/scripts/pnglibconf.h.prebuilt"
@@ -77,14 +79,38 @@ if(WIN32)
         "${CMAKE_CURRENT_BINARY_DIR}/png_gen"
         "${CMAKE_CURRENT_SOURCE_DIR}/libpng-1.6.43"
     )
-    target_link_libraries(yoyo_libpng PUBLIC yoyo_zlib)
+    if(WIN32)
+        target_link_libraries(yoyo_libpng PUBLIC yoyo_zlib)
+    else()
+        target_compile_definitions(yoyo_libpng PRIVATE PNG_ARM_NEON_OPT=0)
+        target_link_libraries(yoyo_libpng PUBLIC z)
+    endif()
 
     # 12. libjpeg 9e
-    configure_file(
-        "${CMAKE_CURRENT_SOURCE_DIR}/libjpeg-9e/jconfig.vc"
-        "${CMAKE_CURRENT_BINARY_DIR}/jpeg_gen/jconfig.h"
-        COPYONLY
-    )
+    if(WIN32)
+        configure_file(
+            "${CMAKE_CURRENT_SOURCE_DIR}/libjpeg-9e/jconfig.vc"
+            "${CMAKE_CURRENT_BINARY_DIR}/jpeg_gen/jconfig.h"
+            COPYONLY
+        )
+    else()
+        file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/jpeg_gen/jconfig.h" "
+#define HAVE_PROTOTYPES 1
+#define HAVE_UNSIGNED_CHAR 1
+#define HAVE_UNSIGNED_SHORT 1
+#undef CHAR_IS_UNSIGNED
+#define HAVE_STDDEF_H 1
+#define HAVE_STDLIB_H 1
+#undef NEED_BSD_STRINGS
+#undef NEED_SYS_TYPES_H
+#undef NEED_FAR_POINTERS
+#undef NEED_SHORT_EXTERNAL_NAMES
+#undef INCOMPLETE_TYPES_BROKEN
+#ifdef JPEG_INTERNALS
+#undef RIGHT_SHIFT_IS_UNSIGNED
+#endif
+")
+    endif()
     add_library(yoyo_libjpeg STATIC
         "${CMAKE_CURRENT_SOURCE_DIR}/libjpeg-9e/jaricom.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/libjpeg-9e/jcapimin.c"
@@ -564,6 +590,12 @@ target_link_libraries(yoyo_third_party_libs INTERFACE
 if(WIN32)
     target_link_libraries(yoyo_third_party_libs INTERFACE
         yoyo_zlib
+        yoyo_libpng
+        yoyo_libjpeg
+        yoyo_freetype
+    )
+elseif(APPLE)
+    target_link_libraries(yoyo_third_party_libs INTERFACE
         yoyo_libpng
         yoyo_libjpeg
         yoyo_freetype

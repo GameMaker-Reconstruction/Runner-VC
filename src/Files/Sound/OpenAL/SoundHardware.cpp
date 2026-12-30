@@ -16,6 +16,9 @@
 #include "Files/Sound/Sound_DirectX.h"
 #include "Files/Sound/Audio_Main.h"
 #include "Files/Sound/CSound.h"
+#if defined(__APPLE__)
+#include "Files/Sound/Mac/SoundCore.h"
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -96,7 +99,11 @@ int SoundHardware::Init()
 
     if (!g_fNoAudio)
     {
+#if defined(__APPLE__)
+        Mac_InitAudio();
+#else
         OpenAL_Init();
+#endif
         s_bALInitialised = true;
         g_MP3_FileName[0] = '\0';
 
@@ -118,13 +125,19 @@ void SoundHardware::Quit()
 
     if (!g_fNoAudio && !g_fNoALUT && s_bALInitialised)
     {
+#if !defined(__APPLE__)
         OpenAL_Close();
+#endif
         Audio_Quit();
         if (!g_UserAudio)
         {
             alutExit();
         }
+#if defined(__APPLE__)
+        Mac_QuitAudio();
+#else
         OpenAL_Quit();
+#endif
     }
 }
 
@@ -245,7 +258,11 @@ void SoundHardware::PlayMP3(const char* _pFileName, bool _loop)
             StopMusic();
         }
         strcpy(g_MP3_FileName, _pFileName);
+#if defined(__APPLE__)
+        Mac_PlayMP3(_pFileName, _loop);
+#else
         OpenAL_PlayMP3(_pFileName, _loop);
+#endif
     }
 }
 
@@ -257,7 +274,11 @@ void SoundHardware::StopMusic()
     if (!g_fNoAudio && !g_UserAudio)
     {
         g_MP3_FileName[0] = '\0';
+#if defined(__APPLE__)
+        Mac_StopMP3();
+#else
         OpenAL_StopMP3();
+#endif
     }
 }
 
@@ -265,7 +286,11 @@ void SoundHardware::PauseMusic()
 {
     if (!g_fNoAudio && !g_UserAudio)
     {
+#if defined(__APPLE__)
+        Mac_PauseMP3();
+#else
         OpenAL_PauseMP3();
+#endif
     }
 }
 
@@ -273,7 +298,11 @@ void SoundHardware::ResumeMusic()
 {
     if (!g_fNoAudio && !g_UserAudio)
     {
+#if defined(__APPLE__)
+        Mac_ResumeMP3();
+#else
         OpenAL_ResumeMP3();
+#endif
     }
 }
 
@@ -293,7 +322,11 @@ void SoundHardware::PlayMIDI(const char* _pFileName, bool _loop)
         g_MP3_FileName[len - 3] = 'm';
         g_MP3_FileName[len - 2] = 'p';
         g_MP3_FileName[len - 1] = '3';
+#if defined(__APPLE__)
+        Mac_PlayMP3(g_MP3_FileName, _loop);
+#else
         OpenAL_PlayMP3(g_MP3_FileName, _loop);
+#endif
     }
 }
 
@@ -409,7 +442,11 @@ bool SoundHardware::PlayingMP3()
         dbg_csol.Output("%s :: \n", "PlayingMP3");
 
     if (!g_fNoAudio && !g_UserAudio && !g_fNoALUT)
+#if defined(__APPLE__)
+        return Mac_PlayingMP3();
+#else
         return OpenAL_PlayingMP3();
+#endif
 
     return false;
 }
@@ -424,7 +461,11 @@ void SoundHardware::Tick()
         if (!g_fNoALUT)
             checkAL("SoundHardware::Tick");
 
+#if defined(__APPLE__)
+        Mac_Tick();
+#else
         OpenAL_Tick();
+#endif
 
         for (int i = 0; i < SND_Count; ++i)
         {
@@ -454,7 +495,11 @@ void SoundHardware::Tick()
         {
             g_MP3UpdateVolume += g_MP3VolumeStep;
             g_MP3VolumeNumSteps--;
+#if defined(__APPLE__)
+            Mac_MP3_SetVolume(g_MP3UpdateVolume);
+#else
             OpenAL_MP3_SetVolume(g_MP3UpdateVolume);
+#endif
         }
     }
 }

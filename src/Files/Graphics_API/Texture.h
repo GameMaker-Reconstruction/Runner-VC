@@ -10,7 +10,9 @@
 #include <stddef.h>
 #include "Platform/common.h"
 
-#if !defined(_WIN32)
+#if defined(__APPLE__)
+#include <OpenGL/gl.h>
+#elif !defined(_WIN32)
 #ifndef GL_GLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES 1
 #endif

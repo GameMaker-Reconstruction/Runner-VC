@@ -69,7 +69,11 @@ extern unsigned char g_RomDisk[];
 void EndOfGame();
 bool DoTheWork();
 void DrawSplash();
+#if defined(__APPLE__)
+bool BeginToEnd();
+#else
 void BeginToEnd();
+#endif
 int  GetNextCmd(int _index, char* _pCmd);
 void ProcessCommandLine(char* _pCmd);
 void Quit();

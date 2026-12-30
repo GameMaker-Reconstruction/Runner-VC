@@ -15,6 +15,8 @@
 #include "Files/Sound/YYOpenAL/ALCdevice_null.h"
 #if defined(_WIN32)
 #include "Files/Sound/YYOpenAL/Win32/ALCdevice_dsound.h"
+#elif defined(__APPLE__)
+#include "Files/Sound/YYOpenAL/CoreAudio/ALCdevice_coreaudio.h"
 #else
 #include "Files/Sound/YYOpenAL/AL/ALCdevice_openal.h"
 #endif
@@ -363,6 +365,8 @@ extern "C" ALCdevice* alcOpenDevice(const ALCchar* devicename)
     (void)devicename;
 #if defined(_WIN32)
     ALCdevice* pDevice = new ALCdevice_dsound();
+#elif defined(__APPLE__)
+    ALCdevice* pDevice = new ALCdevice_coreaudio();
 #else
     ALCdevice* pDevice = new ALCdevice_openal();
 #endif
@@ -408,6 +412,8 @@ extern "C" ALCdevice* alcCaptureOpenDevice(const ALCchar* devicename, ALCuint fr
 #if defined(_WIN32)
     (void)devicename;
     return NULL;
+#elif defined(__APPLE__)
+    return ALCdevice_capture_coreaudio::GetCaptureDevice(devicename);
 #else
     return ALCdevice_capture_openal::GetCaptureDevice(devicename);
 #endif
@@ -464,6 +470,8 @@ extern "C" const ALCchar* alcGetString(ALCdevice* device, ALCenum param)
         {
 #if defined(_WIN32)
             return "";
+#elif defined(__APPLE__)
+            return "default\0";
 #else
             return ALCdevice_capture_openal::GetDeviceString();
 #endif

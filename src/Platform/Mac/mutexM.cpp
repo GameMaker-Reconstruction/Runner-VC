@@ -1,0 +1,35 @@
+#include "Platform/mutex.h"
+
+// ============================================================================
+// macOS POSIX recursive mutex implementation
+// ============================================================================
+
+Mutex::Mutex(const char* _pName)
+{
+    Init(_pName);
+}
+
+Mutex::~Mutex()
+{
+    pthread_mutex_destroy(&m_hMutex);
+}
+
+void Mutex::Init(const char* _pName)
+{
+    (void)_pName;
+    pthread_mutexattr_t Attr;
+    pthread_mutexattr_init(&Attr);
+    pthread_mutexattr_settype(&Attr, PTHREAD_MUTEX_RECURSIVE);
+    pthread_mutex_init(&m_hMutex, &Attr);
+}
+
+bool Mutex::Lock()
+{
+    int ret = pthread_mutex_lock(&m_hMutex);
+    return (ret == 0);
+}
+
+void Mutex::Unlock()
+{
+    pthread_mutex_unlock(&m_hMutex);
+}

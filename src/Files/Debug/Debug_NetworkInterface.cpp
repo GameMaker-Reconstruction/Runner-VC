@@ -5,11 +5,17 @@
 // texture / data-structure inspection & poking, heap telemetry, profiler
 // integration, UDP discovery pinging, and debugger message loops.
 // ============================================================================
-#if !defined(_WIN32)
-
-#include <alloca.h>
-#endif
+#if defined(_WIN32)
 #include <malloc.h>
+#elif defined(__APPLE__)
+#include <alloca.h>
+#include <malloc/malloc.h>
+#include <stdlib.h>
+#else
+#include <alloca.h>
+#include <malloc.h>
+#include <stdlib.h>
+#endif
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -1159,6 +1165,10 @@ void Debug_QueryHeapMem(uint32& used, uint64& free)
             used += (uint32)hinfo._size;
         }
     }
+#elif defined(__APPLE__)
+    malloc_statistics_t stats;
+    malloc_zone_statistics(NULL, &stats);
+    used = (uint32)stats.size_in_use;
 #else
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"

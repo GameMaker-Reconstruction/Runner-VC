@@ -7,10 +7,14 @@
 
 #include <string.h>
 
+#if defined(__APPLE__)
+#include <OpenGL/gl.h>
+#else
 #ifndef GL_GLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES 1
 #endif
 #include <GL/gl.h>
+#endif
 
 #include "Platform/common.h"
 #include "Files/Graphics_API/Texture.h"

@@ -5,14 +5,20 @@
 // VertexBuffer VBO management, and OpenGL draw submission.
 // ============================================================================
 
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 
+#if defined(__APPLE__)
+#include <OpenGL/gl.h>
+#include <OpenGL/glext.h>
+#else
 #ifndef GL_GLEXT_PROTOTYPES
 #define GL_GLEXT_PROTOTYPES 1
 #endif
 #include <GL/gl.h>
 #include <GL/glext.h>
+#endif
 
 #include "Platform/common.h"
 #include "Platform/Matrix.h"
@@ -673,12 +679,21 @@ void _DrawArray(ePrimType _PrimType, int _VertCount, void* _Array, int _SizeOfVe
     }
     else if (_SizeOfVertex == (int)sizeof(SVertex))
     {
+#if defined(__APPLE__)
+        if (pShader->position_attrib != -1)
+            glVertexAttribPointer((GLuint)pShader->position_attrib, 3, GL_FLOAT, GL_FALSE, sizeof(SVertex), pBase + offsetof(SVertex, x));
+        if (pShader->colour_attrib != -1)
+            glVertexAttribPointer((GLuint)pShader->colour_attrib, 4, GL_UNSIGNED_BYTE, GL_TRUE, sizeof(SVertex), pBase + offsetof(SVertex, color));
+        if (pShader->texcoord_attrib != -1)
+            glVertexAttribPointer((GLuint)pShader->texcoord_attrib, 2, GL_FLOAT, GL_FALSE, sizeof(SVertex), pBase + offsetof(SVertex, u));
+#else
         if (pShader->position_attrib != -1)
             glVertexAttribPointer((GLuint)pShader->position_attrib, 3, GL_FLOAT, GL_FALSE, sizeof(SVertex), pBase + 12);
         if (pShader->colour_attrib != -1)
             glVertexAttribPointer((GLuint)pShader->colour_attrib, 4, GL_UNSIGNED_BYTE, GL_TRUE, sizeof(SVertex), pBase + 8);
         if (pShader->texcoord_attrib != -1)
             glVertexAttribPointer((GLuint)pShader->texcoord_attrib, 2, GL_FLOAT, GL_FALSE, sizeof(SVertex), pBase);
+#endif
     }
     else if (_SizeOfVertex == (int)sizeof(SVertexSimple))
     {

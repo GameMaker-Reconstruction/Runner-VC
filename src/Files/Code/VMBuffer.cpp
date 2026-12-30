@@ -3,6 +3,7 @@
 // ============================================================================
 
 #include <stdarg.h>
+#include <stdint.h>
 #include <string.h>
 
 #include "Platform/common.h"
@@ -18,7 +19,7 @@
 template <>
 unsigned int CHashMapCalculateHash<uint8*>(uint8* _k)
 {
-    return (unsigned int)(_k + 1);
+    return (unsigned int)(uintptr_t)(_k + 1);
 }
 
 // ----------------------------------------------------------------------------

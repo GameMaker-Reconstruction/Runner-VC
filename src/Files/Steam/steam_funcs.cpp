@@ -14,12 +14,19 @@
 #include <windows.h>
 #else
 #include <dlfcn.h>
+#include <string.h>
 #endif
 #include <stddef.h>
 
 #include "Platform/common.h"
+#include "GameMaker.h"
 #include "Files/Base/Common.h"
+#include "Files/Runner/Runner_Form.h"
 #include "Files/Steam/Steam_Internal.h"
+
+#if defined(__APPLE__)
+extern char* g_pGameName;
+#endif
 
 // ============================================================================
 // Global Steamworks function pointers & context (Files/Steam/steam_funcs.cpp)
@@ -105,6 +112,60 @@ bool LoadSteamLib()
     dbg_csol.Output("Error: Failed to load steam_api.dll: %lu\n", (unsigned long)GetLastError());
     g_pSteamErrorMsg = "Error loading steam_api.dll";
     return false;
+#elif defined(__APPLE__)
+    char pathBuf[2056];
+    const char* pExe = GetExeName();
+    strcpy(pathBuf, pExe ? pExe : "");
+    char* pSlash = strrchr(pathBuf, '/');
+    if (pSlash != NULL)
+    {
+        strcpy(pSlash + 1, "libsteam_api.dylib");
+    }
+    else
+    {
+        strcpy(pathBuf, "libsteam_api.dylib");
+    }
+
+    s_hLib = dlopen(pathBuf, RTLD_LAZY);
+    if (s_hLib == NULL)
+    {
+        char* pErr = dlerror();
+        dbg_csol.Output("Error: Failed to load libsteam_api.dylib from  %s\n", pathBuf);
+        if (pErr != NULL)
+        {
+            dbg_csol.Output("dlerror:%s\n", pErr);
+        }
+
+        if (g_pGameName == NULL)
+        {
+            dbg_csol.Output("GameName not set\n");
+            g_pSteamErrorMsg = "Error loading libsteam_api.dylib";
+            return false;
+        }
+
+        strcpy(pathBuf, g_pGameName);
+        pSlash = strrchr(pathBuf, '/');
+        if (pSlash != NULL)
+        {
+            strcpy(pSlash + 1, "libsteam_api.dylib");
+        }
+        else
+        {
+            strcpy(pathBuf, "libsteam_api.dylib");
+        }
+
+        s_hLib = dlopen(pathBuf, RTLD_LAZY);
+        if (s_hLib == NULL)
+        {
+            pErr = dlerror();
+            dbg_csol.Output("Error: Failed to load libsteam_api.dylib: %s\n", pErr ? pErr : "");
+            g_pSteamErrorMsg = "Error loading libsteam_api.dylib";
+            return false;
+        }
+    }
+
+    InitFunctions();
+    return true;
 #else
     s_hLib = dlopen("libsteam_api.so", RTLD_LAZY);
     if (s_hLib != NULL)

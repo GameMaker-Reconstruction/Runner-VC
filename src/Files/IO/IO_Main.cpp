@@ -117,6 +117,11 @@ bool            g_fHttpOutput       = false;
 
 unsigned int    g_LastVirtualKeys   = 0;
 
+#if defined(__APPLE__)
+bool            g_MouseWheelUp      = false;
+bool            g_MouseWheelDown    = false;
+#endif
+
 // ============================================================================
 // Lifecycle & step update
 // ============================================================================

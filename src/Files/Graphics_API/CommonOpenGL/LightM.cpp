@@ -7,7 +7,11 @@
 #include "Platform/common.h"
 #include "Files/Graphics_API/Graphics.h"
 
+#if defined(__APPLE__)
+#include <OpenGL/gl.h>
+#else
 #include <GL/gl.h>
+#endif
 
 extern int g_UsingGL2;
 

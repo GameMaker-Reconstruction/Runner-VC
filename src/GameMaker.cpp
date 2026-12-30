@@ -30,6 +30,8 @@
 #include "Files/Platform/RomDisk.h"
 #if defined(_WIN32)
 #include "Files/Platform/Win32/TFormM.h"
+#elif defined(__APPLE__)
+#include "Files/Platform/Mac/TFormM.h"
 #else
 #include "Files/Platform/Linux/TFormM.h"
 #endif
@@ -47,6 +49,8 @@
 #include "Files/Run/Run_Score.h"
 
 #include "Files/Debug/Profiler.h"
+#include "Files/Debug/Debug_NetworkInterface.h"
+#include "Files/Function/YoYo_Functions.h"
 #include "Files/Code/Code_Error.h"
 #include "Files/Graphics/Graphics_Support.h"
 #include "Files/Graphics_API/Graphics_Perf.h"
@@ -243,6 +247,99 @@ void DrawSplash()
 // ============================================================================
 // BeginToEnd (GameMaker.cpp:347)
 // ============================================================================
+#if defined(__APPLE__)
+extern bool g_bGetResolution;
+extern void DebuggerCreateIPSocket();
+
+bool BeginToEnd()
+{
+    init_csol.Output("Create Error Form\n");
+    ErrorForm = new Code_Error();
+    ErrorForm->Create();
+
+    bucketsShouldInit = true;
+
+    if (g_bGetResolution)
+    {
+        init_csol.Output(
+            "\n"
+            "***************************************\n"
+            "*     YoYo Games Runner v%d.%d(%d)[r%d]    *\n"
+            "***************************************\t \n",
+            1, 0, 9999, 45043);
+
+        RunnerLoadGame();
+        g_StartTime = (int64)time(NULL);
+
+        init_csol.Output("Get Resolution\n");
+        GetResolution((uint8*)g_pGameFileBuffer, g_GameFileLength);
+
+        if (Check_Steam_Restart())
+        {
+            return false;
+        }
+
+        init_csol.Output("Create Window\n");
+        bool created = CreateDesktopWindow(g_InitialScreenSizeX, g_InitialScreenSizeY);
+        g_bGetResolution = false;
+        return created;
+    }
+
+    init_csol.Output("Init Graphics\n");
+    if (!InitGraphics())
+    {
+        return false;
+    }
+
+    init_csol.Output("IO Init\n");
+    IO_Init();
+
+    init_csol.Output("Process Messages\n");
+    ProcessMessages();
+
+    init_csol.Output("Splash!\n");
+    DrawSplash();
+
+    init_csol.Output("Start Frame\n");
+    GR_D3D_Start_Frame();
+
+    init_csol.Output("Part Create Textures\n");
+    Part_CreateTextures();
+
+    init_csol.Output("Debug Init Remote Interface\n");
+    Debug_InitRemoteInterface();
+
+    init_csol.Output("VM Init\n");
+    VM::Init();
+
+    if (!g_DebugBuild && ((g_bNewDebugger && g_pServer == NULL) || (g_isZeus && g_pServer == NULL)))
+    {
+        rel_csol.Output("Start Debug Server\n");
+        g_pServer = new DbgServer(g_bDebuggerFileProtocol);
+        if (g_pServer->Init())
+        {
+            g_bSendDebuggerOutput = !g_isZeus;
+            DebuggerCreateIPSocket();
+            g_bWaitForDebuggerConnect = true;
+            YYPowersaveEnable(false);
+        }
+        else
+        {
+            rel_csol.Output("DbgServer failed to initialise\n");
+            delete g_pServer;
+            g_pServer = NULL;
+        }
+    }
+
+    init_csol.Output("Create Score Form\n");
+    ScoreForm = new Run_Score();
+    ScoreForm->Create();
+
+    init_csol.Output("Create Load Form\n");
+    init_csol.Output("Do The Work\n");
+    return DoTheWork();
+}
+#else
 void BeginToEnd()
 {
     init_csol.Output("Create Error Form\n");
@@ -307,6 +404,7 @@ void BeginToEnd()
         }
     }
 }
+#endif
 
 // ============================================================================
 // GetNextCmd (GameMaker.cpp:502)

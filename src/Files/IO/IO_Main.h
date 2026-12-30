@@ -84,7 +84,13 @@ extern unsigned int    g_LastVirtualKeys;
 // ============================================================================
 // Globals owned by Files/IO/Linux/IO_MainM.cpp
 // ============================================================================
+#if defined(__APPLE__)
+extern yywchar      g_mac_IO_String[1025];
+extern bool         g_MouseWheelUp;
+extern bool         g_MouseWheelDown;
+#else
 extern char         g_mac_IO_String[1025];
+#endif
 extern int          g_mac_lastchar;
 extern int          g_mac_curkey;
 extern int          g_mac_lastkey;

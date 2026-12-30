@@ -66,7 +66,7 @@ extern "C" void ReportSpineError(char* ErrorMsg);
 // Linux POSIX replacements for Win32 CRT string helpers (Linux/ConsoleM.cpp)
 // ============================================================================
 
-#if defined(__LINUX__) || defined(__YYLINUX__)
+#if defined(__LINUX__) || defined(__YYLINUX__) || defined(__APPLE__)
 char* _itoa(int value, char* result, int base);
 char* strlwr(char* _pS);
 char* strupr(char* _pS);
