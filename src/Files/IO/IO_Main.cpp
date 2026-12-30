@@ -278,8 +278,12 @@ yywchar IO_Char_Last_Get()
 
 void IO_Char_Last_Set(char ch)
 {
-    _IO_LastChar  = (yywchar)ch;
-    l_IO_LastChar = (yywchar)ch;
+    _IO_LastChar   = (yywchar)ch;
+#if defined(__APPLE__)
+    g_mac_lastchar = (int)ch;
+#else
+    l_IO_LastChar  = (yywchar)ch;
+#endif
 }
 
 String IO_String_Get()
@@ -318,7 +322,11 @@ void IO_String_Set(const char* str)
     }
 
     g_IO_String_Curr = len;
+#if defined(__APPLE__)
+    memcpy(g_mac_IO_String, _IO_InputString, sizeof(g_mac_IO_String));
+#else
     memcpy(l_IO_InputString, _IO_InputString, sizeof(l_IO_InputString));
+#endif
 }
 
 void IO_String_Clear()
@@ -326,7 +334,11 @@ void IO_String_Clear()
     // Original binary zeroes 0x401 (1025) bytes (matching character count rather than sizeof)
     memset(_IO_InputString, 0, 1025);
     g_IO_String_Curr = 0;
+#if defined(__APPLE__)
+    memcpy(g_mac_IO_String, _IO_InputString, sizeof(g_mac_IO_String));
+#else
     memcpy(l_IO_InputString, _IO_InputString, sizeof(l_IO_InputString));
+#endif
 }
 
 // ============================================================================
@@ -346,8 +358,13 @@ int IO_Key_Current_Get()
 void IO_Key_Last_Set(int key)
 {
     _IO_LastKey     = key;
+#if defined(__APPLE__)
+    g_mac_lastkey   = key;
+    g_mac_curkey    = 0;
+#else
     l_IO_LastKey    = key;
     l_IO_CurrentKey = 0;
+#endif
 }
 
 void IO_Key_Current_Set(int key)
@@ -392,9 +409,11 @@ void IO_Key_Clear(int key)
         _IO_KeyDown[key]     = false;
         _IO_KeyPressed[key]  = false;
         _IO_KeyReleased[key] = false;
+#if !defined(__APPLE__)
         l_IO_KeyDown[key]     = false;
         l_IO_KeyPressed[key]  = false;
         l_IO_KeyReleased[key] = false;
+#endif
     }
 }
 
@@ -406,16 +425,23 @@ void IO_Key_Clear_All()
     _IO_AnySpecialKeysPressed  = false;
     _IO_AnySpecialKeysReleased = false;
     _IO_AnySpecialKeysDown     = false;
+#if defined(__APPLE__)
+    g_mac_lastkey              = 0;
+    g_mac_curkey               = 0;
+#else
     l_IO_LastKey               = 0;
     l_IO_CurrentKey            = 0;
     l_IO_LastChar              = 0;
+#endif
 
     memset(_IO_KeyDown, 0, sizeof(_IO_KeyDown));
     memset(_IO_KeyPressed, 0, sizeof(_IO_KeyPressed));
     memset(_IO_KeyReleased, 0, sizeof(_IO_KeyReleased));
+#if !defined(__APPLE__)
     memset(l_IO_KeyDown, 0, sizeof(l_IO_KeyDown));
     memset(l_IO_KeyPressed, 0, sizeof(l_IO_KeyPressed));
     memset(l_IO_KeyReleased, 0, sizeof(l_IO_KeyReleased));
+#endif
 }
 
 // ============================================================================
@@ -509,12 +535,14 @@ void IO_Button_Clear(int button, int mouseDevice)
         _IO_ButtonDown[mouseDevice][idx]     = false;
         _IO_ButtonPressed[mouseDevice][idx]  = false;
         _IO_ButtonReleased[mouseDevice][idx] = false;
+#if !defined(__APPLE__)
         if (mouseDevice == 0)
         {
             l_IO_ButtonDown[idx]     = false;
             l_IO_ButtonPressed[idx]  = false;
             l_IO_ButtonReleased[idx] = false;
         }
+#endif
     }
 }
 
@@ -528,32 +556,38 @@ void IO_Button_Clear_All(int mouseDevice)
     _IO_LastButton[mouseDevice]    = 0;
     _IO_CurrentButton[mouseDevice] = 0;
 
+#if !defined(__APPLE__)
     if (mouseDevice == 0)
     {
         l_IO_LastButton    = 0;
         l_IO_CurrentButton = 0;
     }
+#endif
 
     for (int b = 0; b < 3; ++b)
     {
         _IO_ButtonDown[mouseDevice][b]     = false;
         _IO_ButtonPressed[mouseDevice][b]  = false;
         _IO_ButtonReleased[mouseDevice][b] = false;
+#if !defined(__APPLE__)
         if (mouseDevice == 0)
         {
             l_IO_ButtonDown[b]     = false;
             l_IO_ButtonPressed[b]  = false;
             l_IO_ButtonReleased[b] = false;
         }
+#endif
     }
 
     _IO_WheelUp[mouseDevice]   = false;
     _IO_WheelDown[mouseDevice] = false;
+#if !defined(__APPLE__)
     if (mouseDevice == 0)
     {
         l_IO_WheelUp   = false;
         l_IO_WheelDown = false;
     }
+#endif
 }
 
 // ============================================================================

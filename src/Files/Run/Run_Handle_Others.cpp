@@ -165,7 +165,9 @@ void HandleAsyncEvents()
     YYIAPEventsDispatch();
     Push_DispatchEvents();
     ProcessGMLCallbacks();
+#if !defined(__APPLE__)
     ProcessHttpRequests();
+#endif
 
     HTTP_AutoMutex httpLock;
     DS_AutoMutex   dsLock;

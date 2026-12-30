@@ -98,6 +98,7 @@ extern bool         g_mac_keysDown[256];
 extern bool         g_mac_keysDownEdge[256];
 extern bool         g_mac_keysUpEdge[256];
 
+#if !defined(__APPLE__)
 extern yywchar      l_IO_LastChar;
 extern yywchar      l_IO_InputString[1025];
 extern int          l_IO_LastUniqueKey;
@@ -115,6 +116,7 @@ extern bool         l_IO_WheelUp;
 extern bool         l_IO_WheelDown;
 extern int          g_IO_MouseX;
 extern int          g_IO_MouseY;
+#endif
 extern unsigned int g_PrevButtons;
 extern bool         g_ProfileFrameRequested;
 extern int          g_DoMouseButton[10];
