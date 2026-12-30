@@ -211,6 +211,10 @@ if(WIN32 OR APPLE)
         "${FT_ROOT}/include"
     )
     target_compile_definitions(yoyo_freetype PRIVATE FT2_BUILD_LIBRARY)
+    if(APPLE)
+        target_compile_definitions(yoyo_freetype PRIVATE FT_CONFIG_OPTION_SYSTEM_ZLIB)
+        target_link_libraries(yoyo_freetype PUBLIC z)
+    endif()
 endif()
 
 # ----------------------------------------------------------------------------
