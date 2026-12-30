@@ -736,6 +736,9 @@ void YYUDID(char** _ppUDID)
 
 BOOL Is64Bit()
 {
+#if defined(_WIN64)
+    return TRUE;
+#else
     BOOL bIsWow64 = FALSE;
     fnIsWow64Process = (LPFN_ISWOW64PROCESS)GetProcAddress(GetModuleHandleW(L"kernel32"), "IsWow64Process");
     if (fnIsWow64Process != NULL)
@@ -743,13 +746,15 @@ BOOL Is64Bit()
         fnIsWow64Process(GetCurrentProcess(), &bIsWow64);
     }
     return bIsWow64;
+#endif
 }
 
-DWORD CountSetBits(DWORD bitMask)
+DWORD CountSetBits(ULONG_PTR bitMask)
 {
-    DWORD count = 0;
-    DWORD bit   = 0x80000000u;
-    for (int i = 0; i < 32; ++i)
+    DWORD     count = 0;
+    const int bits  = (int)(sizeof(ULONG_PTR) * 8);
+    ULONG_PTR bit   = (ULONG_PTR)1 << (bits - 1);
+    for (int i = 0; i < bits; ++i)
     {
         if ((bitMask & bit) != 0)
         {
@@ -812,7 +817,7 @@ void GetCPUCount(int* _pNumProc, int* _pNumLogical)
         {
             case RelationProcessorCore:
                 ++processorCoreCount;
-                logicalProcessorCount += CountSetBits((DWORD)ptr->ProcessorMask);
+                logicalProcessorCount += CountSetBits(ptr->ProcessorMask);
                 break;
 
             case RelationNumaNode:

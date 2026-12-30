@@ -102,14 +102,19 @@ bool InitFunctions()
 bool LoadSteamLib()
 {
 #if defined(_WIN32)
-    s_hLib = (void*)LoadLibraryA("steam_api.dll");
+#if defined(_WIN64)
+    const char* pSteamDll = "steam_api64.dll";
+#else
+    const char* pSteamDll = "steam_api.dll";
+#endif
+    s_hLib = (void*)LoadLibraryA(pSteamDll);
     if (s_hLib != NULL)
     {
         InitFunctions();
         return true;
     }
 
-    dbg_csol.Output("Error: Failed to load steam_api.dll: %lu\n", (unsigned long)GetLastError());
+    dbg_csol.Output("Error: Failed to load %s: %lu\n", pSteamDll, (unsigned long)GetLastError());
     g_pSteamErrorMsg = "Error loading steam_api.dll";
     return false;
 #elif defined(__APPLE__)

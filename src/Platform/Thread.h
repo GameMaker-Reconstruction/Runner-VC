@@ -2,6 +2,7 @@
 #define __PLATFORM_THREAD_H__
 
 #include <stddef.h>
+#include <stdint.h>
 #if defined(__LINUX__) || defined(__YYLINUX__) || defined(__APPLE__) || defined(__unix__)
 #include <pthread.h>
 #endif
@@ -17,7 +18,7 @@ typedef void* (*PThreadFunc)(void*);
 #if defined(__LINUX__) || defined(__YYLINUX__) || defined(__APPLE__) || defined(__unix__)
 typedef pthread_t YYHTHREAD;
 #else
-typedef unsigned long YYHTHREAD;
+typedef uintptr_t YYHTHREAD;
 #endif
 
 class CThread

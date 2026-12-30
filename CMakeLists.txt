@@ -418,7 +418,11 @@ if(WIN32)
         "${CMAKE_CURRENT_SOURCE_DIR}/src/Win32"
     )
     if(YOYO_DXSDK_DIR)
-        target_link_directories(Runner PRIVATE "${YOYO_DXSDK_DIR}/Lib/x86")
+        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+            target_link_directories(Runner PRIVATE "${YOYO_DXSDK_DIR}/Lib/x64")
+        else()
+            target_link_directories(Runner PRIVATE "${YOYO_DXSDK_DIR}/Lib/x86")
+        endif()
     endif()
     target_link_libraries(Runner PRIVATE
         yoyo_third_party_libs
@@ -448,7 +452,7 @@ if(WIN32)
         user32
         kernel32
     )
-    if(MSVC)
+    if(MSVC AND CMAKE_SIZEOF_VOID_P EQUAL 4)
         target_link_options(Runner PRIVATE "/SAFESEH:NO")
     endif()
 elseif(APPLE)

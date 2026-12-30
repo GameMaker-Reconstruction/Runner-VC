@@ -1,6 +1,6 @@
 # Runner-VC
 
-Cross-platform C++ runtime (`VC_Runner`) for GameMaker: Studio 1.4.9999 (`data.win` / `game.ios` / bytecode v16) games, targeting **Win32 (x86)**, **Linux (i386)**, and **macOS (x86_64)**.
+Cross-platform C++ runtime (`VC_Runner`) for GameMaker: Studio 1.4.9999 (`data.win` / `game.ios` / bytecode v16) games, targeting **Windows (x86 / x64)**, **Linux (i386 / x86_64)**, and **macOS (x86_64 / arm64)**.
 
 ## Tech Stack
 
@@ -23,27 +23,29 @@ Cross-platform C++ runtime (`VC_Runner`) for GameMaker: Studio 1.4.9999 (`data.w
 
 ## Building & Running
 
-### Windows (x86, MSVC + DirectX SDK June 2010)
+### Windows (x86 / x64, MSVC + DirectX SDK June 2010)
 
 ```bat
-call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars32.bat"
-cmake -B build-win32 -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build-win32
-build-win32\Runner.exe -game path\to\data.win
+:: Use vcvars32.bat for x86, or vcvars64.bat for x64
+call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat"
+cmake -B build-win64 -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-win64
+build-win64\Runner.exe -game path\to\data.win
 ```
 
-### Linux (i386, GCC/Clang)
+### Linux (i386 / x86_64, GCC/Clang)
 
 ```bash
-cmake -B build-linux32 -G Ninja -DYOYO_FORCE_M32=ON
-cmake --build build-linux32
-./build-linux32/runner -game /path/to/data.win
+# Use -DYOYO_FORCE_M32=ON for i386, or OFF for x86_64
+cmake -B build-linux -G Ninja -DYOYO_FORCE_M32=OFF
+cmake --build build-linux
+./build-linux/runner -game /path/to/data.win
 ```
 
-### macOS (x86_64, Xcode Command Line Tools)
+### macOS (x86_64 / arm64, Xcode Command Line Tools)
 
 ```bash
-cmake -B build-macos -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=x86_64
+cmake -B build-macos -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
 cmake --build build-macos
 ./build-macos/Runner.app/Contents/MacOS/Runner -game /path/to/game.ios
 ```

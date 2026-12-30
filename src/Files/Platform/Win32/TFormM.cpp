@@ -136,7 +136,7 @@ void OnKeyUp(unsigned int nChar)
     TCallback_FormKeyUp(&nChar, st);
 }
 
-void OnMouseDown(HWND hWnd, unsigned int _message, unsigned int _wParam, long _lParam)
+void OnMouseDown(HWND hWnd, UINT _message, WPARAM _wParam, LPARAM _lParam)
 {
     (void)_wParam;
     int button = 1;
@@ -157,7 +157,7 @@ void OnMouseDown(HWND hWnd, unsigned int _message, unsigned int _wParam, long _l
     TCallback_FormMouseDown(button, (int)(unsigned short)LOWORD(_lParam), (int)(short)HIWORD(_lParam));
 }
 
-void OnMouseUp(unsigned int _message, unsigned int _wParam, long _lParam)
+void OnMouseUp(UINT _message, WPARAM _wParam, LPARAM _lParam)
 {
     (void)_wParam;
     int button = 1;
@@ -179,7 +179,7 @@ void OnMouseUp(unsigned int _message, unsigned int _wParam, long _lParam)
     TCallback_FormMouseUp(button, (int)(unsigned short)LOWORD(_lParam), (int)(short)HIWORD(_lParam));
 }
 
-bool OnMouseWheel(unsigned int nFlags, short zDelta, unsigned int point)
+bool OnMouseWheel(UINT nFlags, short zDelta, LPARAM point)
 {
     bool Handled = false;
     int st = 0;
@@ -349,7 +349,7 @@ LRESULT CALLBACK WindowFunc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPara
         case WM_LBUTTONUP:
         case WM_RBUTTONUP:
         case WM_MBUTTONUP:
-            OnMouseUp(message, (unsigned int)wParam, (long)lParam);
+            OnMouseUp(message, wParam, lParam);
             return DefWindowProcW(hWnd, message, wParam, lParam);
 
         case WM_KEYDOWN:
@@ -458,11 +458,11 @@ LRESULT CALLBACK WindowFunc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPara
         case WM_LBUTTONDOWN:
         case WM_RBUTTONDOWN:
         case WM_MBUTTONDOWN:
-            OnMouseDown(hWnd, message, (unsigned int)wParam, (long)lParam);
+            OnMouseDown(hWnd, message, wParam, lParam);
             return DefWindowProcW(hWnd, message, wParam, lParam);
 
         case WM_MOUSEWHEEL:
-            return OnMouseWheel((unsigned int)LOWORD(wParam), (short)HIWORD(wParam), (unsigned int)lParam) ? 1 : 0;
+            return OnMouseWheel((UINT)LOWORD(wParam), (short)HIWORD(wParam), lParam) ? 1 : 0;
 
         case WM_SIZING:
             g_SizingStart = true;

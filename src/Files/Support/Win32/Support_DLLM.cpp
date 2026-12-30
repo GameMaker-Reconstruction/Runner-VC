@@ -159,6 +159,7 @@ int DLL_Define(String _dname, String fname, int ctype, int anumb, int* atype, in
 
     FARPROC procAddr = GetProcAddress(handle, fname);
     pFunc->calltype  = dll_cdecl;
+#if !defined(_WIN64)
     if (procAddr == NULL)
     {
         char decname[512];
@@ -167,6 +168,7 @@ int DLL_Define(String _dname, String fname, int ctype, int anumb, int* atype, in
         procAddr        = GetProcAddress(handle, decname);
         pFunc->calltype = dll_stdcall;
     }
+#endif
 
     pFunc->function_addr = (void*)procAddr;
     if (procAddr == NULL)

@@ -11,17 +11,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  windows-x86:
-    name: Windows (x86)
+  windows:
+    name: Windows (${{ matrix.arch }})
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup MSVC x86
+      - name: Setup MSVC ${{ matrix.arch }}
         uses: ilammy/msvc-dev-cmd@v1
         with:
-          arch: x86
+          arch: ${{ matrix.arch }}
 
       - name: Install Ninja if missing
         shell: pwsh
@@ -33,6 +37,7 @@ jobs:
       - name: Fetch DirectX D3DX9 (Microsoft.DXSDK.D3DX)
         shell: pwsh
         run: |
+          $arch = "${{ matrix.arch }}"
           $pkgZip = Join-Path $env:RUNNER_TEMP "dxsdk.zip"
           $pkgDir = Join-Path $env:RUNNER_TEMP "dxsdk_pkg"
           $sdkDir = Join-Path $env:RUNNER_TEMP "dxsdk"
@@ -42,32 +47,36 @@ jobs:
 
           $incHeader = Get-ChildItem -Path $pkgDir -Recurse -Filter "d3dx9.h" | Select-Object -First 1
           $libFile = Get-ChildItem -Path $pkgDir -Recurse -Filter "d3dx9.lib" |
-            Where-Object { $_.FullName -match '[/\\]x86[/\\]' -and $_.FullName -notmatch 'debug' } |
+            Where-Object { $_.FullName -match "[/\\]$arch[/\\]" -and $_.FullName -notmatch 'debug' } |
             Select-Object -First 1
 
           if (-not $incHeader -or -not $libFile) {
-            throw "Failed to locate d3dx9.h or x86 d3dx9.lib in Microsoft.DXSDK.D3DX package."
+            throw "Failed to locate d3dx9.h or $arch d3dx9.lib in Microsoft.DXSDK.D3DX package."
           }
 
-          New-Item -ItemType Directory -Force (Join-Path $sdkDir "Include"), (Join-Path $sdkDir "Lib\x86") | Out-Null
+          New-Item -ItemType Directory -Force (Join-Path $sdkDir "Include"), (Join-Path $sdkDir "Lib\$arch") | Out-Null
           Copy-Item -Path (Join-Path $incHeader.DirectoryName "*") -Destination (Join-Path $sdkDir "Include") -Recurse -Force
-          Copy-Item -Path (Join-Path $libFile.DirectoryName "*") -Destination (Join-Path $sdkDir "Lib\x86") -Recurse -Force
+          Copy-Item -Path (Join-Path $libFile.DirectoryName "*") -Destination (Join-Path $sdkDir "Lib\$arch") -Recurse -Force
 
           "DXSDK_DIR=$sdkDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Configure
         shell: pwsh
-        run: cmake -B build-win32 -G Ninja -DCMAKE_BUILD_TYPE=Release
+        run: cmake -B build-win-${{ matrix.arch }} -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
         shell: pwsh
-        run: cmake --build build-win32 --parallel
+        run: cmake --build build-win-${{ matrix.arch }} --parallel
+
+      - name: Verify binary architecture
+        shell: pwsh
+        run: dumpbin /headers build-win-${{ matrix.arch }}/Runner.exe | Select-String "machine"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: runner-windows-x86
-          path: build-win32/Runner.exe
+          name: runner-windows-${{ matrix.arch }}
+          path: build-win-${{ matrix.arch }}/Runner.exe
           if-no-files-found: error
 
   linux:
