@@ -444,6 +444,19 @@ if(WIN32)
         HAVE_SYS_TYPES_H=1
         HAVE_SYS_STAT_H=1
     )
+elseif(APPLE)
+    target_compile_definitions(yoyo_freealut PRIVATE
+        ALUT_BUILD_LIBRARY=1
+        HAVE_STDINT_H=1
+        HAVE_STAT=1
+        HAVE_UNISTD_H=1
+        HAVE_NANOSLEEP=1
+        HAVE_TIME_H=1
+        HAVE_SYS_TYPES_H=1
+        HAVE_SYS_STAT_H=1
+        HAVE___ATTRIBUTE__=1
+        _DARWIN_C_SOURCE=1
+    )
 else()
     target_compile_definitions(yoyo_freealut PRIVATE
         ALUT_BUILD_LIBRARY=1
@@ -455,7 +468,7 @@ else()
         HAVE_SYS_TYPES_H=1
         HAVE_SYS_STAT_H=1
         HAVE___ATTRIBUTE__=1
-        _POSIX_C_SOURCE=200112L
+        _GNU_SOURCE=1
     )
 endif()
 

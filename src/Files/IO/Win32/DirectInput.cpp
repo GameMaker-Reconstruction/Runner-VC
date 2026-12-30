@@ -16,6 +16,9 @@
 
 #include <windows.h>
 #include <dinput.h>
+#ifndef DIDFT_OPTIONAL
+#define DIDFT_OPTIONAL 0x80000000
+#endif
 #include <malloc.h>
 #include <stdlib.h>
 #include <string.h>
