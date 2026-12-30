@@ -400,23 +400,23 @@ CRoom::~CRoom()
 
 void CRoom::CreateWADStorage()
 {
-    m_pRoom = (YYRoom*)MemoryManager::Alloc(0x60U, __FILE__, __LINE__, true);
+    m_pRoom = (YYRoom*)MemoryManager::Alloc(sizeof(YYRoom) + 2 * sizeof(void*), __FILE__, __LINE__, true);
     memset(m_pRoom, 0, sizeof(YYRoom));
 
     m_pBase             = (uint8*)m_pRoom;
-    m_pRoom->pInstances = sizeof(YYRoom);     // 88
-    m_pRoom->pTiles     = sizeof(YYRoom) + 4; // 92
+    m_pRoom->pInstances = (uint32)sizeof(YYRoom);
+    m_pRoom->pTiles     = (uint32)(sizeof(YYRoom) + sizeof(void*));
     m_pRoom->speed      = 30;
 
-    uint32* pInstSlot = (uint32*)((uint8*)m_pRoom + 88);
-    int32*  pInstMem  = (int32*)MemoryManager::Alloc(4U, __FILE__, __LINE__, true);
-    *pInstMem         = 0;
-    *pInstSlot        = (uint32)(uintptr_t)pInstMem;
+    void** pInstSlot = (void**)((uint8*)m_pRoom + sizeof(YYRoom));
+    int32* pInstMem  = (int32*)MemoryManager::Alloc(sizeof(YYRoomInstances), __FILE__, __LINE__, true);
+    *pInstMem        = 0;
+    *pInstSlot       = pInstMem;
 
-    uint32* pTileSlot = (uint32*)((uint8*)m_pRoom + 92);
-    int32*  pTileMem  = (int32*)MemoryManager::Alloc(4U, __FILE__, __LINE__, true);
-    *pTileMem         = 0;
-    *pTileSlot        = (uint32)(uintptr_t)pTileMem;
+    void** pTileSlot = (void**)((uint8*)m_pRoom + sizeof(YYRoom) + sizeof(void*));
+    int32* pTileMem  = (int32*)MemoryManager::Alloc(sizeof(YYRoomTiles), __FILE__, __LINE__, true);
+    *pTileMem        = 0;
+    *pTileSlot       = pTileMem;
 
     r_pTiles = (YYRoomTiles*)pTileMem;
 }
@@ -601,49 +601,51 @@ void CRoom::Assign(CRoom* _pRoom, bool _doClear, bool _fExpand)
             numInstances = pSrcInsts->count;
         }
 
-        m_pRoom = (YYRoom*)MemoryManager::Alloc(0x60U, __FILE__, __LINE__, true);
+        m_pRoom = (YYRoom*)MemoryManager::Alloc(sizeof(YYRoom) + 2 * sizeof(void*), __FILE__, __LINE__, true);
         memset(m_pRoom, 0, sizeof(YYRoom));
         m_pBase             = (uint8*)m_pRoom;
-        m_pRoom->pInstances = sizeof(YYRoom);
-        m_pRoom->pTiles     = sizeof(YYRoom) + 4;
+        m_pRoom->pInstances = (uint32)sizeof(YYRoom);
+        m_pRoom->pTiles     = (uint32)(sizeof(YYRoom) + sizeof(void*));
         m_pRoom->speed      = _pRoom->m_pRoom->speed;
 
         // Deep-copy stored instances array
-        uint32*          pInstSlot = (uint32*)((uint8*)m_pRoom + 88);
-        YYRoomInstances* pDstInsts = (YYRoomInstances*)MemoryManager::Alloc(44 * numInstances + 4, __FILE__, __LINE__, true);
-        *pInstSlot       = (uint32)(uintptr_t)pDstInsts;
+        void**           pInstSlot = (void**)((uint8*)m_pRoom + sizeof(YYRoom));
+        size_t           instBytes = sizeof(YYRoomInstances) + (size_t)numInstances * (sizeof(YYRoomInstance5*) + sizeof(YYRoomInstance5));
+        YYRoomInstances* pDstInsts = (YYRoomInstances*)MemoryManager::Alloc(instBytes, __FILE__, __LINE__, true);
+        *pInstSlot       = pDstInsts;
         pDstInsts->count = numInstances;
 
         if (numInstances > 0)
         {
-            uint32*          pDstPtrs = (uint32*)(pDstInsts + 1);
-            uint32*          pSrcPtrs = (uint32*)(pSrcInsts + 1);
-            YYRoomInstance5* pDstData = (YYRoomInstance5*)(pDstPtrs + numInstances);
+            YYRoomInstance5** pDstPtrs = (YYRoomInstance5**)(pDstInsts + 1);
+            YYRoomInstance5** pSrcPtrs = (YYRoomInstance5**)(pSrcInsts + 1);
+            YYRoomInstance5*  pDstData = (YYRoomInstance5*)(pDstPtrs + numInstances);
             for (int i = 0; i < numInstances; ++i)
             {
-                pDstPtrs[i] = (uint32)(uintptr_t)&pDstData[i];
-                YYRoomInstance5* pSrcEntry = (YYRoomInstance5*)(uintptr_t)pSrcPtrs[i];
+                pDstPtrs[i] = &pDstData[i];
+                YYRoomInstance5* pSrcEntry = pSrcPtrs[i];
                 pDstData[i] = *pSrcEntry;
             }
         }
         r_pInstances = pDstInsts;
 
         // Deep-copy stored tiles array
-        uint32*      pTileSlot = (uint32*)((uint8*)m_pRoom + 92);
-        YYRoomTiles* pDstTiles = (YYRoomTiles*)MemoryManager::Alloc(52 * numTiles + 4, __FILE__, __LINE__, true);
-        *pTileSlot       = (uint32)(uintptr_t)pDstTiles;
+        void**       pTileSlot = (void**)((uint8*)m_pRoom + sizeof(YYRoom) + sizeof(void*));
+        size_t       tileBytes = sizeof(YYRoomTiles) + (size_t)numTiles * (sizeof(YYRoomTile3*) + sizeof(YYRoomTile3));
+        YYRoomTiles* pDstTiles = (YYRoomTiles*)MemoryManager::Alloc(tileBytes, __FILE__, __LINE__, true);
+        *pTileSlot       = pDstTiles;
         pDstTiles->count = numTiles;
         r_tnumb          = numTiles;
 
         if (numTiles > 0)
         {
-            uint32*      pDstPtrs = (uint32*)(pDstTiles + 1);
-            uint32*      pSrcPtrs = (uint32*)(pSrcTiles + 1);
-            YYRoomTile3* pDstData = (YYRoomTile3*)(pDstPtrs + numTiles);
+            YYRoomTile3** pDstPtrs = (YYRoomTile3**)(pDstTiles + 1);
+            YYRoomTile3** pSrcPtrs = (YYRoomTile3**)(pSrcTiles + 1);
+            YYRoomTile3*  pDstData = (YYRoomTile3*)(pDstPtrs + numTiles);
             for (int i = 0; i < numTiles; ++i)
             {
-                pDstPtrs[i] = (uint32)(uintptr_t)&pDstData[i];
-                YYRoomTile3* pSrcEntry = (YYRoomTile3*)(uintptr_t)pSrcPtrs[i];
+                pDstPtrs[i] = &pDstData[i];
+                YYRoomTile3* pSrcEntry = pSrcPtrs[i];
                 pDstData[i] = *pSrcEntry;
             }
         }
@@ -672,10 +674,10 @@ void CRoom::Assign(CRoom* _pRoom, bool _doClear, bool _fExpand)
             m_CreationOrderListSize = 0;
             memset(m_pCreationOrderList, 0, 4 * pInsts->count);
 
-            uint32* pInstPtrs = (uint32*)(pInsts + 1);
+            YYRoomInstance5** pInstPtrs = (YYRoomInstance5**)(pInsts + 1);
             for (int i = 0; i < pInsts->count; ++i)
             {
-                YYRoomInstance5* pEntry = (YYRoomInstance5*)(uintptr_t)pInstPtrs[i];
+                YYRoomInstance5* pEntry = pInstPtrs[i];
                 if (pEntry->index >= 0)
                 {
                     CInstance* pInst = new CInstance((float)pEntry->x, (float)pEntry->y, pEntry->id, pEntry->index, true);
@@ -707,10 +709,10 @@ void CRoom::Assign(CRoom* _pRoom, bool _doClear, bool _fExpand)
         if (pTiles != NULL)
         {
             r_tile.setLength(r_tnumb);
-            uint32* pTilePtrs = (uint32*)(pTiles + 1);
+            YYRoomTile3** pTilePtrs = (YYRoomTile3**)(pTiles + 1);
             for (int i = 0; i < r_tnumb; ++i)
             {
-                YYRoomTile3* pSrcTile = (YYRoomTile3*)(uintptr_t)pTilePtrs[i];
+                YYRoomTile3* pSrcTile = pTilePtrs[i];
                 RTile&       dstTile  = r_tile.Array[i];
                 dstTile.x             = (float)pSrcTile->x;
                 dstTile.y             = (float)pSrcTile->y;
@@ -1048,16 +1050,17 @@ bool CRoom::LoadFromChunk(YYRoom* _pRoom, uint8* _pBase)
 
     if (pInsts->count != 0)
     {
-        YYRoomInstances* pCopyInsts = (YYRoomInstances*)MemoryManager::Alloc(4 * pInsts->count + 4, __FILE__, __LINE__, true);
+        size_t           copySize   = sizeof(YYRoomInstances) + (size_t)pInsts->count * sizeof(YYRoomInstance5*);
+        YYRoomInstances* pCopyInsts = (YYRoomInstances*)MemoryManager::Alloc(copySize, __FILE__, __LINE__, true);
         pCopyInsts->count = pInsts->count;
-        uint32* pSrcOffsets = (uint32*)(pInsts + 1);
-        uint32* pDstPtrs    = (uint32*)(pCopyInsts + 1);
+        uint32*           pSrcOffsets = (uint32*)(pInsts + 1);
+        YYRoomInstance5** pDstPtrs    = (YYRoomInstance5**)(pCopyInsts + 1);
         for (int i = 0; i < pInsts->count; ++i)
         {
             YYRoomInstance5* pEntry = (pSrcOffsets[i] != 0)
                 ? (YYRoomInstance5*)(g_pWADBaseAddress + pSrcOffsets[i])
                 : NULL;
-            pDstPtrs[i]     = (uint32)(uintptr_t)pEntry;
+            pDstPtrs[i]      = pEntry;
             pEntry->pCode    = Code_CreateEntry(pEntry->pCode, false);
             pEntry->pPreCode = Code_CreateEntry(pEntry->pPreCode, false);
         }
@@ -1075,16 +1078,17 @@ bool CRoom::LoadFromChunk(YYRoom* _pRoom, uint8* _pBase)
         : NULL;
     r_tnumb = pTiles->count;
 
-    YYRoomTiles* pCopyTiles = (YYRoomTiles*)MemoryManager::Alloc(4 * pTiles->count + 4, __FILE__, __LINE__, true);
+    size_t       tileCopySize = sizeof(YYRoomTiles) + (size_t)pTiles->count * sizeof(YYRoomTile3*);
+    YYRoomTiles* pCopyTiles   = (YYRoomTiles*)MemoryManager::Alloc(tileCopySize, __FILE__, __LINE__, true);
     pCopyTiles->count = pTiles->count;
-    uint32* pTileOffsets = (uint32*)(pTiles + 1);
-    uint32* pDstTilePtrs = (uint32*)(pCopyTiles + 1);
+    uint32*       pTileOffsets = (uint32*)(pTiles + 1);
+    YYRoomTile3** pDstTilePtrs = (YYRoomTile3**)(pCopyTiles + 1);
     for (int i = 0; i < pTiles->count; ++i)
     {
-        void* pTileEntry = (pTileOffsets[i] != 0)
-            ? (void*)(g_pWADBaseAddress + pTileOffsets[i])
+        YYRoomTile3* pTileEntry = (pTileOffsets[i] != 0)
+            ? (YYRoomTile3*)(g_pWADBaseAddress + pTileOffsets[i])
             : NULL;
-        pDstTilePtrs[i] = (uint32)(uintptr_t)pTileEntry;
+        pDstTilePtrs[i] = pTileEntry;
     }
     r_pTiles = pCopyTiles;
 
@@ -1247,26 +1251,26 @@ int CRoom::AddTileToStorage(int _background, int _xo, int _yo, int _w, int _h, i
 {
     YYRoomTiles* pOld     = r_pTiles;
     int          oldCount = pOld->count;
-    size_t       newSize  = (size_t)(52 * oldCount + 56);
+    size_t       newSize  = sizeof(YYRoomTiles) + (size_t)(oldCount + 1) * (sizeof(YYRoomTile3*) + sizeof(YYRoomTile3));
     YYRoomTiles* pNew     = (YYRoomTiles*)MemoryManager::Alloc(newSize, __FILE__, __LINE__, true);
 
-    uint32*      pNewPtrs = (uint32*)(pNew + 1);
-    YYRoomTile3* pNewData = (YYRoomTile3*)(pNewPtrs + oldCount + 1);
+    YYRoomTile3** pNewPtrs = (YYRoomTile3**)(pNew + 1);
+    YYRoomTile3*  pNewData = (YYRoomTile3*)(pNewPtrs + oldCount + 1);
 
     if (oldCount > 0)
     {
-        uint32* pOldPtrs = (uint32*)(pOld + 1);
+        YYRoomTile3** pOldPtrs = (YYRoomTile3**)(pOld + 1);
         for (int i = 0; i < oldCount; ++i)
         {
-            YYRoomTile3* pSrc = (YYRoomTile3*)(uintptr_t)pOldPtrs[i];
+            YYRoomTile3* pSrc = pOldPtrs[i];
             if (pSrc != NULL)
             {
-                pNewPtrs[i] = (uint32)(uintptr_t)&pNewData[i];
+                pNewPtrs[i] = &pNewData[i];
                 pNewData[i] = *pSrc;
             }
             else
             {
-                pNewPtrs[i] = 0;
+                pNewPtrs[i] = NULL;
             }
         }
     }
@@ -1276,7 +1280,7 @@ int CRoom::AddTileToStorage(int _background, int _xo, int _yo, int _w, int _h, i
     r_pTiles = pNew;
 
     YYRoomTile3* pAdded = &pNewData[oldCount];
-    pNewPtrs[oldCount]  = (uint32)(uintptr_t)pAdded;
+    pNewPtrs[oldCount]  = pAdded;
 
     pAdded->id     = ++room_maxtileid;
     pAdded->index  = _background;
@@ -1298,7 +1302,7 @@ int CRoom::AddTileToStorage(int _background, int _xo, int _yo, int _w, int _h, i
 void CRoom::ClearStorageTiles()
 {
     MemoryManager::Free(r_pTiles);
-    YYRoomTiles* pNew = (YYRoomTiles*)MemoryManager::Alloc(4U, __FILE__, __LINE__, true);
+    YYRoomTiles* pNew = (YYRoomTiles*)MemoryManager::Alloc(sizeof(YYRoomTiles), __FILE__, __LINE__, true);
     pNew->count = 0;
     r_pTiles    = pNew;
 }
@@ -1312,26 +1316,26 @@ int CRoom::AddInstanceToStorage(float _x, float _y, int _objectind)
     if (pOld != NULL)
     {
         oldCount = pOld->count;
-        size_t newSize = (size_t)(44 * oldCount + 48);
+        size_t newSize = sizeof(YYRoomInstances) + (size_t)(oldCount + 1) * (sizeof(YYRoomInstance5*) + sizeof(YYRoomInstance5));
         pNew = (YYRoomInstances*)MemoryManager::Alloc(newSize, __FILE__, __LINE__, true);
 
-        uint32*          pNewPtrs = (uint32*)(pNew + 1);
-        YYRoomInstance5* pNewData = (YYRoomInstance5*)(pNewPtrs + oldCount + 1);
+        YYRoomInstance5** pNewPtrs = (YYRoomInstance5**)(pNew + 1);
+        YYRoomInstance5*  pNewData = (YYRoomInstance5*)(pNewPtrs + oldCount + 1);
 
         if (oldCount > 0)
         {
-            uint32* pOldPtrs = (uint32*)(pOld + 1);
+            YYRoomInstance5** pOldPtrs = (YYRoomInstance5**)(pOld + 1);
             for (int i = 0; i < oldCount; ++i)
             {
-                YYRoomInstance5* pSrc = (YYRoomInstance5*)(uintptr_t)pOldPtrs[i];
+                YYRoomInstance5* pSrc = pOldPtrs[i];
                 if (pSrc != NULL)
                 {
-                    pNewPtrs[i] = (uint32)(uintptr_t)&pNewData[i];
+                    pNewPtrs[i] = &pNewData[i];
                     pNewData[i] = *pSrc;
                 }
                 else
                 {
-                    pNewPtrs[i] = 0;
+                    pNewPtrs[i] = NULL;
                 }
             }
         }
@@ -1341,16 +1345,17 @@ int CRoom::AddInstanceToStorage(float _x, float _y, int _objectind)
     }
     else
     {
-        pNew = (YYRoomInstances*)MemoryManager::Alloc(48U, __FILE__, __LINE__, true);
+        size_t initSize = sizeof(YYRoomInstances) + sizeof(YYRoomInstance5*) + sizeof(YYRoomInstance5);
+        pNew = (YYRoomInstances*)MemoryManager::Alloc(initSize, __FILE__, __LINE__, true);
         pNew->count = 0;
     }
 
     r_pInstances = pNew;
 
-    uint32*          pNewPtrs = (uint32*)(pNew + 1);
-    YYRoomInstance5* pNewData = (YYRoomInstance5*)(pNewPtrs + oldCount + 1);
-    YYRoomInstance5* pAdded   = &pNewData[oldCount];
-    pNewPtrs[oldCount]        = (uint32)(uintptr_t)pAdded;
+    YYRoomInstance5** pNewPtrs = (YYRoomInstance5**)(pNew + 1);
+    YYRoomInstance5*  pNewData = (YYRoomInstance5*)(pNewPtrs + oldCount + 1);
+    YYRoomInstance5*  pAdded   = &pNewData[oldCount];
+    pNewPtrs[oldCount]         = pAdded;
 
     pAdded->id       = ++room_maxid;
     pAdded->index    = _objectind;

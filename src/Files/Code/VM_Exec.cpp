@@ -1588,7 +1588,7 @@ static inline void PopOperandToRValue(uint8*& pSP, int vmType, RValue& out)
     case eVMT_String:
         out.kind       = VALUE_STRING;
         out.pRefString = *(RefString**)pSP;
-        pSP += 4;
+        pSP += sizeof(RefString*);
         break;
     case eVMT_Undefined:
         out.kind = VALUE_UNDEFINED;
@@ -1663,7 +1663,7 @@ static inline uint8* AllocBinaryResultSlot(uint8 origTypes, uint8*& pSP, uint8*&
     case 0x66:
         if (allowStr)
         {
-            pSP -= 4;
+            pSP -= sizeof(RefString*);
             return pSP;
         }
         return NULL;
@@ -1863,8 +1863,10 @@ uint8* DoAdd(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_Float:
     case eVMT_Int:
     case eVMT_Bool:
-    case eVMT_String:
         pLhs = pSP + 4;
+        break;
+    case eVMT_String:
+        pLhs = pSP + sizeof(RefString*);
         break;
     case eVMT_Variable:
         switch (((RValue*)pSP)->kind)
@@ -1895,8 +1897,10 @@ uint8* DoAdd(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_Float:
     case eVMT_Int:
     case eVMT_Bool:
-    case eVMT_String:
         pEnd = pLhs + 4;
+        break;
+    case eVMT_String:
+        pEnd = pLhs + sizeof(RefString*);
         break;
     case eVMT_Variable:
         switch (((RValue*)pLhs)->kind)
@@ -2183,8 +2187,10 @@ uint8* DoMul(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_Float:
     case eVMT_Int:
     case eVMT_Bool:
-    case eVMT_String:
         pLhs = pSP + 4;
+        break;
+    case eVMT_String:
+        pLhs = pSP + sizeof(RefString*);
         break;
     case eVMT_Variable:
         switch (((RValue*)pSP)->kind)
@@ -2215,8 +2221,10 @@ uint8* DoMul(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_Float:
     case eVMT_Int:
     case eVMT_Bool:
-    case eVMT_String:
         pEnd = pLhs + 4;
+        break;
+    case eVMT_String:
+        pEnd = pLhs + sizeof(RefString*);
         break;
     case eVMT_Variable:
         switch (((RValue*)pLhs)->kind)
@@ -2893,8 +2901,10 @@ uint8* DoConv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_Float:
     case eVMT_Int:
     case eVMT_Bool:
-    case eVMT_String:
         pEnd = pSP + 4;
+        break;
+    case eVMT_String:
+        pEnd = pSP + sizeof(RefString*);
         break;
     case eVMT_Variable:
         switch (((RValue*)pSP)->kind)
@@ -2930,8 +2940,10 @@ uint8* DoConv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_Float:
     case eVMT_Int:
     case eVMT_Bool:
-    case eVMT_String:
         pEnd -= 4;
+        break;
+    case eVMT_String:
+        pEnd -= sizeof(RefString*);
         break;
     case eVMT_Variable:
         pEnd -= 16;
@@ -2977,8 +2989,10 @@ uint8* DoConv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case 0x11:
     case 0x22:
     case 0x23:
-    case 0x66:
         *(int32*)pEnd = *(int32*)pSrc;
+        break;
+    case 0x66:
+        *(RefString**)pEnd = *(RefString**)pSrc;
         break;
     case 0x12:
         *(float*)pEnd = (float)(*(int32*)pSrc);
@@ -4219,7 +4233,7 @@ uint8* DoPush(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
         uint32 strOff = g_ppYYString[*(const uint32*)pParam];
         const char* pStr = (strOff != 0) ? (const char*)(&g_pWADBaseAddress[strOff] + 4) : (const char*)4;
         RefString* pRef = AllocRefStringCopy(pStr);
-        pNewSP = pSP - 4;
+        pNewSP = pSP - sizeof(RefString*);
         *(RefString**)pNewSP = pRef;
         break;
     }
@@ -4227,7 +4241,7 @@ uint8* DoPush(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_GMDebug_StringPatch:
     {
         const char* pPatchStr = g_ppDebugPatchStrings[*(const uint32*)pParam];
-        pNewSP = pSP - 4;
+        pNewSP = pSP - sizeof(RefString*);
         if (pPatchStr != NULL)
         {
             *(RefString**)pNewSP = AllocRefStringCopy(pPatchStr);
@@ -4729,7 +4743,7 @@ uint8* DoPushImmediate(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExe
 
 int ParamSizeOnStack(int _arg)
 {
-    static const int s_stackSizes[7] = { 8, 4, 4, 8, 4, 16, 4 };
+    static const int s_stackSizes[7] = { 8, 4, 4, 8, 4, 16, (int)sizeof(RefString*) };
     if ((uint32)_arg > 6)
     {
         return 0;
@@ -4818,7 +4832,7 @@ uint8* DoPop(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
             case eVMT_String:
                 res.kind       = VALUE_STRING;
                 res.pRefString = *(RefString**)pCurSP;
-                pCurSP += 4;
+                pCurSP += sizeof(RefString*);
                 break;
             default:
                 VMError(pVMExec, "Pop :: Execution Engine");
@@ -4901,7 +4915,7 @@ uint8* DoPop(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
             case eVMT_String:
                 res.kind       = VALUE_STRING;
                 res.pRefString = *(RefString**)pCurSP;
-                pCurSP += 4;
+                pCurSP += sizeof(RefString*);
                 break;
             case eVMT_Delete:
                 pVal    = NULL;
@@ -5389,7 +5403,7 @@ uint8* DoPopNull(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
         {
             (*(RefString**)pSP)->dec();
         }
-        return pSP + 4;
+        return pSP + sizeof(RefString*);
 
     default:
         return pSP;
@@ -5434,7 +5448,7 @@ uint8* boxType(RValue& result, eVM_Type type, uint8* pSP)
     case eVMT_String:
         result.kind       = VALUE_STRING;
         result.pRefString = *(RefString**)pSP;
-        return pSP + 4;
+        return pSP + sizeof(RefString*);
 
     case eVMT_Undefined:
         result.kind = VALUE_UNDEFINED;
@@ -5660,7 +5674,7 @@ uint8* DoSet(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
         rvRhs.kind       = VALUE_STRING;
         rvRhs.pRefString = *(RefString**)pSP;
         pRhs             = (uint8*)&rvRhs;
-        pCur             = pSP + 4;
+        pCur             = pSP + sizeof(RefString*);
         break;
     default:
         break;
@@ -5700,7 +5714,7 @@ uint8* DoSet(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
         rvLhs.kind       = VALUE_STRING;
         rvLhs.pRefString = *(RefString**)pCur;
         pLhs             = (uint8*)&rvLhs;
-        pEnd             = pCur + 4;
+        pEnd             = pCur + sizeof(RefString*);
         break;
     default:
         break;
@@ -6727,16 +6741,18 @@ uint8* DoPushEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
             VMError(pVMExec, "FOo");
             return pSP + 16;
         }
-        YYObjectBase* pTarget = pRV->pObj;
-        *((YYObjectBase**)(pSP + 12)) = pVMExec->pSelf;
-        *((YYObjectBase**)(pSP + 8))  = pVMExec->pOther;
-        *((YYObjectBase**)(pSP + 4))  = NULL;
-        pVMExec->pOther = pVMExec->pSelf;
-        pVMExec->pSelf  = pTarget;
-        return pSP + 4;
+        YYObjectBase*  pTarget = pRV->pObj;
+        YYObjectBase** pEnv    = (YYObjectBase**)(pSP + 16);
+        pEnv[-1]               = pVMExec->pSelf;
+        pEnv[-2]               = pVMExec->pOther;
+        pEnv[-3]               = NULL;
+        pVMExec->pOther        = pVMExec->pSelf;
+        pVMExec->pSelf         = pTarget;
+        return (uint8*)(pEnv - 3);
     }
 
-    int objind = *(int32*)pSP;
+    int            objind = *(int32*)pSP;
+    YYObjectBase** pEnv   = (YYObjectBase**)(pSP + 4);
     switch (objind)
     {
     case -7:
@@ -6749,40 +6765,40 @@ uint8* DoPushEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
 
     case -6:
     case -1:
-        *(YYObjectBase**)pSP          = pVMExec->pSelf;
-        *((YYObjectBase**)pSP - 1)    = pVMExec->pOther;
-        *((YYObjectBase**)pSP - 2)    = NULL;
-        pVMExec->pOther               = pVMExec->pSelf;
-        return pSP - 8;
+        pEnv[-1]        = pVMExec->pSelf;
+        pEnv[-2]        = pVMExec->pOther;
+        pEnv[-3]        = NULL;
+        pVMExec->pOther = pVMExec->pSelf;
+        return (uint8*)(pEnv - 3);
 
     case -2:
     {
-        YYObjectBase* pOldSelf        = pVMExec->pSelf;
-        YYObjectBase* pOldOther       = pVMExec->pOther;
-        *(YYObjectBase**)pSP          = pOldSelf;
-        *((YYObjectBase**)pSP - 1)    = pOldOther;
-        *((YYObjectBase**)pSP - 2)    = NULL;
-        pVMExec->pSelf                = pOldOther;
-        pVMExec->pOther               = pOldSelf;
-        return pSP - 8;
+        YYObjectBase* pOldSelf  = pVMExec->pSelf;
+        YYObjectBase* pOldOther = pVMExec->pOther;
+        pEnv[-1]                = pOldSelf;
+        pEnv[-2]                = pOldOther;
+        pEnv[-3]                = NULL;
+        pVMExec->pSelf          = pOldOther;
+        pVMExec->pOther         = pOldSelf;
+        return (uint8*)(pEnv - 3);
     }
 
     case -4:
-        *(YYObjectBase**)pSP          = pVMExec->pSelf;
-        *((YYObjectBase**)pSP - 1)    = pVMExec->pOther;
-        *((YYObjectBase**)pSP - 2)    = NULL;
+        pEnv[-1] = pVMExec->pSelf;
+        pEnv[-2] = pVMExec->pOther;
+        pEnv[-3] = NULL;
         {
             int newOffs    = (((int32)(d << 9)) >> 7) + pVMExec->offs - 4;
             pVMExec->offs  = newOffs;
             pVMExec->boffs = pVMExec->jt[newOffs / 4];
         }
-        return pSP - 8;
+        return (uint8*)(pEnv - 3);
 
     case -3:
     {
-        *(YYObjectBase**)pSP       = pVMExec->pSelf;
-        *((YYObjectBase**)pSP - 1) = pVMExec->pOther;
-        pVMExec->pOther            = pVMExec->pSelf;
+        pEnv[-1]        = pVMExec->pSelf;
+        pEnv[-2]        = pVMExec->pOther;
+        pVMExec->pOther = pVMExec->pSelf;
 
         int        count = 0;
         CInstance* pLast = NULL;
@@ -6810,38 +6826,38 @@ uint8* DoPushEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
                     pPrev          = pInst;
                 }
             }
-            *((CInstance***)pSP - 2) = ppBuf;
-            *((CInstance***)pSP - 3) = ppCur;
-            *((intptr_t*)pSP - 4)    = -1;
-            return pSP - 16;
+            pEnv[-3] = (YYObjectBase*)ppBuf;
+            pEnv[-4] = (YYObjectBase*)ppCur;
+            pEnv[-5] = (YYObjectBase*)(intptr_t)-1;
+            return (uint8*)(pEnv - 5);
         }
         if (count == 2)
         {
-            *((YYObjectBase**)pSP - 2) = NULL;
-            *((YYObjectBase**)pSP - 3) = pLast;
-            return pSP - 12;
+            pEnv[-3] = NULL;
+            pEnv[-4] = pLast;
+            return (uint8*)(pEnv - 4);
         }
         if (count == 1)
         {
-            *((YYObjectBase**)pSP - 2) = NULL;
-            pVMExec->pSelf             = pLast;
-            return pSP - 8;
+            pEnv[-3]       = NULL;
+            pVMExec->pSelf = pLast;
+            return (uint8*)(pEnv - 3);
         }
 
-        *((YYObjectBase**)pSP - 2) = NULL;
+        pEnv[-3] = NULL;
         {
             int newOffs    = (((int32)(d << 9)) >> 7) + pVMExec->offs - 4;
             pVMExec->offs  = newOffs;
             pVMExec->boffs = pVMExec->jt[newOffs / 4];
         }
-        return pSP - 8;
+        return (uint8*)(pEnv - 3);
     }
 
     default:
     {
-        YYObjectBase* pOldSelf     = pVMExec->pSelf;
-        *(YYObjectBase**)pSP       = pOldSelf;
-        *((YYObjectBase**)pSP - 1) = pVMExec->pOther;
+        YYObjectBase* pOldSelf = pVMExec->pSelf;
+        pEnv[-1]               = pOldSelf;
+        pEnv[-2]               = pVMExec->pOther;
 
         if (objind >= 0)
         {
@@ -6856,10 +6872,10 @@ uint8* DoPushEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
                         CInstance* pInst = pNode->m_pObj;
                         if ((pInst != NULL) && !pInst->i_marked && !pInst->i_deactivated)
                         {
-                            *((YYObjectBase**)pSP - 2) = NULL;
-                            pVMExec->pSelf             = pInst;
-                            pVMExec->pOther            = pOldSelf;
-                            return pSP - 8;
+                            pEnv[-3]        = NULL;
+                            pVMExec->pSelf  = pInst;
+                            pVMExec->pOther = pOldSelf;
+                            return (uint8*)(pEnv - 3);
                         }
                         break;
                     }
@@ -6947,30 +6963,30 @@ uint8* DoPushEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
                             pPrev = pInst;
                             pLink = pNext;
                         }
-                        *((CInstance***)pSP - 2) = ppBuf;
-                        *((CInstance***)pSP - 3) = ppCur;
-                        *((intptr_t*)pSP - 4)    = -1;
-                        pRetSP = pSP - 16;
+                        pEnv[-3] = (YYObjectBase*)ppBuf;
+                        pEnv[-4] = (YYObjectBase*)ppCur;
+                        pEnv[-5] = (YYObjectBase*)(intptr_t)-1;
+                        pRetSP   = (uint8*)(pEnv - 5);
                     }
                     else if (count == 2)
                     {
-                        *((YYObjectBase**)pSP - 2) = NULL;
-                        *((YYObjectBase**)pSP - 3) = pLast;
-                        pRetSP = pSP - 12;
+                        pEnv[-3] = NULL;
+                        pEnv[-4] = pLast;
+                        pRetSP   = (uint8*)(pEnv - 4);
                     }
                     else if (count == 1)
                     {
-                        *((YYObjectBase**)pSP - 2) = NULL;
-                        pVMExec->pSelf             = pLast;
-                        pRetSP = pSP - 8;
+                        pEnv[-3]       = NULL;
+                        pVMExec->pSelf = pLast;
+                        pRetSP         = (uint8*)(pEnv - 3);
                     }
                     else
                     {
-                        *((YYObjectBase**)pSP - 2) = NULL;
+                        pEnv[-3]       = NULL;
                         int newOffs    = (((int32)(d << 9)) >> 7) + pVMExec->offs - 4;
                         pVMExec->offs  = newOffs;
                         pVMExec->boffs = pVMExec->jt[newOffs / 4];
-                        pRetSP = pSP - 8;
+                        pRetSP         = (uint8*)(pEnv - 3);
                     }
 
                     ClearHandledContainer();
@@ -6979,13 +6995,13 @@ uint8* DoPushEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
             }
         }
 
-        *((YYObjectBase**)pSP - 2) = NULL;
+        pEnv[-3] = NULL;
         {
             int newOffs    = (((int32)(d << 9)) >> 7) + pVMExec->offs - 4;
             pVMExec->offs  = newOffs;
             pVMExec->boffs = pVMExec->jt[newOffs / 4];
         }
-        return pSP - 8;
+        return (uint8*)(pEnv - 3);
     }
     }
 }
@@ -6993,56 +7009,56 @@ uint8* DoPushEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
 uint8* DoPopEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
 {
     (void)pParam;
-    uint8*        pCur  = pSP;
-    YYObjectBase* pNext = *(YYObjectBase**)pCur;
+    YYObjectBase** pCur  = (YYObjectBase**)pSP;
+    YYObjectBase*  pNext = pCur[0];
 
     if ((d & 0xFF0000) == 0xF00000)
     {
-        if (pNext == (YYObjectBase*)-1)
+        if (pNext == (YYObjectBase*)(intptr_t)-1)
         {
-            MemoryManager::Free(*((void**)pCur + 2));
-            pCur += 12;
+            MemoryManager::Free((void*)pCur[2]);
+            pCur += 3;
         }
         else
         {
             while (true)
             {
-                pCur += 4;
+                ++pCur;
                 if (pNext == NULL)
                 {
                     break;
                 }
-                pNext = *(YYObjectBase**)pCur;
+                pNext = pCur[0];
             }
         }
-        pVMExec->pOther = *(YYObjectBase**)pCur;
-        pVMExec->pSelf  = *((YYObjectBase**)pCur + 1);
-        return pCur + 8;
+        pVMExec->pOther = pCur[0];
+        pVMExec->pSelf  = pCur[1];
+        return (uint8*)(pCur + 2);
     }
 
-    if (pNext == (YYObjectBase*)-1)
+    if (pNext == (YYObjectBase*)(intptr_t)-1)
     {
-        YYObjectBase** ppCur  = *((YYObjectBase***)pCur + 1) - 1;
-        void*          pBase  = *((void**)pCur + 2);
-        *((YYObjectBase***)pCur + 1) = ppCur;
-        pNext = *ppCur;
+        YYObjectBase** ppCur = (YYObjectBase**)pCur[1] - 1;
+        void*          pBase = (void*)pCur[2];
+        pCur[1]              = (YYObjectBase*)ppCur;
+        pNext                = *ppCur;
         if (pNext == NULL)
         {
             MemoryManager::Free(pBase);
-            pCur += 12;
-            pVMExec->pOther = *(YYObjectBase**)pCur;
-            pVMExec->pSelf  = *((YYObjectBase**)pCur + 1);
-            return pCur + 8;
+            pCur += 3;
+            pVMExec->pOther = pCur[0];
+            pVMExec->pSelf  = pCur[1];
+            return (uint8*)(pCur + 2);
         }
     }
     else
     {
-        pCur += 4;
+        ++pCur;
         if (pNext == NULL)
         {
-            pVMExec->pOther = *(YYObjectBase**)pCur;
-            pVMExec->pSelf  = *((YYObjectBase**)pCur + 1);
-            return pCur + 8;
+            pVMExec->pOther = pCur[0];
+            pVMExec->pSelf  = pCur[1];
+            return (uint8*)(pCur + 2);
         }
     }
 
@@ -7050,7 +7066,7 @@ uint8* DoPopEnv(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     int newOffs    = (((int32)(d << 9)) >> 7) + pVMExec->offs - 4;
     pVMExec->offs  = newOffs;
     pVMExec->boffs = pVMExec->jt[newOffs / 4];
-    return pCur;
+    return (uint8*)pCur;
 }
 
 uint8* DoRet(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
@@ -7076,8 +7092,10 @@ uint8* DoRet(uint32 d, uint8* pSP, const uint8* pParam, VMExec* pVMExec)
     case eVMT_Float:
     case eVMT_Int:
     case eVMT_Bool:
-    case eVMT_String:
         retBytes = 4;
+        break;
+    case eVMT_String:
+        retBytes = sizeof(RefString*);
         break;
     case eVMT_Variable:
         retBytes = 16;
@@ -7807,7 +7825,7 @@ void VM::WriteRValueToBuffer(RValue* pValue, Buffer_Standard* _pBuffer)
     case VALUE_ARRAY:
     case VALUE_PTR:
     case VALUE_OBJECT:
-        _pBuffer->Write((uint64)(uint32)(uintptr_t)pValue->ptr);
+        _pBuffer->Write((uint64)(uintptr_t)pValue->ptr);
         break;
 
     case VALUE_INT32:
@@ -8146,7 +8164,7 @@ void VM::WriteCallStack(Buffer_Standard* _pBuffer, VMExec* pVMExec, bool _bWrite
         }
         else
         {
-            _pBuffer->Write((uint64)(uint32)(uintptr_t)pVMExecLoop->pBuffer->m_pBuffer);
+            _pBuffer->Write((uint64)(uintptr_t)pVMExecLoop->pBuffer->m_pBuffer);
             _pBuffer->Write((uint32)pVMExecLoop->offs);
             _pBuffer->Write((uint32)((CInstance*)pVMExecLoop->pSelf)->i_id);
             _pBuffer->Write((uint32)((CInstance*)pVMExecLoop->pOther)->i_id);
@@ -8172,7 +8190,7 @@ void VM::WriteCallStack(Buffer_Standard* _pBuffer, VMExec* pVMExec, bool _bWrite
             {
                 break;
             }
-            _pBuffer->Write((uint64)(uint32)(uintptr_t)pFrame->pBuffer->m_pBuffer);
+            _pBuffer->Write((uint64)(uintptr_t)pFrame->pBuffer->m_pBuffer);
             _pBuffer->Write((uint32)pFrame->offs);
             _pBuffer->Write((uint32)((CInstance*)pFrame->pSelf)->i_id);
             _pBuffer->Write((uint32)((CInstance*)pFrame->pOther)->i_id);
@@ -8202,7 +8220,7 @@ void VM::GetRuntimeState(Buffer_Standard* _pBuffer, int _flags)
 {
     if (g_pCurrentExec != NULL)
     {
-        _pBuffer->Write((uint64)(uint32)(uintptr_t)g_pCurrentExec->pCode);
+        _pBuffer->Write((uint64)(uintptr_t)g_pCurrentExec->pCode);
         _pBuffer->Write((uint32)g_pCurrentExec->offs);
 
         if (g_fJSGarbageCollection)
