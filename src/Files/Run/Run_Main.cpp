@@ -112,7 +112,7 @@ extern void        UpdateYoYoFunctions();
 extern void        ProcessNetworking();
 extern void        Steam_Process();
 extern void        ProcessMessages();
-extern void        DisplayMemoryError(uint32 _type, const char* _pMsg);
+extern void        DisplayMemoryError(size_t _type, const char* _pMsg);
 extern void        TickDebugger();
 extern void        Terminate();
 extern void        memLogEvent(const char* _pFormat, ...);
