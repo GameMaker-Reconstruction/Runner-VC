@@ -103,7 +103,6 @@ include_directories(
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party"
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party/giflib-5.0.5/lib"
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libzip-0.9.3/lib"
-    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/tremor"
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libogg/include"
     "${CMAKE_CURRENT_BINARY_DIR}/third_party/ogg_gen"
     "${CMAKE_CURRENT_SOURCE_DIR}/third_party/spine-c/include"

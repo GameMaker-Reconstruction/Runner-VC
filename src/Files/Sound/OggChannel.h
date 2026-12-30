@@ -11,7 +11,7 @@
 #include <stdio.h>
 #include "Platform/common.h"
 #include "Files/Sound/SoundHardware.h"
-#include "ivorbisfile.h"
+#include "tremor/ivorbisfile.h"
 
 class cAudio_Sound;
 
